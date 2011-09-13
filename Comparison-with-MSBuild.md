@@ -3,12 +3,12 @@ different. But the concepts of these build tools are very similar:
 
     MSBuild                      Invoke-Build
     -------                      ------------
-    Default build file           A single *.build.ps1 or the .build.ps1
-    DefaultTargets               "." is the default task
-    Import                       . or & script
+    Default build script         A single *.build.ps1 or .build.ps1
+    DefaultTargets               "." task is the default
+    Import                       Dot-source or invoke
     Target                       Task
     Condition                    -If
     Inputs, Outputs              -Inputs, -Outputs
     DependsOnTargets             -Jobs, referenced task names
-    Tasks                        -Jobs, PowerShell code in script blocks
+    Tasks                        -Jobs, PowerShell script blocks
     AfterTargets, BeforeTargets  -After, -Before
