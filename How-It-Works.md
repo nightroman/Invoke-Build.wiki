@@ -1,0 +1,24 @@
+
+Invoke-Build invokes the build script specified by the `BuildFile` parameter.
+The script does whatever is coded there but the goal is to add at least one
+build task (`task`) and optionally set script variables to be used by tasks.
+
+Then Invoke-Build invokes the tasks and their jobs as follows:
+
+1) Tasks specified by the `BuildTask` parameter are invoked. If no tasks are
+specified: if the "." task exists then it is invoked, otherwise the first added
+task is invoked.
+
+2) The `If` condition of the task is evaluated. If it is present and evaluates
+to false, the task is not invoked and has no further affect on the build (if
+the task is called later then the `If` condition will be checked again).
+
+3.1) Task jobs specified by the `Jobs` parameter are invoked. The job list may
+start with tasks added by the `Before` parameter and may end with tasks added
+by the `After` parameter.
+
+3.2) Before the first *script* job is invoked, the `Inputs` and `Outputs`
+parameters are evaluated and compared. If they are not specified or outputs are
+out-of-date with respect to the corresponding inputs, then the script jobs are
+invoked. Otherwise (all outputs are up-to-date), the script jobs are ignored
+(but the task jobs, if any, are invoked anyway).
