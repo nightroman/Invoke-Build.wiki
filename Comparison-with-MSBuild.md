@@ -1,4 +1,4 @@
-*Invoke-Build*'s PowerShell scripts and *MSBuild*'s XML scripts are quite
+*Invoke-Build* PowerShell scripts and *MSBuild* XML scripts are quite
 different. But the concepts of these build tools are very similar:
 
     MSBuild                      Invoke-Build
