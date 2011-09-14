@@ -18,5 +18,5 @@ One conceptual difference is that Invoke-Build task jobs combine two MSBuild
 target features together: dependent targets and own target tasks. The `Jobs`
 parameter is a list of strings (dependent task names, analogue of dependent
 targets) and script blocks (analogue of own target tasks). Thus, `Jobs` can
-define classic MSBuild scenarios (dependent tasks first, own tasks second)
+define classic MSBuild scenarios (dependent tasks first, own scripts second)
 and scenarios with dependent tasks invoked after or between script jobs.
