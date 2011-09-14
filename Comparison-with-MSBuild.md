@@ -20,7 +20,3 @@ parameter is a list of strings (dependent task names, analogue of dependent
 targets) and script blocks (analogue of own target tasks). Thus, `Jobs` can
 define classic MSBuild scenarios (dependent tasks first, own tasks second)
 and scenarios with dependent tasks invoked after or between script jobs.
-
-Another difference is that tasks added to another task jobs by the `Before`
-parameter are invoked before original jobs of the altered task. In contrast,
-MSBuild invokes `BeforeTargets` after dependent targets and before own tasks.
