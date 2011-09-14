@@ -10,8 +10,8 @@ specified: if the "." task exists then it is invoked, otherwise the first added
 task is invoked.
 
 2) The `If` condition of the task is evaluated. If it is present and evaluates
-to false, the task is not invoked and has no further affect on the build (if
-the task is called later then the `If` condition will be checked again).
+to false, the task is not invoked and has no further affect on the build unless
+the task is called again later and the `If` condition evaluates to true.
 
 3.1) Task jobs specified by the `Jobs` parameter are invoked. The job list may
 start with tasks added by the `Before` parameter and may end with tasks added
