@@ -14,9 +14,10 @@ different. But the concepts of these build tools are almost the same:
     Tasks                        -Jobs, PowerShell script blocks
     AfterTargets, BeforeTargets  -After, -Before
 
-One conceptual difference is that Invoke-Build task jobs combine two MSBuild
-target features together: dependent targets and own target tasks. The `Jobs`
-parameter is a list of strings (dependent task names, analogue of dependent
-targets) and script blocks (analogue of own target tasks). Thus, `Jobs` can
-define classic MSBuild scenarios (dependent tasks first, own scripts second)
-and scenarios with dependent tasks invoked after or between script jobs.
+The only noticeable difference is that Invoke-Build task jobs combine two
+MSBuild target features together: dependent targets and own target tasks. The
+`Jobs` parameter is a list of strings (dependent task names, analogue of
+dependent targets) and script blocks (analogue of own target tasks). Thus,
+`Jobs` can define classic MSBuild scenarios (dependent tasks first, own scripts
+second) and other scenarios with dependent tasks invoked after or even between
+script jobs.
