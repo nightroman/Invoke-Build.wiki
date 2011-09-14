@@ -13,9 +13,9 @@ task is invoked.
 to false, the task is not invoked and has no further affect on the build unless
 the task is called again later and the `If` condition evaluates to true.
 
-3.1) Task jobs specified by the `Jobs` parameter are invoked. The job list may
-start with tasks added by the `Before` parameter and may end with tasks added
-by the `After` parameter.
+3.1) Task jobs specified by the `Jobs` parameter are invoked. The job list
+contains the jobs defined by this task and may contain references to tasks
+which have added themselves by the `Before` and `After` parameters.
 
 3.2) Before the first *script* job is invoked, the `Inputs` and `Outputs`
 parameters are evaluated and compared. If they are not specified or outputs are
