@@ -21,4 +21,11 @@ by the `After` parameter.
 parameters are evaluated and compared. If they are not specified or outputs are
 out-of-date with respect to the corresponding inputs, then the script jobs are
 invoked. Otherwise (all outputs are up-to-date), the script jobs are ignored
-(but the task jobs, if any, are invoked anyway).
+but the referenced tasks, if any, are still invoked.
+
+As soon as a task gets invoked and completes or fails, its contribution to the
+current build is over, the task itself and its parts are not invoked again.
+
+If a task fails (throws an exception or writes a terminating error) then the
+entire build fails unless the task is referenced as protected (`@{Task = 1}`)
+by the calling task and all other tasks that have a chance to be invoked.
