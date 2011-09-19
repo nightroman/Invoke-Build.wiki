@@ -44,7 +44,7 @@ from the `Inputs` to it. The goal of the script is to transform each input path
 into its output pair. For example, on converting markdown files to HTML files
 it might be:
 
-    -Outputs { process{ [System.IO.Path]::ChangeExtension($_, 'htm') } }
+    -Outputs { process { [System.IO.Path]::ChangeExtension($_, 'htm') } }
 
 Note use of the `process` block. It is called for every input path represented
 by the automatic variable `$_` in it. The script processes the current `$_` and
@@ -72,10 +72,10 @@ file `$_` and creates/updates the output file `$$`:
         }
     }
 
-The script may also have the `begin` and/or `end` blocks which called once
-before and after the `process` iterations. They can use the automatic variables
-`$Inputs` (array of full input paths) and `$Outputs` (output of the `Outputs`
-script block).
+The script may also have the `begin` and/or `end` blocks called once before and
+after the `process` iterations. They can use the automatic variables `$Inputs`
+(array of resolved full input paths) and `$Outputs` (exact output of the
+`Outputs` script block).
 
     {
         begin {
@@ -93,9 +93,9 @@ script block).
     }
 
 Note: in PowerShell if a script block is just code with no `begin`, `process`,
-and `end` blocks specified then it is treated as the `end` block. A partial
-incremental task can be defined in this way but the code has to deal with
-entire `$Inputs` and `$Outputs` instead of `$_` and `$$`.
+and `end` blocks then it is treated as the `end` block. A partial incremental
+task can be defined in this way but the code has to deal with entire `$Inputs`
+and `$Outputs` instead of `$_` and `$$`.
 
     {
         # convert all $Inputs files into $Outputs files
@@ -108,10 +108,11 @@ entire `$Inputs` and `$Outputs` instead of `$_` and `$$`.
 The build script of this project
 [*Build.ps1*](https://github.com/nightroman/Invoke-Build/blob/master/Build.ps1)
 uses the task `ConvertMarkdown` which converts markdown files in the current
-location to HTML files (to be included into the released package, for example).
+location to HTML files (for example, in order to be included into the released
+package instead of the original markdown files).
 
-The task library *Markdown.tasks.ps1* is not included into the project. There
-are alternatives:
+The task script *Markdown.tasks.ps1* is not included into the project. There
+are choices:
 
 * [Task script using *MarkdownSharp*](https://gist.github.com/1223828)
 * [Task script using *Markdown.pl*](https://gist.github.com/1225405)
@@ -120,5 +121,5 @@ are alternatives:
 the assembly from the sources ([here](http://code.google.com/p/markdownsharp/)).
 
 *Markdown.pl* ([here](http://daringfireball.net/projects/markdown/))
-requires *perl*. Note: *msysgit* includes *perl* but an alias has to be defined
-if it is not in the path.
+requires *perl*. Note: *msysgit* includes *perl* but an alias `perl` has to be
+defined if it is not in the path.
