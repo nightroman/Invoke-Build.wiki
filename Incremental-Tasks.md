@@ -16,10 +16,7 @@ assembly file (*.dll* or *.exe*) built from input.
 
 Here is an incremental task template:
 
-    task Name `
-    -Inputs ... `
-    -Outputs ... `
-    {
+    task Name -Inputs ... -Outputs ... {
         ...
     }
 
