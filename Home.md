@@ -1,4 +1,4 @@
-Welcome to the *Invoke-Build* wiki.
+Welcome to the *Invoke-Build* wiki!
 
 * [How It Works](https://github.com/nightroman/Invoke-Build/wiki/How-It-Works)
 * [Comparison with MSBuild](https://github.com/nightroman/Invoke-Build/wiki/Comparison-with-MSBuild)
