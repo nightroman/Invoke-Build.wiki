@@ -27,5 +27,7 @@ Invoke-Build concept of properties is slightly different. Properties are just
 standard PowerShell variables. Some of them can be specified as build script
 parameters, somewhat similar to MSBuild properties specified in command lines.
 But environment variables are not used automatically in Invoke-Build scripts.
-They have to be either used explicitly as `$env:Name` or a variable value
-should be defined by the helper function `Get-BuildProperty` (`property`).
+They have to be either referenced explicitly as `$env:Name` or a variable value
+should be defined by the helper function `Get-BuildProperty` (`property`) which
+allows to inherit an existing PowerShell or environment variable value or use a
+default value.
