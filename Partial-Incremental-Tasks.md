@@ -106,7 +106,7 @@ and `$Outputs` instead of `$_` and `$$`.
 ## Examples
 
 The build script of this project
-[*Build.ps1*](https://github.com/nightroman/Invoke-Build/blob/master/Build.ps1)
+[*.build.ps1*](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
 uses the task `ConvertMarkdown` which converts markdown files in the current
 location to HTML files (for example, in order to be included into the released
 package instead of the original markdown files).
