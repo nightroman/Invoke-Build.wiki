@@ -1,6 +1,6 @@
 ## Invoke-Build (this project)
 
-[Build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
+[.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
 
 There is nothing to compile in this project, the script automates project
 related tasks like tests, making release packages, etc.
