@@ -1,4 +1,4 @@
-## Invoke-Build (this project)
+## Invoke-Build (this project, PowerShell)
 
 [.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
 
@@ -16,7 +16,7 @@ Among other tasks this script builds the related C# project and at the same
 time contains the task *PostBuild* which is called by *MSBuild* as the
 post-build event of this project.
 
-## Helps (pure PowerShell)
+## Helps (PowerShell)
 
 [.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
