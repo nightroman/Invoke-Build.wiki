@@ -1,5 +1,10 @@
 Welcome to the *Invoke-Build* wiki!
 
+*Invoke-Build.ps1* is a standalone *PowerShell* script implementing easy to use
+and robust build automation engine. Build scripts are written in *PowerShell*.
+Concepts are similar to [*MSBuild*](http://en.wikipedia.org/wiki/Msbuild) concepts.
+Scripts are similar to [*psake*](https://github.com/psake/psake) scripts.
+
 * [How It Works](https://github.com/nightroman/Invoke-Build/wiki/How-It-Works)
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
