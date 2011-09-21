@@ -1,9 +1,9 @@
 ## Invoke-Build (this project)
 
-[Build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Build.ps1)
+[Build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
 
-This is an example of a *master* script which is called itself directly, not by
-*Invoke-Build.ps1*.
+There is nothing to compile in this project, the script automates project
+related tasks like tests, making release packages, etc.
 
 ## Mdbc (C#, PowerShell)
 
@@ -20,5 +20,5 @@ post-build event of this project.
 
 [.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
-There is nothing to compile in this project, the script automates other typical
-tasks like building help, tests, making the zip, etc.
+There is nothing to compile in this project, the script automates project
+related tasks like building help, tests, making release packages, etc.
