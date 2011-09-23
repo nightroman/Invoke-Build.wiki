@@ -12,7 +12,7 @@ related tasks like tests, making release packages, etc.
 This script is an example of mixed build tools: Invoke-Build and MSBuild work
 together and call each other. Among other tasks this script builds the related
 C# project and at the same time contains the task *PostBuild* which is called
-by *MSBuild* as the post-build event of this project.
+by MSBuild as the post-build event.
 
 ## Helps (PowerShell)
 
