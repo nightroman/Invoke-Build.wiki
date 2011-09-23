@@ -71,3 +71,10 @@ Here is the build script with an incremental task combined from the pieces above
     task Build -Inputs { Get-Item *.cs } -Outputs Library.dll {
         exec { csc /optimize /target:library /out:Library.dll *.cs }
     }
+
+## More Examples
+
+The script [PowerShellFar.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1)
+contains two incremental tasks *BuildFarMacroHelp* and *BuildPowerShellFarHelp*.
+They build PowerShell help files (XML) only when they are out-of-date with
+respect to their sources.
