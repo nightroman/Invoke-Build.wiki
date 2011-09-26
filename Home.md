@@ -6,6 +6,7 @@ Concepts are similar to [*MSBuild*](http://en.wikipedia.org/wiki/Msbuild) concep
 Scripts are similar to [*psake*](https://github.com/psake/psake) scripts.
 
 * [How It Works](https://github.com/nightroman/Invoke-Build/wiki/How-It-Works)
+* [Script Tutorial](https://github.com/nightroman/Invoke-Build/wiki/Script-Tutorial)
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
 * [Build Result Analysis](https://github.com/nightroman/Invoke-Build/wiki/Build-Result-Analysis)
