@@ -23,7 +23,7 @@ information and perform some actions on errors:
 In addition to the main script results (`Tasks`, `Messages`, `ErrorCount`,
 `WarningCount`) the result also contains total information which includes
 results of nested Invoke-Build calls, if any. Such result properties are
-(`AllTasks`, `AllMessages`, `AllErrorCount`, `AllWarningCount`). Thus, if in
+`AllTasks`, `AllMessages`, `AllErrorCount`, `AllWarningCount`. Thus, if in
 the above example *Tests.build.ps1* tasks call Invoke-Build with other test
 scripts then a caller may want to check for `$Result.AllErrorCount` in order to
 be sure that nothing has really failed, even in nested builds.
