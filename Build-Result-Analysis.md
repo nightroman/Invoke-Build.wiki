@@ -38,7 +38,7 @@ This code snippet shows all tasks summary after the build (even failed).
     }
     finally {
         # Show task summary information after the build
-        $result.AllTasks |
+        $Result.AllTasks |
         Format-Table Elapsed, Name, Error -AutoSize |
         Out-String
     }
