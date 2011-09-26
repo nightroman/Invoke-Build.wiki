@@ -57,6 +57,22 @@ already invoked:
 
     Invoke-Build Clean, Build
 
+## Jobs are Tasks and Scripts
+
+Invoke-Build task jobs lists combine dependent task references and own scripts
+in any required order. For example, the `.` task from the previous example can
+be extended with own scripts in this way:
+
+    task . {
+        # do some job before the Build
+    },
+    Build, {
+        # do some job after the Build
+    },
+    Clean, {
+        # do something after all
+    }
+
 ## Script Parameters
 
 In the previous example the task `Build` builds the *Release* configuration
