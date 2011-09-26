@@ -14,7 +14,7 @@ current PowerShell location, it is invoked simply as
 If no task is specified then the . task is invoked if it is defined, otherwise
 the first task is invoked, that is the task *Hello* in this example.
 
-This build outputs look like
+This build output looks like
 
     Build  @ .../.build.ps1
     Hello (1/1):
@@ -25,8 +25,8 @@ This build outputs look like
 ## More Realistic Script
 
 This script defines three tasks: the `Build` builds the C# project, `Clean`
-removes temporary directories, and the task `.` does nothing itself but it
-invokes the `Build` and then `Clean`:
+removes temporary directories, and the task `.` invokes `Build` and then
+`Clean`:
 
     use $null MSBuild
 
@@ -60,7 +60,7 @@ already invoked:
 ## Script Parameters
 
 In the previous example the task `Build` builds the *Release* configuration
-which is hardcoded. This version makes it configurable:
+which is hardcoded. The modified script makes this configurable:
 
     param
     (
@@ -75,8 +75,7 @@ which is hardcoded. This version makes it configurable:
 
 The command `Invoke-Build Build` still builds the *Release* configuration due
 to the default script parameter value. But it is now possible to specify and
-build the *Debug* configuration as well (both commands are the same in for this
-example):
+build the *Debug* configuration as well (commands are the same):
 
     Invoke-Build Build { . ./.build.ps1 Debug }
     Invoke-Build Build { . ./.build.ps1 -Configuration Debug }
