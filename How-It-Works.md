@@ -7,7 +7,7 @@ Note: if the script does anything else then it makes sense to check for the
 
 Then Invoke-Build invokes the tasks and their jobs as follows:
 
-1) Tasks specified by the `BuildTask` parameter are invoked. If no tasks are
+1) Tasks specified by the `Task` parameter are invoked. If no tasks are
 specified: if the "." task exists then it is invoked, otherwise the first added
 task is invoked.
 
