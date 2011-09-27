@@ -59,7 +59,7 @@ already invoked:
 
 ## Jobs are Tasks and Scripts
 
-Invoke-Build task jobs lists combine dependent task references and own scripts
+Invoke-Build task job lists combine dependent task references and own scripts
 in any required order. For example, the `.` task from the previous example can
 be extended with own scripts in this way:
 
@@ -91,12 +91,105 @@ which is hardcoded. The modified script makes this configurable:
 
 The command `Invoke-Build Build` still builds the *Release* configuration due
 to the default script parameter value. But it is now possible to specify and
-build the *Debug* configuration as well (commands are the same):
+build the *Debug* configuration as well:
 
-    Invoke-Build Build { . ./.build.ps1 Debug }
     Invoke-Build Build { . ./.build.ps1 -Configuration Debug }
 
 The construct `{ . <script> ... }` is used in order to specify a script and its
 parameters. This script block is invoked internally by the build engine. Note:
 the engine requires this block to start with `. <script>`, i.e. the operator
 `.` and the script name, a literal string or a variable.
+
+## Conditional Tasks
+
+The task parameter `If` allows to specify a task condition, either a value
+evaluated on task creation or a script block evaluated on task invocation. If
+it is present and evaluated to false then the task jobs are not invoked.
+
+In this example `MakeHelp` is invoked only if the current configuration is
+*Release*:
+
+    param
+    (
+        $Configuration = 'Release'
+    )
+
+    task MakeHelp -If ($Configuration -eq 'Release') {
+        ...
+    }
+
+    task Build {
+        ...
+    },
+    MakeHelp
+
+Note that the task `MakeHelp` is still defined even if its condition is not
+true. Thus, other tasks may refer to it, like the task `Build` above.
+
+If a condition is a script block and a task is called more than once then it is
+possible that it is skipped at first due to its condition evaluated to false
+but still invoked later when its condition finally gets true.
+
+## Protected Task References and Error Analysis
+
+If a task throws an exception or writes a terminating error then the entire
+build fails unless the task is referenced as protected (`@{Task = 1}`) by the
+calling task and all other tasks having a chance to be invoked in this build.
+
+The `error` (alias of `Get-BuildError`) is used in order to analyse errors of
+protected task calls. Note: `error` is useless for regular task calls, it is
+just not invoked if a failure happens there.
+
+In this example `Task2` calls `Task1` as protected and then analyses its error:
+
+    task Task1 {
+        # potential failure to be analysed by Task2
+    }
+
+    task Task2 @{Task1 = 1}, {
+        if (error Task1) {
+            # Task1 failed
+            ...
+        }
+        else {
+            # Task1 succeeded
+            ...
+        }
+    }
+
+## Tasks Jobs Altered by Other Tasks
+
+The task parameters `After` and `Before` are used in order to alter build task
+jobs in special cases, normally when direct changes in task jobs are not
+suitable or possible.
+
+    task Build {
+        # original Build code
+    }
+
+    task BeforeBuild -Before Build {
+        # when Build is called this code is invoked before it
+    }
+
+    task AfterBuild -After Build {
+        # when Build is called this code is invoked after it
+    }
+
+When the build engine preprocesses the tasks the task `Build` is actually
+transformed into a task like this:
+
+    task Build {
+        # when Build is called this code is invoked before it
+    }, {
+        # original Build code
+    }, {
+        # when Build is called this code is invoked after it
+    }
+
+## Incremental Tasks
+
+Not yet mentioned task parameters `Inputs` and `Outputs` are used in order to
+define incremental tasks. They are discussed in here:
+
+* [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
+* [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
