@@ -10,7 +10,7 @@ syntax. But build flow, scripts structure, and concepts are very similar:
     Import                       Dot-source or invoke
     Target                       Task
     Condition                    -If
-    Inputs, Outputs              -Inputs, -Outputs
+    Inputs, Outputs              -Incremental or -Partial
     DependsOnTargets             -Jobs, referenced task names
     Tasks                        -Jobs, PowerShell script blocks
     AfterTargets, BeforeTargets  -After, -Before
