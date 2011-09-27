@@ -1,9 +1,10 @@
 
-Invoke-Build invokes the build script specified by the `BuildFile` parameter.
-The script does whatever is coded there but the goal is to add at least one
-build task (`task`) and optionally set script variables to be used by tasks.
-Note: if the script does anything else then it makes sense to check for the
-`$WhatIf` value and to skip some jobs if it is true.
+Invoke-Build invokes the build script specified by the parameter `Script` with
+the current location set to the script directory. The script does whatever is
+coded there but the goal is to define parameters, set script variables, and add
+at least one build task (`task`). Note: if the script does anything else then
+it makes sense to check for the build variable `$WhatIf` and skip some jobs if
+its value is true.
 
 Then Invoke-Build invokes the tasks and their jobs as follows:
 
@@ -26,6 +27,10 @@ job then all extra tasks are invoked after the original jobs.
 evaluated and compared. If they are not specified or outputs are out-of-date
 then the script jobs are invoked together with other jobs. Otherwise the script
 jobs are ignored, only referenced task jobs are invoked.
+
+Before any task script is invoked (`If`, `Inputs`, `Outputs`, and `Jobs`), the
+current location is set to the build script directory. Scripts may change it
+and they do not have to care of restoring it.
 
 As soon as a task gets invoked and completes or fails, its contribution to the
 current build is over, the task itself and its parts are not invoked again.
