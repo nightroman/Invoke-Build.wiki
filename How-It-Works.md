@@ -8,25 +8,24 @@ its value is true.
 
 Then Invoke-Build invokes the tasks and their jobs as follows:
 
-1) Tasks specified by the `Task` parameter are invoked. If no tasks are
-specified: if the "." task exists then it is invoked, otherwise the first added
+1) Tasks specified by the parameter `Task` are invoked. If the parameter is not
+specified: if the `.` task exists then it is invoked, otherwise the first added
 task is invoked.
 
-2) The `If` condition of the task is evaluated. If it is present and evaluates
-to false, the task is not invoked and has no further affect on the build unless
-the task is called again later and the `If` condition evaluates to true that
-time.
+2) The task parameter `If` is evaluated. If it exists and evaluates to false,
+the task is not invoked and has no further affect on the build unless it is
+called again later and `If` evaluates to true that time.
 
 3) The task jobs are invoked. The jobs are the original jobs defined by the
-`Jobs` parameter and task references added by other tasks by the `Before` and
-`After` parameters. `Before` tasks are inserted before the first script job.
-`After` tasks are inserted after the last script job. If there is not a script
-job then all extra tasks are invoked after the original jobs.
+parameter `Jobs` and task references added by other tasks using `Before` and
+`After`. `Before` tasks are inserted before the first script job. `After` tasks
+are inserted after the last script job. If a task has no own script jobs then
+extra tasks are added to the end.
 
-4) Before the first script job is invoked, the `Inputs` and `Outputs` are
-evaluated and compared. If they are not specified or outputs are out-of-date
-then the script jobs are invoked together with other jobs. Otherwise the script
-jobs are ignored, only referenced task jobs are invoked.
+4) Before the first script job is invoked, if any, the parameters `Inputs` and
+`Outputs` are evaluated and compared. If they are not specified or outputs are
+out-of-date then the script jobs get invoked. Otherwise the script jobs are
+ignored, only referenced task jobs are invoked.
 
 Before any task script is invoked (`If`, `Inputs`, `Outputs`, and `Jobs`), the
 current location is set to the build script directory. Scripts may change it
