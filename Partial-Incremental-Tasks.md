@@ -14,8 +14,8 @@ Here is a partial incremental task template:
         ...
     }}
 
-It normally defines at least these three pieces: the inputs and outputs as the
-single key and value of a hashtable and the script with the `process` block.
+It normally defines at least these three pieces: the inputs and outputs
+expressions and the script, often with the `process` block in it.
 
 ## The Inputs
 
@@ -25,7 +25,7 @@ be:
 
     -Partial @{ (Get-Item *.md, *.markdown) = ... }
 
-A list of known absolute or relative file paths will do as well:
+A fixed list of known absolute or relative file paths will do as well:
 
     -Partial @{ @('README.md', 'Release Notes.md') = ... }
 

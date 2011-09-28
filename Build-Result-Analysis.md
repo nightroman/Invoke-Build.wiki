@@ -45,7 +45,7 @@ This code snippet shows all tasks summary after the build (even failed).
 
 ## Example: Show Task Durations and Script Names
 
-This code snippets shows all tasks ordered by the `Elapsed` times and adds task
+This code snippet shows all tasks ordered by the `Elapsed` times and adds task
 `ScriptName`s to task names (this is useful if different scripts have same task
 names, e.g. typical: *Build*, *Clean*, *Test*, ...).
 

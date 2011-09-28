@@ -16,20 +16,21 @@ otherwise the first added task is invoked.
 then the task is skipped. It still may be invoked later if it is called again
 and `If` evaluates to true that time.
 
-3) The task jobs are invoked. The jobs are the original jobs defined by the
-parameter `Jobs` and task references added by other tasks using `Before` and
-`After`. `Before` tasks are inserted before the first script job. `After` tasks
-are inserted after the last script job. If a task has no own script jobs then
-extra tasks are added to the end.
+3) The task jobs are invoked, that is dependent tasks and own scripts in the
+specified order. The jobs are the original jobs defined by the parameter `Jobs`
+and task references added by other tasks using `Before` and `After`. `Before`
+tasks are inserted before the first script job. `After` tasks are inserted
+after the last script job. If a task has no own script jobs then extra tasks
+are added to the end.
 
-4) Before the first script job is invoked the parameters inputs and outputs
-from `Incremental` or `Partial` are evaluated and compared. If they are not
-specified or outputs are out-of-date then script jobs are invoked. Otherwise
-all scripts are ignored, only referenced tasks are invoked.
+4) Before the first own script job is invoked, the inputs and outputs from the
+parameters `Incremental` or `Partial` are evaluated and compared. If they are
+not specified or outputs are out-of-date then all script jobs are invoked.
+Otherwise all scripts are skipped, only referenced tasks are invoked.
 
 Before any kind of task script is invoked, the current location is set to the
-build script directory. Scripts may change it and they do not have to care of
-restoring it.
+build script directory `$BuildRoot`. Scripts may change it and they do not have
+to care of restoring it.
 
 As soon as a task gets invoked and succeeds or fails, its contribution to the
 current build is over, the task itself and its parts are never invoked again.

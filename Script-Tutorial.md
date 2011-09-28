@@ -25,7 +25,7 @@ This build output looks like
 
 ## More Realistic Script
 
-This script defines three tasks: the `Build` builds the C# project, `Clean`
+This script defines three tasks: the `Build` builds a C# project, `Clean`
 removes temporary data, and the task `.` invokes `Build` and then `Clean`:
 
     use $null MSBuild
@@ -46,7 +46,7 @@ because it is defined. It builds the project and cleans after that.
 Points of interest:
 
 * `use` is the alias of `Use-BuildAlias` which is used in order to simplify calls to external tools like MSBuild;
-* `exec` is the alias of `Invoke-BuildExec` which invokes an executable and checks for valid exit codes;
+* `exec` is the alias of `Invoke-BuildExec` which helps to call an executable and checks for valid exit codes;
 * Tasks `Build` and `Clean` consist of one script job and do not reference other tasks;
 * The task `.` consists of two task jobs and does not have its own script jobs.
 * The task `.` is invoked by default.
@@ -56,7 +56,7 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
     Invoke-Build Clean, Build
 
-## Jobs are Tasks and Scripts
+## Task Jobs are Other Tasks and Own Scripts
 
 Invoke-Build task job lists combine dependent task references and own scripts
 in any required order. For example, the task `.` in the previous example can be
@@ -75,7 +75,7 @@ extended with own scripts in this way:
 ## Script Parameters
 
 In the previous example the task `Build` builds the *Release* configuration
-which is hardcoded. This modified script makes this configurable:
+only. The following slightly modified script makes this configurable:
 
     param
     (
@@ -137,7 +137,8 @@ it is not invoked if a failure happens there because the build is stopped.
 In this example `Task2` calls `Task1` as protected and then analyses its error:
 
     task Task1 {
-        # potential failure analysed by Task2
+        # code with potential failures
+        ...
     }
 
     task Task2 @{Task1 = 1}, {

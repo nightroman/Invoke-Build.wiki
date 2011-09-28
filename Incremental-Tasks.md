@@ -20,9 +20,8 @@ Here is an incremental task template:
         ...
     }
 
-It normally defines at least these three pieces: the inputs and outputs as the
-single key and value of a hashtable and the script that produces the output
-files from the input.
+It normally defines at least these three pieces: the inputs and outputs
+expressions and the script that produces the output files from the input.
 
 ## The Inputs
 
@@ -31,7 +30,16 @@ gets them. For example, for all *.cs* files in the build directory it can be:
 
     -Incremental @{ (Get-Item *.cs) = ... }
 
-A list of known absolute or relative file paths will do as well:
+or almost the same with a script block:
+
+    -Incremental @{ {Get-Item *.cs} = ... }
+
+The main difference between the first and the second is that the first input is
+evaluated on task creation (always) and the second only on task invocation. If
+a task is not always invoked then the second form may improve performance. But
+the first form catches potential issues earlier, before any task is invoked.
+
+A fixed list of known absolute or relative file paths will do as well:
 
     -Incremental @{ @('Class.cs', 'AssemblyInfo.cs') = ... }
 
