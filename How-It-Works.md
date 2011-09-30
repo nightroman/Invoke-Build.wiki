@@ -38,3 +38,7 @@ current build is over, the task itself and its parts are never invoked again.
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as protected (`@{Task = 1}`) by the
 calling task and all other tasks having a chance to be invoked in this build.
+
+The default `$ErrorActionPreference` for each build scripts is set to *Stop*,
+otherwise it is too easy to miss actually terminating errors. But scripts can
+change it at the script level once for all their tasks.
