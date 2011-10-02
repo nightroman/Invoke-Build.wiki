@@ -1,25 +1,52 @@
+
 ## Invoke-Build (this project, PowerShell)
 
 [.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
 
-There is nothing to compile in this project, the script automates project
-related tasks like tests, making release packages, etc.
+The script automates project tasks like:
 
-## Mdbc (C#, PowerShell)
+* Clean the project directory
+* Run tests and compare results with expected
+* Build the help file (PowerShell MAML format)
+* Convert markdown files to HTML for packages
+* Create packages
+    * zip for the project downloads
+    * NuGet for the NuGet Gallery
+
+## Mdbc (C#, PowerShell binary module)
 
 [.build.ps1](https://github.com/nightroman/Mdbc/blob/master/.build.ps1)
 
 This script is an example of mixed build tools: Invoke-Build and MSBuild work
-together and call each other. Among other tasks this script builds the related
-C# project and at the same time contains the task *PostBuild* which is called
-by MSBuild as the post-build event.
+together and call each other. See how the configuration parameter is passed in
+both directions.
+
+The task *Build* calls MSBuild in order to build the C# project:
+
+    exec { MSBuild Src\Mdbc.csproj /t:Build /p:Configuration=$Configuration }
+
+The task *PostBuild* is called by MSBuild as the post-build event, it copies
+the just built module and its satellite files to one of the PowerShell module
+directories, so that it is ready to use/debug after the build. The post-build
+command line is:
+
+    PowerShell.exe -NoProfile "Invoke-Build PostBuild $(ProjectDir)..\.build.ps1 @{Configuration='$(ConfigurationName)'}"
+
+Other tasks are typical: clean, test, build help, create zip packages.
 
 ## Helps (PowerShell)
 
 [.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
-There is nothing to compile in this project, the script automates project
-related tasks like building help, tests, making release packages, etc.
+The script automates project tasks like:
+
+* Clean the project directory
+* Run tests
+* Build help files (PowerShell MAML format)
+* Convert markdown files to HTML for packages
+* Create packages
+    * zip for the project downloads
+    * NuGet for the NuGet Gallery
 
 ## FarNet (C++, C#, PowerShell)
 
