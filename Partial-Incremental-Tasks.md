@@ -1,4 +1,8 @@
 
+(See the links to example scripts *Markdown.tasks.ps1* at the bottom)
+
+----
+
 Partial incremental tasks are used in order to improve build performance in
 scenarios with one-to-one correspondence between input and output files. The
 build engine checks for output files existence and compares their timestamps
