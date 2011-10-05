@@ -1,7 +1,7 @@
 
 ## *Hello World* Script
 
-The *Hello World* example script would be:
+The *Hello World* script would be:
 
     task Hello {
         'Hello World'
@@ -12,8 +12,9 @@ current PowerShell location, it is invoked simply as
 
     Invoke-Build
 
-If there is no task specified then the `.` task is invoked if it is defined,
-otherwise the first added task is invoked, that is the task *Hello*.
+By the convention, if there is no task specified then the `.` task is invoked
+if it is defined, otherwise the first added task is invoked, that is the task
+*Hello*.
 
 This build output looks like
 
@@ -23,7 +24,7 @@ This build output looks like
     Hello is done, 00:00:00.
     Build succeeded. 1 tasks, 0 errors, 0 warnings, 00:00:00.0468009.
 
-## More Realistic Script
+## More Real Script
 
 This script defines three tasks: the `Build` builds a C# project, `Clean`
 removes temporary data, and the task `.` invokes `Build` and then `Clean`:
@@ -46,7 +47,7 @@ because it is defined. It builds the project and cleans after that.
 Points of interest:
 
 * `use` is the alias of `Use-BuildAlias` which is used in order to simplify calls to external tools like MSBuild;
-* `exec` is the alias of `Invoke-BuildExec` which helps to call an executable and checks for valid exit codes;
+* `exec` is the alias of `Invoke-BuildExec` which helps to call an executable and check for valid exit codes;
 * Tasks `Build` and `Clean` consist of one script job and do not reference other tasks;
 * The task `.` consists of two task jobs and does not have its own script jobs.
 * The task `.` is invoked by default.
@@ -74,8 +75,17 @@ extended with own scripts in this way:
 
 ## Script Parameters
 
+Build script parameters are standard PowerShell script parameters. Invoke-Build
+does not require anything special. Parameters are available for the script code
+for reading and writing as `$var` and for all tasks for reading as `$var` and
+for writing as `$script:var`.
+
+Note: script parameters are just script variables (see later). The only
+difference is that their values can be assigned via the Invoke-Build's
+parameter `Parameters` on script invocation.
+
 In the previous example the task `Build` builds the *Release* configuration
-only. The following slightly modified script makes this configurable:
+only. This slightly modified script makes this configurable:
 
     param
     (
@@ -92,7 +102,110 @@ The command `Invoke-Build Build` still builds the *Release* configuration due
 to the default script parameter value. But it is now possible to specify and
 build the *Debug* configuration as well:
 
-    Invoke-Build Build .build.ps1 @{ Configuration = 'Debug' }
+    Invoke-Build Build -Parameters @{ Configuration = 'Debug' }
+
+## Script Variables
+
+Build script variables are standard PowerShell variables in the script scope.
+Invoke-Build does not require anything special. Variables are available for the
+script code for reading and writing as `$var` and for all tasks for reading as
+`$var` and for writing as `$script:var`.
+
+Script variables exist for their script and its tasks. Nested scripts invoked
+by Invoke-Build have their own script scopes and variables. Parent variables
+can be accessed, normally for reading (via `property`, see later). When a
+script gets processed then all its variables including parameters are gone.
+
+Tasks may use existing script variables or create new. New script variables are
+normally created for use in other tasks.
+
+**Example:** The task `Version` gets the file version and stores it in the
+script variable as `$script:Version = ...`. Others tasks `Zip` and `NuGet` has
+this task included into their jobs before their own scripts. Thus, these
+scripts can count on existence of the script variable `$Version` and use it for
+package names:
+
+    task Version {
+        $script:Version = (Get-Item Project.dll).VersionInfo.FileVersion
+    }
+
+    task Zip Version, {
+        exec { & 7z a Project.$Version.zip Project.dll }
+    }
+
+    task NuGet Version, {
+        exec { NuGet pack Project.nuspec -Version $Version }
+    }
+
+    task PackAll Zip, NuGet
+
+## Tasks Are Invoked At Most Once
+
+When the task `PackAll` is invoked in the previous example then `Version` is
+referenced twice by the tasks scheduled for the build: at first by `Zip` and
+then by `NuGet`. But in fact it is invoked only when `Zip` is being invoked.
+When it is called by `NuGet` again the engine skips it as already done.
+
+Imagine, instead of the above *build script* the classic *function library
+script* is used, something like:
+
+    function Get-Version {
+        (Get-Item Project.dll).VersionInfo.FileVersion
+    }
+
+    function New-Zip {
+        & 7z a Project.$(Get-Version).zip Project.dll
+    }
+
+    function New-NuGet {
+        NuGet pack Project.nuspec -Version $(Get-Version)
+    }
+
+    function PackAll {
+        Zip
+        NuGet
+    }
+
+The function `PackAll` calls functions `New-Zip` and `New-NuGet`, each of them
+calls `Get-Version`. As a result, `Get-Version` gets invoked twice. This can be
+avoided but some work on the script is needed for that. With tasks in build
+scripts this kind of work is done by the engine.
+
+## Build "Properties"
+
+Although the helper feature `property` (alias of `Get-BuildProperty`) was
+inspired by MSBuild, Invoke-Build's concept of build "properties" is quite
+different (this is one of just a couple of conceptual differences).
+
+Invoke-Build properties are just PowerShell variables and script parameters. So
+far their are the same as MSBuild properties defined in XML scripts (variables)
+and properties that come from command lines (parameters).
+
+But MSBuild also use environment variables accessing them with the same syntax.
+In contrast, Invoke-Build scripts do not use environment variables in the same
+way. They have to be either referenced explicitly as `$env:var` or a variable
+value should be obtained by the helper `property` which allows to inherit an
+existing PowerShell or environment variable value or use a default value.
+
+**Example:** `$DevModuleDir` or `$Configuration` can come to the script below
+by these three ways: as script parameters, as variables defined in the parent
+scope, and as existing environment variables otherwise. Note: if nothing of
+that is the case then `(property DevModuleDir)` throws an exception because
+there is no default value specified. Compare: `(property Configuration
+Release)` never fails, it uses the value `Release`.
+
+    param
+    (
+        $DevModuleDir = (property DevModuleDir),
+        $Configuration = (property Configuration Release)
+    )
+
+    task Install {
+        Copy-Item Bin\$Configuration\MyModule.dll $DevModuleDir\MyModule
+    }
+
+**Caution:** Such build "properties" should be used sparingly with carefully
+chosen names that unlikely can already exist and be not related to the build.
 
 ## Conditional Tasks
 
@@ -184,7 +297,8 @@ transformed into a task like this:
 ## Advanced Incremental Tasks
 
 Not yet mentioned task parameters `Incremental` and `Partial` are used in order
-to define incremental and partial incremental tasks:
+to define incremental and partial incremental tasks. These advanced techniques
+are discussed in here:
 
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
