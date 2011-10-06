@@ -60,3 +60,12 @@ names, e.g. typical: *Build*, *Clean*, *Test*, ...).
         Expression = {$_.Name + ' @ ' + $_.Info.ScriptName}
     } |
     Out-String
+
+## See Also
+
+The included into the package script
+[Build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Build.ps1)
+also uses the parameter `Result` in order to show task summary information if
+the switch `Summary` is present.
+
+----

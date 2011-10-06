@@ -1,0 +1,53 @@
+
+The following variable names are reserved by the build engine: *WhatIf*,
+*BuildRoot*, *BuildFile*, *BuildTask*, *BuildInfo*, *BuildList*. These names
+must not not be used for new variables in the build script scope, including
+build script parameters.
+
+## `$WhatIf`
+
+It is exactly the parameter `WhatIf` of *Invoke-Build.ps1*. It can be used for
+reading (in scripts, not tasks). This makes sense when a build script not just
+adds tasks but does something else that should be avoided if `$WhatIf` is true.
+
+## `$BuildRoot`
+
+By default it is the full path of the build script directory. Build scripts are
+allowed to alter it in special cases, for example:
+
+* It is not suitable to keep a build script in a directory where it works.
+* A build script is designed to work for several or variable directories.
+
+Example:
+
+    param
+    (
+        # Custom build root. Let it still be $BuildRoot by default.
+        $WorkingDirectory = $BuildRoot
+    )
+
+    # Alter the build root. Make sure it is the resolved provider path.
+    $BuildRoot = Convert-Path (Resolve-Path -LiteralPath $WorkingDirectory)
+
+    task ... # It is called with the current location set to the altered root
+
+## `$BuildFile`
+
+It is the full path of the build script. It can be used for reading.
+
+## `$BuildTask`
+
+It is the list of initial tasks being invoked. Normally it is the value of the
+parameter `Task` of *Invoke-Build.ps1*. It can be used for reading.
+
+## `$BuildInfo`, `$BuildList`
+
+These variables are for the build engine. They should not be used by scripts
+and tasks, even for reading.
+
+----
+### Other Variables
+
+The engine uses more variables. All of them are private and their names start
+with '-'. Scripts and tasks should not use such variables (`${-...}`). It is
+unlikely that they ever do but this is still possible and should be avoided.

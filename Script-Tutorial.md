@@ -18,7 +18,7 @@ if it is defined, otherwise the first added task is invoked, that is the task
 
 This build output looks like
 
-    Build  @ .../.build.ps1
+    Build  .../.build.ps1
     Hello (1/1):
     Hello World
     Hello is done, 00:00:00.
@@ -177,15 +177,15 @@ Although the helper feature `property` (alias of `Get-BuildProperty`) was
 inspired by MSBuild, Invoke-Build's concept of build "properties" is quite
 different (this is one of just a couple of conceptual differences).
 
-Invoke-Build properties are just PowerShell variables and script parameters. So
-far their are the same as MSBuild properties defined in XML scripts (variables)
-and properties that come from command lines (parameters).
+Invoke-Build "properties" are just PowerShell variables and script parameters,
+just like MSBuild properties defined in XML scripts (variables) and properties
+that come from command lines (parameters).
 
-But MSBuild also use environment variables accessing them with the same syntax.
-In contrast, Invoke-Build scripts do not use environment variables in the same
-way. They have to be either referenced explicitly as `$env:var` or a variable
-value should be obtained by the helper `property` which allows to inherit an
-existing PowerShell or environment variable value or use a default value.
+But MSBuild also deals with environment variables using the same syntax. In
+contrast, Invoke-Build scripts do not use environment variables in the same
+way. These variables should be either referenced explicitly as `$env:var` or
+obtained using `property` which allows to inherit an existing PowerShell or
+environment variable value or use a default value.
 
 **Example:** `$DevModuleDir` or `$Configuration` can come to the script below
 by these three ways: as script parameters, as variables defined in the parent
