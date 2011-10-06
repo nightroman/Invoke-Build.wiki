@@ -39,7 +39,7 @@ The task *Test* simply dispatches the job to other scripts:
 As far as this script uses the alias `Invoke-Build` then it should work even if
 *Invoke-Build.ps1* is not in the path:
 
-    C:\Scripts\ToolsNotInThePath\Invoke-Build.ps1 Test .build.ps1
+    C:/Scripts/ToolsNotInThePath/Invoke-Build.ps1 Test .build.ps1
 
 Even if there is a copy of *Invoke-Build.ps1* in the path it is not called. But
 it would be called if the above script uses `Invoke-Build.ps1` for nested calls.
