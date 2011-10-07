@@ -118,9 +118,11 @@ are choices:
 * [Task script using *MarkdownSharp*](https://gist.github.com/1223828)
 * [Task script using *Markdown.pl*](https://gist.github.com/1225405)
 
-*MarkdownSharp* version works fine with UTF8 and Unicode but one has to build
-the assembly from the sources ([here](http://code.google.com/p/markdownsharp/)).
+*MarkdownSharp* version works fine with UTF8 and Unicode but one has to obtain
+the assembly (see the gist for details).
 
 *Markdown.pl* ([here](http://daringfireball.net/projects/markdown/))
 requires *perl*. Note: *msysgit* includes *perl* but an alias `perl` has to be
 defined if it is not in the path.
+
+----
