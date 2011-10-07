@@ -14,7 +14,7 @@ otherwise the first added task is invoked.
 
 2) The task parameter `If` is checked. If it is present and evaluates to false
 then the task is skipped. It still may be invoked later if it is called again
-and `If` evaluates to true that time.
+and `If` is defined as a script block which gets true that time.
 
 3) The task jobs are invoked, that is dependent tasks and own scripts in the
 specified order. The jobs are the original jobs defined by the parameter `Jobs`
@@ -28,9 +28,10 @@ parameters `Incremental` or `Partial` are evaluated and compared. If they are
 not specified or outputs are out-of-date then all script jobs are invoked.
 Otherwise all scripts are skipped, only referenced tasks are invoked.
 
-Before any kind of task script is invoked, the current location is set to the
-build script directory `$BuildRoot`. Scripts may change it and they do not have
-to care of restoring it.
+Before any script is invoked (job, condition, inputs, outputs), the current
+location is set to `$BuildRoot` which is the build script directory by default.
+Scripts and tasks may change the current location and they do not have to care
+of restoring it.
 
 As soon as a task gets invoked and succeeds or fails, its contribution to the
 current build is over, the task itself and its parts are never invoked again.
