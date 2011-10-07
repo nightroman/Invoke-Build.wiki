@@ -173,26 +173,26 @@ scripts this kind of work is done by the engine.
 
 ## Build "Properties"
 
-Although the helper feature `property` (alias of `Get-BuildProperty`) was
-inspired by MSBuild, Invoke-Build's concept of build "properties" is quite
-different (this is one of just a couple of conceptual differences).
+Although the helper `property` (alias of `Get-BuildProperty`) is inspired by
+MSBuild, Invoke-Build's concept of build properties is different (this is one
+of just a couple of conceptual differences).
 
-Invoke-Build "properties" are just PowerShell variables and script parameters,
+Invoke-Build properties are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
 that come from command lines (parameters).
 
 But MSBuild also deals with environment variables using the same syntax. In
 contrast, Invoke-Build scripts do not use environment variables in the same
 way. These variables should be either referenced explicitly as `$env:var` or
-obtained using `property` which allows to inherit an existing PowerShell or
-environment variable value or use a default value.
+obtained by the helper `property` which allows to inherit an existing
+PowerShell or environment variable value or use a default value.
 
-**Example:** `$DevModuleDir` or `$Configuration` can come to the script below
-by these three ways: as script parameters, as variables defined in the parent
-scope, and as existing environment variables otherwise. Note: if nothing of
-that is the case then `(property DevModuleDir)` throws an exception because
-there is no default value specified. Compare: `(property Configuration
-Release)` never fails, it uses the value `Release`.
+**Example:** `$DevModuleDir` or `$Configuration` may come to the script below
+in these three ways: as script parameters, as variables defined in a parent
+scope, and as existing environment variables. Note: if nothing of that is the
+case then `(property DevModuleDir)` throws an exception because there is no
+default value specified. But `(property Configuration Release)` does not fail,
+it uses the default value `Release`.
 
     param
     (
@@ -201,7 +201,7 @@ Release)` never fails, it uses the value `Release`.
     )
 
     task Install {
-        Copy-Item Bin\$Configuration\MyModule.dll $DevModuleDir\MyModule
+        Copy-Item Bin/$Configuration/MyModule.dll $DevModuleDir/MyModule
     }
 
 **Caution:** Such build "properties" should be used sparingly with carefully
@@ -265,7 +265,7 @@ In this example `Task2` calls `Task1` as protected and then analyses its error:
         }
     }
 
-## Tasks Jobs Altered by Other Tasks
+## Tasks Jobs Altered By Other Tasks
 
 The task parameters `After` and `Before` are used in order to alter build task
 jobs in special cases, normally when direct changes of task job sequences are
@@ -302,3 +302,5 @@ are discussed in here:
 
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
+
+----
