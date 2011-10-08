@@ -46,27 +46,27 @@ The script adds these features:
 shows the task tree for the task `Pack`
 
     Pack
-        Zip
-            Package
-                ConvertMarkdown
+        Zip (Pack)
+            Package (NuGet, Zip)
+                ConvertMarkdown (Package)
                     {..}
-                Help
+                Help (., Package)
                     {..}
-                UpdateScript
+                UpdateScript (Package, Test)
                     {..}
-                GitStatus
+                GitStatus (Package)
                     {..}
                 {..}
             {..}
-        NuGet
-            Package
-                ConvertMarkdown
+        NuGet (Pack)
+            Package (NuGet, Zip)
+                ConvertMarkdown (Package)
                     {..}
-                Help
+                Help (., Package)
                     {..}
-                UpdateScript
+                UpdateScript (Package, Test)
                     {..}
-                GitStatus
+                GitStatus (Package)
                     {..}
                 {..}
             {..}
