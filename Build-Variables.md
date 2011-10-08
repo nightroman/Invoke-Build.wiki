@@ -1,8 +1,8 @@
 
 The following variable names are reserved by the build engine: *WhatIf*,
 *BuildRoot*, *BuildFile*, *BuildTask*, *BuildInfo*, *BuildList*. These names
-must not not be used for new variables in the build script scope, including
-build script parameters.
+must not be used for new variables in the build script scope, including build
+script parameters.
 
 ## $WhatIf
 
@@ -50,3 +50,5 @@ and tasks, even for reading.
 The engine uses more variables. All of them are private and their names start
 with '-'. Scripts and tasks should not use such variables (`${-...}`). It is
 unlikely that they ever do but this is still possible and should be avoided.
+
+----
