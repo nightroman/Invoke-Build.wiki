@@ -31,7 +31,7 @@ be:
 
 A fixed list of known absolute or relative file paths will do as well:
 
-    -Partial @{ @('README.md', 'Release Notes.md') = ... }
+    -Partial @{ @('README.md', 'Release-Notes.md') = ... }
 
 The inputs are finally resolved by the engine into the full paths piped to the
 outputs if it is a script block (all of them) and to the task script (some of
@@ -56,7 +56,7 @@ outputs the corresponding output path.
 
 A list of known file names will do as well (and the `process` is not needed):
 
-    -Partial @{ ... = @('README.htm', 'Release Notes.htm') }
+    -Partial @{ ... = @('README.htm', 'Release-Notes.htm') }
 
 ## The Script
 
