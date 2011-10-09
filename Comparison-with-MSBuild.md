@@ -31,3 +31,8 @@ They have to be either referenced explicitly as `$env:Name` or a variable value
 should be defined by the helper function `Get-BuildProperty` (`property`) which
 allows to inherit an existing PowerShell or environment variable value or use a
 default value.
+
+MSBuild targets consist of calls to build-in or external tools. Invoke-Build
+tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
+not have to provide numerous tools for scripts, PowerShell has enough tools.
+Only a few extra helpers like `use`, `exec`, `assert`, `property` are added.
