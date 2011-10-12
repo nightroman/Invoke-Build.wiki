@@ -9,12 +9,12 @@ jobs if its value is true.
 Then Invoke-Build invokes the tasks and their jobs as follows:
 
 1) Tasks specified by the parameter `Task` are invoked. If the parameter is not
-specified or is null or empty then the `.` task is invoked if it is defined,
-otherwise the first added task is invoked.
+specified or it is null, empty, or equal to `.` then the `.` task is invoked if
+it is defined, otherwise the first added task is invoked.
 
 2) The task parameter `If` is checked. If it is present and evaluates to false
-then the task is skipped. It still may be invoked later if it is called again
-and `If` is defined as a script block which gets true that time.
+then the task is skipped. The task still may be invoked later if it is called
+again and `If` is defined as a script block which gets true that time.
 
 3) The task jobs are invoked, that is dependent tasks and own scripts in the
 specified order. The jobs are the original jobs defined by the parameter `Jobs`
