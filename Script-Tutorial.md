@@ -111,10 +111,21 @@ Invoke-Build does not require anything special. Variables are available for the
 script code for reading and writing as `$var` and for all tasks for reading as
 `$var` and for writing as `$script:var`.
 
-Script variables exist for their script and its tasks. Nested scripts invoked
-by Invoke-Build have their own script scopes and variables. Parent variables
-can be accessed, normally for reading (via `property`, see later). When a
-script gets processed then all its variables including parameters are gone.
+**Example:** The variable `$Tests` is defined in the script scope. It is
+available for all tasks.
+
+    $Tests = 'SmokeTest.build.ps1', 'MoreTests.build.ps1'
+
+    task Test {
+        foreach($_ in $Tests) {
+            Invoke-Build Test $_
+        }
+    }
+
+Nested scripts invoked by Invoke-Build have their own scopes and variables.
+Parent variables can be accessed, normally for reading. The example variable
+`$Tests` is available in the parent scope for nested scripts
+*SmokeTest.build.ps1* and *MoreTests.build.ps1*.
 
 Tasks may use existing script variables or create new. New script variables are
 normally created for use in other tasks.
@@ -184,8 +195,9 @@ that come from command lines (parameters).
 But MSBuild also deals with environment variables using the same syntax. In
 contrast, Invoke-Build scripts do not use environment variables in the same
 way. These variables should be either referenced explicitly as `$env:var` or
-obtained by the helper `property` which allows to inherit an existing
-PowerShell or environment variable value or use a default value.
+obtained by the helper `property` which allows to inherit a PowerShell or
+environment variable or use a default value. Note: nulls are treated as not
+defined, so that `property` never gets nulls, it fails if nothing is defined.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
 in these three ways: as script parameters, as variables defined in a parent
