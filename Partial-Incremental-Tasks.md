@@ -115,11 +115,12 @@ into the released package instead of the original markdown files).
 The task script *Markdown.tasks.ps1* is not included into the project. There
 are choices:
 
+* [Task script using *MarkdownDeep*](https://gist.github.com/1303971)
 * [Task script using *MarkdownSharp*](https://gist.github.com/1223828)
 * [Task script using *Markdown.pl*](https://gist.github.com/1225405)
 
-*MarkdownSharp* version works fine with UTF8 and Unicode but one has to obtain
-the assembly (see the gist for details).
+*MarkdownDeep* and *MarkdownSharp* versions work fine with UTF8 and Unicode but
+one has to obtain the assembly (see links for details).
 
 *Markdown.pl* ([here](http://daringfireball.net/projects/markdown/))
 requires *perl*. Note: *msysgit* includes *perl* but an alias `perl` has to be
