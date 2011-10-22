@@ -1,5 +1,5 @@
 *Invoke-Build* PowerShell scripts and *MSBuild* XML scripts use different
-syntax. But build flow, scripts structure, and concepts are very similar:
+syntax. But build flow, script structure, and concepts are very similar:
 
     MSBuild                      Invoke-Build
     -------                      ------------
@@ -15,13 +15,19 @@ syntax. But build flow, scripts structure, and concepts are very similar:
     Tasks                        -Jobs, PowerShell script blocks
     AfterTargets, BeforeTargets  -After, -Before
 
-One noticeable difference is that Invoke-Build task jobs combine two MSBuild
-target features together: dependent targets and own target tasks. The `Jobs`
-parameter is a list of strings (dependent task names, analogue of dependent
-targets) and script blocks (analogue of own target tasks). Thus, `Jobs` can
-define classic MSBuild scenarios (dependent tasks first, own scripts second)
-and other scenarios with dependent tasks invoked after or even between script
-jobs.
+## Remarks
+
+MSBuild targets consist of calls to build-in or external tools. Invoke-Build
+tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
+not have to provide numerous tools for scripts, PowerShell has enough tools.
+Only a few extra helpers like `use`, `exec`, `assert`, `property` are added.
+
+Invoke-Build task jobs combine two MSBuild features together: dependent targets
+and own target tasks. The `Jobs` parameter is a list of strings (dependent task
+names, analogue of dependent targets) and script blocks (analogue of own target
+tasks). Thus, `Jobs` can define classic MSBuild scenarios (dependent tasks
+first, own scripts second) and other scenarios with dependent tasks invoked
+after or even between script jobs.
 
 Invoke-Build concept of properties is slightly different. Properties are just
 standard PowerShell variables. Some of them can be specified as build script
@@ -32,7 +38,8 @@ should be defined by the helper function `Get-BuildProperty` (`property`) which
 allows to inherit an existing PowerShell or environment variable value or use a
 default value.
 
-MSBuild targets consist of calls to build-in or external tools. Invoke-Build
-tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
-not have to provide numerous tools for scripts, PowerShell has enough tools.
-Only a few extra helpers like `use`, `exec`, `assert`, `property` are added.
+Invoke-Build introduces the concept of protected task calls and related task
+error analysis (some tasks are allowed to fail without breaking the build and
+other tasks later can take these failures into account in their code). Although
+there is no exact analogue in MSBuild, it is possible to ignore some errors and
+perform actions on errors, too.
