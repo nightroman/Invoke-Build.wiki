@@ -1,5 +1,7 @@
-*Invoke-Build* PowerShell scripts and *MSBuild* XML scripts use different
-syntax. But build flow, script structure, and concepts are very similar:
+MSBuild is yet another build automation tool, part of the .NET Framework.
+Invoke-Build is designed to be very similar. Of course, their scripts use
+different languages (PowerShell and XML) and different built-in and external
+tools. But build flow, script structure, and main concepts are almost the same.
 
     MSBuild                      Invoke-Build
     -------                      ------------
@@ -26,20 +28,15 @@ Invoke-Build task jobs combine two MSBuild features together: dependent targets
 and own target tasks. The `Jobs` parameter is a list of strings (dependent task
 names, analogue of dependent targets) and script blocks (analogue of own target
 tasks). Thus, `Jobs` can define classic MSBuild scenarios (dependent tasks
-first, own scripts second) and other scenarios with dependent tasks invoked
-after or even between script jobs.
+first, own scripts second) and more scenarios with dependent tasks after or
+even between script jobs.
 
-Invoke-Build concept of properties is slightly different. Properties are just
-standard PowerShell variables. Some of them can be specified as build script
-parameters, somewhat similar to MSBuild properties specified in command lines.
-But environment variables are not used automatically in Invoke-Build scripts.
-They have to be either referenced explicitly as `$env:Name` or a variable value
-should be defined by the helper function `Get-BuildProperty` (`property`) which
-allows to inherit an existing PowerShell or environment variable value or use a
-default value.
+Invoke-Build "properties" are usual PowerShell script variables and parameters,
+just like MSBuild properties defined in XML scripts (variables) and properties
+that come from command lines (parameters). MSBuild also deals with environment
+variables using the same syntax. In contrast, Invoke-Build scripts should
+either use them explicitly as `$env:Name` or get by the helper `property`.
 
-Invoke-Build introduces the concept of protected task calls and related task
-error analysis (some tasks are allowed to fail without breaking the build and
-other tasks later can take these failures into account in their code). Although
-there is no exact analogue in MSBuild, it is possible to ignore some errors and
-perform actions on errors, too.
+MSBuild lets to ignore some errors and perform actions on errors. Invoke-Build
+also lets to deal with errors: some tasks are allowed to fail without breaking
+the build and downstream tasks can analyse these errors.
