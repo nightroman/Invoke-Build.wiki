@@ -25,8 +25,8 @@ expressions and the script that produces the output files from the input.
 
 ## The Inputs
 
-It is a list of input file paths or file system items or a script block that
-gets them. For example, for all *.cs* files in the build directory it can be:
+It is a list of input file items or paths or a script block which gets them.
+For example, for all *.cs* files in the build directory it can be:
 
     -Incremental @{ (Get-Item *.cs) = ... }
 
@@ -49,8 +49,8 @@ task fails.
 
 ## The Outputs
 
-It is a list of output file paths or file system items or a script block that
-gets them. A single item is allowed, too. Empty output is an error.
+It is a list of output file paths or a script block which gets them. A single
+file path is allowed, too. Empty output is not allowed.
 
 If any of output items is missing then the task scripts are invoked. Otherwise
 the engine compares timestamps. If the minimum of outputs is less than the
@@ -62,8 +62,8 @@ maximum of inputs then the task scripts are invoked.
 
 The script builds the output files from the input files. There are two helper
 automatic variables defined: the `$Inputs` (array of resolved full input paths)
-and the `$Outputs` (exactly as it was defined). Scripts can but do not have to
-use them, like in this example:
+and the `$Outputs` (exactly as it was defined or returned by a script block).
+Scripts can but do not have to use them, like in this example:
 
     {
         exec { csc /optimize /target:library /out:Library.dll *.cs }

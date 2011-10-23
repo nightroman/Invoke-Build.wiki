@@ -23,9 +23,8 @@ expressions and the script, often with the `process` block in it.
 
 ## The Inputs
 
-It is a list of input file paths or file system items or a script block that
-gets them. For example, for all markdown files in the build directory it can
-be:
+It is a list of input file items or paths or a script block which gets them.
+For example, for all markdown files in the build directory it can be:
 
     -Partial @{ (Get-Item *.md, *.markdown) = ... }
 
@@ -39,14 +38,13 @@ them). All input files must exist, otherwise the task fails.
 
 ## The Outputs
 
-It is a list of output file paths or file system items or a script block that
-gets them. In any case there must be one-to-one correspondence between input
-and output files taking their order into account.
+It is a list of output file paths or a script block which gets them. There must
+be one-to-one correspondence between input and output files taking their order
+into account.
 
-The output is often defined as a script block. In this case the engine invokes
-it with the inputs piped to it. The goal of the script is to transform each
-input path into its output pair. For example, on converting markdown files to
-HTML files it might be:
+If the argument is a script block then it is invoked with the inputs piped to
+it. Its goal is to transform each input path into its output pair. For example,
+on converting markdown files to HTML files it might be:
 
     -Partial @{ ... = {process{ [System.IO.Path]::ChangeExtension($_, 'htm') }} }
 
