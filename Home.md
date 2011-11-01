@@ -19,6 +19,7 @@ like usual due to standard PowerShell parameters and script scope variables.
 ## Appendix
 
 * [Comparison with MSBuild](https://github.com/nightroman/Invoke-Build/wiki/Comparison-with-MSBuild)
+* [Using for test automation](https://github.com/nightroman/Invoke-Build/wiki/Test-Automation)
 * [Build Scripts in Projects](https://github.com/nightroman/Invoke-Build/wiki/Build-Scripts-in-Projects)
 * [Use Wrapper Scripts](https://github.com/nightroman/Invoke-Build/wiki/Use-Wrapper-Scripts)
 
