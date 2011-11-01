@@ -20,7 +20,7 @@ That is why there are shortcomings. Some of them are
 * Log is just bulk of text and this is not quite configurable;
 * Analysis of test results is possible but not right out-of-the-box;
 * There is no time limit, the engine does not stop tests running too long;
-* A failed test stops testing unless it is not called protected by other tests.
+* A failed test stops testing unless it is called protected by other tests.
 
 ## It is tested by itself
 
