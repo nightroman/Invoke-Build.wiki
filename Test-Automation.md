@@ -14,8 +14,8 @@ The following supportive features are offered by the engine right away:
 * Tests are invoked at most once even if triggered by multiple parents;
 * When called with `*`, all tests are invoked, nothing is missing by mistake.
 
-At the same time Invoke-Build is not specifically designed a test system. That
-is why there are shortcomings. Some of them are
+At the same time Invoke-Build is not specifically designed to be a test system.
+That is why there are shortcomings. Some of them are
 
 * Log is just bulk of text and this is not quite configurable;
 * Analysis of test results is possible but not right out-of-the-box;
