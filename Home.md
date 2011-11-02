@@ -1,10 +1,10 @@
 Welcome to the Invoke-Build wiki!
 
-Invoke-Build.ps1 is a build automation tool implemented as a standalone
-PowerShell script. It invokes tasks defined in build scripts written in
-PowerShell with a few domain-specific language features. Build flow and
-concepts are similar to MSBuild. Scripts are similar to psake but look more
-like usual due to standard PowerShell parameters and script scope variables.
+Invoke-Build.ps1 is a build automation tool implemented as a single PowerShell
+script. It invokes tasks defined in build scripts written in PowerShell with
+domain-specific language features. Build flow and concepts are similar to
+MSBuild. Scripts are similar to psake but look more like usual due to standard
+script parameters and script scope variables.
 
 ## Tutorial
 
