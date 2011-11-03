@@ -13,8 +13,7 @@ current PowerShell location, it is invoked simply as
     Invoke-Build
 
 By the convention, if there is no task specified then the `.` task is invoked
-if it is defined, otherwise the first added task is invoked, that is the task
-*Hello*.
+if it is defined, otherwise the first added task is invoked, i.e. *Hello*.
 
 This build output looks like
 
@@ -57,11 +56,11 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
     Invoke-Build Clean, Build
 
-## Task Jobs are Other Tasks and Own Scripts
+## Task Jobs Are Tasks and Scripts
 
-Invoke-Build task job lists combine dependent task references and own scripts
-in any required order. For example, the task `.` in the previous example can be
-extended with own scripts in this way:
+Task jobs are specified by the parameter `Jobs`. This list combines dependent
+task references and own scripts in any required order. For instance, the task
+`.` in the previous example may have its own scripts in addition to tasks:
 
     task . {
         # do some job before the Build
@@ -255,7 +254,7 @@ If a condition is a script block and a task is called more than once then it is
 possible that it is skipped at first due to its condition evaluated to false
 but still invoked later when its condition gets true.
 
-## Protected Task References and Error Analysis
+## Protected Tasks and Error Analysis
 
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as protected (`@{Task = 1}`) by the
@@ -283,7 +282,7 @@ In this example `Task2` calls `Task1` as protected and then analyses its error:
         }
     }
 
-## Tasks Jobs Altered By Other Tasks
+## Tasks Jobs Altered by Other Tasks
 
 The task parameters `After` and `Before` are used in order to alter build task
 jobs in special cases, normally when direct changes of task job sequences are
