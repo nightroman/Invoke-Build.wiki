@@ -114,18 +114,21 @@ script code for reading and writing as `$var` and for all tasks for reading as
 **Example:** The variable `$Tests` is defined in the script scope. It is
 available for all tasks.
 
-    $Tests = 'SmokeTest.build.ps1', 'MoreTests.build.ps1'
+    $Tests = 'SmokeTests.build.ps1', 'MoreTests.build.ps1'
 
     task Test {
         foreach($_ in $Tests) {
-            Invoke-Build Test $_
+            Invoke-Build * $_
         }
     }
 
-Nested scripts invoked by Invoke-Build have their own scopes and variables.
-Parent variables can be accessed, normally for reading. The example variable
-`$Tests` is available in the parent scope for nested scripts
-*SmokeTest.build.ps1* and *MoreTests.build.ps1*.
+**Note:** The special task `*` invokes all tasks starting from roots. It is
+normally used for testing with tests defined as build tasks.
+
+Nested scripts invoked by Invoke-Build have their own script scopes with their
+own parameters and variables. Parent variables can be accessed, normally for
+reading. For example, the variable `$Tests` is available in the parent scope
+for the nested scripts *SmokeTests.build.ps1* and *MoreTests.build.ps1*.
 
 Tasks may use existing script variables or create new. New script variables are
 normally created for use in other tasks.
@@ -150,15 +153,18 @@ package names:
 
     task PackAll Zip, NuGet
 
-## Tasks Are Invoked At Most Once
+## Tasks Are Invoked Once
+
+This is the main principle of build flows. A task can be referenced by other
+tasks many times. But as soon as it is invoked once, its contribution to the
+build is over.
 
 When the task `PackAll` is invoked in the previous example then `Version` is
 referenced twice by the tasks scheduled for the build: at first by `Zip` and
-then by `NuGet`. But in fact it is invoked only when `Zip` is being invoked.
-When it is called by `NuGet` again the engine skips it as already done.
+then by `NuGet`. But in fact it is invoked only when `Zip` calls it.
 
 Imagine, instead of the above *build script* the classic *function library
-script* is used, something like:
+script* is used:
 
     function Get-Version {
         (Get-Item Project.dll).VersionInfo.FileVersion
@@ -173,14 +179,14 @@ script* is used, something like:
     }
 
     function PackAll {
-        Zip
-        NuGet
+        Zip; NuGet
     }
 
-The function `PackAll` calls functions `New-Zip` and `New-NuGet`, each of them
-calls `Get-Version`. As a result, `Get-Version` gets invoked twice. This can be
-avoided but some work on the script is needed for that. With tasks in build
-scripts this kind of work is done by the engine.
+The function `PackAll` calls the functions `New-Zip` and `New-NuGet`, each of
+them calls `Get-Version`. The script scenario is similar to the build example.
+But `Get-Version` is invoked twice doing the same job. This double job can be
+avoided but the script needs some work. With tasks in build scripts this work
+is done by the engine.
 
 ## Build "Properties"
 
