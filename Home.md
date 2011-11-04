@@ -12,10 +12,10 @@ script parameters and script scope variables.
 * [How Build Works](https://github.com/nightroman/Invoke-Build/wiki/How-Build-Works)
 * [Build Variables](https://github.com/nightroman/Invoke-Build/wiki/Build-Variables)
 * [Nested Build Tip](https://github.com/nightroman/Invoke-Build/wiki/Nested-Build-Tip)
-* [Build Result Analysis](https://github.com/nightroman/Invoke-Build/wiki/Build-Result-Analysis)
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
 * [Build and Task Failures](https://github.com/nightroman/Invoke-Build/wiki/Build-and-Task-Failures)
+* [Build Result Analysis](https://github.com/nightroman/Invoke-Build/wiki/Build-Result-Analysis)
 
 ## Appendix
 

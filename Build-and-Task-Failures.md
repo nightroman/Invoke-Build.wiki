@@ -56,3 +56,53 @@ too. The post build event fails if Invoke-Build fails.
         <PostBuildEvent>PowerShell.exe -NoProfile "Invoke-Build ..."</PostBuildEvent>
         <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
     </PropertyGroup>
+
+## How To Fail
+
+There are several ways with more or less important differences.
+
+### Assert
+
+Use `assert` (the alias of `Assert-BuildTrue`) in order to check a condition
+and fail with the default or a custom message if a condition is not evaluated
+to true.
+
+    task Example {
+        assert ... "Something is wrong."
+    }
+
+Error messages from `assert` are distinctive, they emphasize the fact that an
+error is due to unexpected conditions. Error source information points to the
+line of code where `assert` fails.
+
+### Throw
+
+Use standard PowerShell `throw` in order to throw an exception from task code
+(it is often just an error message).
+
+    task Example {
+        throw "Something is wrong."
+    }
+
+Error source information points to the code line where an error is thrown.
+
+### Do Not Write-Error in Tasks
+
+Do not use `Write-Error` in tasks. It works but error source information is
+useless, it points to some engine code that calls a task, not actual error
+source (still, information about failed task and its location is provided).
+
+On the other hand, `Write-Error` can be useful in a function shared between
+tasks if such errors should point to a task which calls a function and causes
+its failure (for example, in case of invalid arguments it is important to know
+where it is called from, so `Write-Error` is better than `throw` or `assert`).
+
+    task Example {
+        Test "invalid name"
+    }
+
+    function Test($Name) {
+        if ($Name -NotMatch '^\w+$') {
+            Write-Error "Invalid name." -ErrorAction Stop
+        }
+    }
