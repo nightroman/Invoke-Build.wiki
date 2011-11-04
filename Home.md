@@ -15,6 +15,7 @@ script parameters and script scope variables.
 * [Build Result Analysis](https://github.com/nightroman/Invoke-Build/wiki/Build-Result-Analysis)
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
+* [About-Build-and-Task-Failures](https://github.com/nightroman/Invoke-Build/wiki/About-Build-and-Task-Failures)
 
 ## Appendix
 
