@@ -63,9 +63,8 @@ There are several ways with more or less important differences.
 
 ### Assert
 
-Use `assert` (the alias of `Assert-BuildTrue`) in order to check a condition
-and fail with the default or a custom message if a condition is not evaluated
-to true.
+Use `assert` (`Assert-BuildTrue`) in order to check for a condition and fail
+with the default or a custom message if a condition is not evaluated to true.
 
     task Example {
         assert ... "Something is wrong."
