@@ -43,14 +43,14 @@ caller analyses the exit code. It is 0 if a build succeeds. Other exit codes
 **MSBuild script**
 
 One special use case is invoking Invoke-Build from MSBuild using the task
-*Exec*. Nothing special is needed for failure detection, this task fails if
-Invoke-Build fails due to not zero exit code.
+*Exec*. Nothing special is needed for failure detection, this task fails due to
+not zero exit code when Invoke-Build fails.
 
     <Exec Command='PowerShell.exe -NoProfile "Invoke-Build ..."'/>
 
-Another MSBuild use case is the *PostBuildEvent* for Visual Studio projects.
-Nothing special is needed for failure detection, too. The post build event
-fails if Invoke-Build fails.
+Another MSBuild use case is *PostBuildEvent* in Visual Studio projects (their
+are also MSBuild scripts). Nothing special is needed for failure detection,
+too. The post build event fails if Invoke-Build fails.
 
     <PropertyGroup>
         <PostBuildEvent>PowerShell.exe -NoProfile "Invoke-Build ..."</PostBuildEvent>
