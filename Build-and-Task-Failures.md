@@ -91,9 +91,9 @@ caller analyses the exit code. It is 0 if a build succeeds. Other exit codes
 
 **MSBuild script**
 
-One special use case is invoking Invoke-Build from MSBuild using the task
-*Exec*. Nothing special is needed for failure detection, this task fails due to
-not zero exit code when Invoke-Build fails.
+One use case is invoking Invoke-Build from MSBuild using the task *Exec*.
+Nothing special is needed for failure detection, this task fails when
+Invoke-Build fails (due to not zero exit code).
 
     <Exec Command='PowerShell.exe -NoProfile "Invoke-Build ..."'/>
 
