@@ -58,9 +58,9 @@ Parent project scripts dispatch common tasks like *Build*, *Install*, *Clean*
 to child scripts, some of them dispatch these tasks further to their children.
 
 One of the scripts in this hierarchy is a build task library which is imported
-by 9 other build scripts. Another point of interest is use of the `property` in
-many scripts; it allows to inherit some parent values in child scripts and not
-to specify them explicitly in parent scripts on task dispatching.
+by 9 other build scripts. Another point of interest is use of `property`. It
+gets parent script values in child scripts, parents do not have to to specify
+them explicitly on task dispatching.
 
 * [.build.ps1 - root build script dispatches tasks to 2 child projects](http://code.google.com/p/farnet/source/browse/trunk/.build.ps1)
     * [PowerShellFar.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1)

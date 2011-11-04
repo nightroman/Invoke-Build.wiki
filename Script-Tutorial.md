@@ -46,7 +46,7 @@ because it is defined. It builds the project and cleans after that.
 Points of interest:
 
 * `use` is the alias of `Use-BuildAlias` which is used in order to simplify calls to external tools like MSBuild;
-* `exec` is the alias of `Invoke-BuildExec` which helps to call an executable and check for valid exit codes;
+* `exec` is the alias of `Invoke-BuildExec` which is used to call an executable and check for valid exit codes;
 * Tasks `Build` and `Clean` consist of one script job and do not reference other tasks;
 * The task `.` consists of two task jobs and does not have its own script jobs.
 * The task `.` is invoked by default.
@@ -200,9 +200,9 @@ that come from command lines (parameters).
 But MSBuild also deals with environment variables using the same syntax. In
 contrast, Invoke-Build scripts do not use environment variables in the same
 way. These variables should be either referenced explicitly as `$env:var` or
-obtained by the helper `property` which allows to inherit a PowerShell or
-environment variable or use a default value. Note: nulls are treated as not
-defined, so that `property` never gets nulls, it fails if nothing is defined.
+obtained by the helper `property`. It gets a value of session or environment
+variable or a default value. Note: nulls are treated as not defined, so that
+`property` never gets nulls, it fails if nothing is defined.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
 in these three ways: as script parameters, as variables defined in a parent
@@ -226,8 +226,8 @@ chosen names that unlikely can already exist and be not related to the build.
 
 ## Conditional Tasks
 
-The task parameter `If` allows to specify a condition, either a value evaluated
-on creation or a script block evaluated on invocation. If it is present and
+The task parameter `If` specifies a condition, either a value evaluated on
+creation or a script block evaluated on invocation. If it is present and
 evaluated to false then the task jobs are not invoked.
 
 In the following example the task `MakeHelp` is invoked only if the current

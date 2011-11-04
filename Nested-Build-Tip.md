@@ -18,9 +18,9 @@ have to search for it. In contrast, the command `Invoke-Build.ps1` makes
 PowerShell to search through files in the path, this takes time. Example:
 *Demo/.build.ps1* takes 10% less time with this alias introduced.
 * The script *Invoke-Build.ps1* does not have to be located in the path.
-This also allows to archive or deploy build scripts with a copy of the script
-*Invoke-Build.ps1* and then be able to invoke builds using that copy without
-conflicts with, say, a newer version of *Invoke-Build.ps1* in the path.
+It is also possible to package build scripts with a copy of *Invoke-Build.ps1*
+and then be able to invoke builds using that copy without conflicts with, say,
+newer version of *Invoke-Build.ps1* in the path.
 
 **Example**
 

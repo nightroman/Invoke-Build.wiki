@@ -1,17 +1,18 @@
 
-Build and task failures are various exceptions and terminating errors. Not
-terminating PowerShell errors are not failures, they are completely ignored.
-Note that the engine sets `$ErrorActionPreference = 'Stop'`, so that errors by
-default are terminating unless error action preference is changed or specified
-explicitly as something else on cmdlet invocations.
+Build and task failures are exceptions and terminating errors. Not terminating
+errors are not failures, they are completely ignored. Note that the engine sets
+`$ErrorActionPreference = 'Stop'`, so that errors are terminating by default.
+But error action preference can be changed by build scripts for all its tasks
+or error action can be specified on invocation of a command.
 
-Invoke-Build invokes build scripts and their tasks, catches their failures and
-basically re-throws them after logging and doing some extra checks for tasks
-(tasks do not fail the build if their references are protected: `@{Task=1}`).
+Invoke-Build invokes build scripts and their tasks, catches errors and mostly
+re-throws them after logging and doing some extra checks for tasks (tasks do
+not break builds if their references are protected as `@{Task=1}`).
 
 ## How To Fail
 
-There are several ways with more or less important differences.
+There are several ways to cause failures with more or less important
+differences in errors.
 
 ### Assert
 

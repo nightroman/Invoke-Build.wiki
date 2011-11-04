@@ -1,5 +1,5 @@
 
-The Invoke-Build parameter `Result` allows to store build statistics like
+The Invoke-Build parameter `Result` is used to store build statistics like
 invoked task objects, error and warning messages, error and warning counts.
 
 For example, if a build script have tasks which are called protected (notation
