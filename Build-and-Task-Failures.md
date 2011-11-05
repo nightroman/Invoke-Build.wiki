@@ -61,10 +61,10 @@ where it is called from, so `Write-Error` is better than `throw` or `assert`).
 
 ## Build Failure Detection
 
-**PowerShell script**
+### PowerShell script
 
 If Invoke-Build is called from PowerShell and a caller is about to process
-failures then `try..catch` pattern should be used.
+failures then `try..catch` should be used.
 
     try {
         Invoke-Build ...
@@ -74,7 +74,7 @@ failures then `try..catch` pattern should be used.
         ...
     }
 
-**Batch script**
+### Batch script
 
 If Invoke-Build is called by other applications with *PowerShell.exe* then a
 caller analyses the exit code. It is 0 if a build succeeds. Other exit codes
@@ -90,7 +90,7 @@ caller analyses the exit code. It is 0 if a build succeeds. Other exit codes
     echo Build FAILED.
     exit 1
 
-**MSBuild script**
+### MSBuild script
 
 One use case is invoking Invoke-Build from MSBuild using the task *Exec*.
 Nothing special is needed for failure detection, this task fails when
