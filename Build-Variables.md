@@ -1,14 +1,19 @@
 
 The following variable names are reserved by the build engine: *WhatIf*,
-*BuildRoot*, *BuildFile*, *BuildTask*, *BuildInfo*, *BuildList*. These names
-must not be used for new variables in the build script scope, including build
-script parameters.
+*BuildRoot*, *BuildFile*, *BuildTask*, *BuildHook*, *BuildInfo*, *BuildList*.
+These names must not be used for new variables in the build script scope,
+including build script parameters.
 
 ## $WhatIf
 
-It is exactly the parameter `WhatIf` of *Invoke-Build.ps1*. It can be used for
-reading (in scripts, not tasks). This makes sense when a build script not just
-adds tasks but does something else that should be avoided if `$WhatIf` is true.
+It is the parameter *WhatIf* of *Invoke-Build.ps1*. It can be used for reading
+in scripts, not tasks. This makes sense when a build script not just adds tasks
+but does something else that should be avoided if `$WhatIf` is true.
+
+`$WhatIf` is true in the following cases:
+
+* The switch *WhatIf* is present on Invoke-Build invocation;
+* Invoke-Build is invoked with the special task *?* (show/get task list without invoking).
 
 ## $BuildRoot
 
@@ -38,9 +43,9 @@ It is the full path of the build script. It can be used for reading.
 ## $BuildTask
 
 It is the list of initial tasks being invoked. Normally it is the value of the
-parameter `Task` of *Invoke-Build.ps1*. It can be used for reading.
+parameter *Task* of *Invoke-Build.ps1*. It can be used for reading.
 
-## $BuildInfo, $BuildList
+## $BuildHook, $BuildInfo, $BuildList
 
 These variables are for the build engine. They should not be used by scripts
 and tasks, even for reading.
