@@ -2,12 +2,10 @@
 Build and task failures are exceptions and terminating errors. Not terminating
 errors are not failures, they are completely ignored. Note that the engine sets
 `$ErrorActionPreference = 'Stop'`, so that errors are terminating by default.
-But error action preference can be changed by build scripts for all its tasks
-or error action can be specified on invocation of a command.
 
 Invoke-Build invokes build scripts and their tasks, catches errors and mostly
-re-throws them after logging and doing some extra checks for tasks (tasks do
-not break builds if their references are protected as `@{Task=1}`).
+re-throws them after logging and doing some extra checks for tasks (failed
+tasks do not fail builds if their references are protected as `@{Task=1}`).
 
 ## How To Fail
 
@@ -23,9 +21,9 @@ with the default or a custom message if a condition is not evaluated to true.
         assert ... "Something is wrong."
     }
 
-Error messages from `assert` are distinctive, they emphasize the fact that an
-error is due to unexpected conditions. Error source information points to the
-line of code where `assert` fails.
+Error messages from `assert` are distinctive, they emphasize that errors are
+due to unexpected conditions. Error source information points to the line of
+code where `assert` fails.
 
 ### Throw
 
@@ -46,8 +44,8 @@ source (still, information about failed task and its location is provided).
 
 On the other hand, `Write-Error` can be useful in a function shared between
 tasks if such errors should point to a task which calls a function and causes
-its failure (for example, in case of invalid arguments it is important to know
-where it is called from, so `Write-Error` is better than `throw` or `assert`).
+its failure. For example, in case of invalid arguments it is important to know
+where it is called from, so `Write-Error` is better than `throw` or `assert`.
 
     task Example {
         Test "invalid name"
