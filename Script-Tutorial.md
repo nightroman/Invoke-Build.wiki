@@ -13,19 +13,19 @@ current PowerShell location, it is invoked simply as
     Invoke-Build
 
 By the convention, if there is no task specified then the `.` task is invoked
-if it is defined, otherwise the first added task is invoked, i.e. *Hello*.
+if it is defined, otherwise the first added task, `Hello` in this script.
 
-This build output looks like
+Build output looks like
 
     Build  .../.build.ps1
     Hello (1/1):
     Hello World
-    Hello is done, 00:00:00.
-    Build succeeded. 1 tasks, 0 errors, 0 warnings, 00:00:00.0468009.
+    Done Hello, 00:00:00
+    Build succeeded. 1 tasks, 0 errors, 0 warnings, 00:00:00.0468006
 
 ## More Real Script
 
-This script defines three tasks: the `Build` builds a C# project, `Clean`
+This script defines three tasks: `Build` builds a C# project, `Clean`
 removes temporary data, and the task `.` invokes `Build` and then `Clean`:
 
     use $null MSBuild

@@ -20,13 +20,13 @@ information and perform some actions on errors:
         ...
     }
 
-In addition to the main script results (`Tasks`, `Messages`, `ErrorCount`,
-`WarningCount`) the result also contains total information which includes
-results of nested Invoke-Build calls, if any. Such result properties are
-`AllTasks`, `AllMessages`, `AllErrorCount`, `AllWarningCount`. Thus, if in
-the above example *Tests.build.ps1* tasks call Invoke-Build with other test
-scripts then a caller may want to check for `$Result.AllErrorCount` in order to
-be sure that nothing has really failed, even in nested builds.
+In addition to the main script data `Tasks`, `Messages`, `ErrorCount`, and
+`WarningCount` the result contains aggregate data of all invoked build scripts
+including the main and all nested. Such result properties are `AllTasks`,
+`AllMessages`, `AllErrorCount`, `AllWarningCount`. If in the above example
+*Tests.build.ps1* tasks call Invoke-Build with other test scripts then a caller
+may want to check for `$Result.AllErrorCount` in order to be sure that nothing
+has failed, even in nested builds.
 
 ## Example: Show All Tasks Summary
 
@@ -47,7 +47,7 @@ This code snippet shows all tasks summary after the build (even failed).
 
 This code snippet shows all tasks ordered by the `Elapsed` times and adds task
 `ScriptName`s to task names (this is useful if different scripts have same task
-names, e.g. typical: *Build*, *Clean*, *Test*, ...).
+names, e.g. typical: `Build`, `Clean`, `Test`, ...).
 
     # Invoke the build and keep results in the variable Result
     Invoke-Build -Result Result

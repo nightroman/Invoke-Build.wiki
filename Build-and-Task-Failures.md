@@ -1,11 +1,11 @@
 
-Build and task failures are exceptions and terminating errors. Not terminating
-errors are not failures, they are completely ignored. Note that the engine sets
-`$ErrorActionPreference = 'Stop'`, so that errors are terminating by default.
+Build and task failures are exceptions and terminating errors, not terminating
+errors are ignored. By default all errors are terminating because the engine
+sets `$ErrorActionPreference = 'Stop'` before invoking build scripts.
 
 Invoke-Build invokes build scripts and their tasks, catches errors and mostly
 re-throws them after logging and doing some extra checks for tasks (failed
-tasks do not fail builds if their references are protected as `@{Task=1}`).
+tasks do not break if their references are protected as `@{Task=1}`).
 
 ## How To Fail
 
@@ -18,12 +18,12 @@ Use `assert` (`Assert-BuildTrue`) in order to check for a condition and fail
 with the default or a custom message if a condition is not evaluated to true.
 
     task Example {
-        assert ... "Something is wrong."
+        assert (...) "Something is wrong."
     }
 
-Error messages from `assert` are distinctive, they emphasize that errors are
-due to unexpected conditions. Error source information points to the line of
-code where `assert` fails.
+Error messages from `assert` are distinctive, they emphasize failures caused by
+unexpected conditions. Error source information points to the line of code
+where `assert` fails.
 
 ### Throw
 
@@ -38,14 +38,15 @@ Error source information points to the code line where an error is thrown.
 
 ### Do Not Write-Error in Tasks
 
-Do not use `Write-Error` in tasks. It works but error source information is
-useless, it points to some engine code that calls a task, not actual error
-source (still, information about failed task and its location is provided).
+Do not use `Write-Error` in tasks. It works but error source information is not
+quite useful, it points to some engine code that calls a task, not actual error
+source.
 
 On the other hand, `Write-Error` can be useful in a function shared between
 tasks if such errors should point to a task which calls a function and causes
 its failure. For example, in case of invalid arguments it is important to know
-where it is called from, so `Write-Error` is better than `throw` or `assert`.
+where a function is called from. In this case `Write-Error` errors are more
+useful than errors produced by `throw` or `assert`.
 
     task Example {
         Test "invalid name"
@@ -76,7 +77,7 @@ failures then `try..catch` should be used.
 
 If Invoke-Build is called by other applications with *PowerShell.exe* then a
 caller analyses the exit code. It is 0 if a build succeeds. Other exit codes
-(normally 1) are for failures.
+are for failures.
 
     PowerShell.exe -NoProfile -Command "Invoke-Build ..."
     if ERRORLEVEL 1 goto fail
