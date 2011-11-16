@@ -4,6 +4,10 @@ The following variable names are reserved by the build engine: *WhatIf*,
 These names must not be used for new variables in the build script scope,
 including build script parameters.
 
+The special variable `$_` can be defined and visible. Scripts and tasks can use
+it as their own, that is assign at first and then use. They must not make any
+assumptions about its incoming value and use it without assignment.
+
 ## $WhatIf
 
 It is the parameter *WhatIf* of *Invoke-Build.ps1*. It can be used for reading
