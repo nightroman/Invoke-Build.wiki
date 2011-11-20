@@ -1,17 +1,17 @@
 Welcome to the Invoke-Build wiki!
 
-Invoke-Build.ps1 is a build automation tool implemented as a single PowerShell
-script. It invokes tasks defined in build scripts written in PowerShell with
-domain-specific language features. Build flow and concepts are similar to
-MSBuild. Scripts are similar to psake but look more like usual due to standard
-script parameters and script scope variables.
+Invoke-Build.ps1 (engine) and Invoke-Builds.ps1 (parallel engine) are build and
+test automation tools implemented as PowerShell scripts. They invoke tasks from
+scripts written in PowerShell with domain-specific language. Build flow and
+concepts are similar to MSBuild. Scripts are similar to psake but look more
+like usual due to standard script parameters and script scope variables.
 
 ## Tutorial
 
 * [Script Tutorial](https://github.com/nightroman/Invoke-Build/wiki/Script-Tutorial)
 * [How Build Works](https://github.com/nightroman/Invoke-Build/wiki/How-Build-Works)
-* [Build Variables](https://github.com/nightroman/Invoke-Build/wiki/Build-Variables)
-* [Nested Build Tip](https://github.com/nightroman/Invoke-Build/wiki/Nested-Build-Tip)
+* [Special Variables](https://github.com/nightroman/Invoke-Build/wiki/Special-Variables)
+* [Special Aliases](https://github.com/nightroman/Invoke-Build/wiki/Special-Aliases)
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
 * [Build and Task Failures](https://github.com/nightroman/Invoke-Build/wiki/Build-and-Task-Failures)

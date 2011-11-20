@@ -19,10 +19,13 @@ That is why there are shortcomings. Some of them are
 
 * Log is just bulk of text and this is not quite configurable;
 * Analysis of test results is possible but not right out-of-the-box;
-* There is no time limit, the engine does not stop tests running too long;
-* A failed test stops testing unless it is called protected by other tests.
+* There is no time limit, the engine does not stop tests running too long [1];
+* A failed test stops testing unless it is called protected by other tests [1].
 
-## It is tested by itself
+[1] These issues can be partially bypassed by using several test scripts and
+invoking them as parallel builds by *Invoke-Builds.ps1*.
+
+## Invoke-Build is tested by itself
 
 The Invoke-Build package includes a number of build scripts in *Demo*. They
 represent the hierarchy of tests testing the build engine. The root script
