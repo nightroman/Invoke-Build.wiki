@@ -57,7 +57,7 @@ names, e.g. typical: `Build`, `Clean`, `Test`, ...).
     Sort-Object Elapsed |
     Format-Table -AutoSize Elapsed, @{
         Name = 'Task'
-        Expression = {$_.Name + ' @ ' + $_.Info.ScriptName}
+        Expression = {$_.Name + ' @ ' + $_.InvocationInfo.ScriptName}
     } |
     Out-String
 
