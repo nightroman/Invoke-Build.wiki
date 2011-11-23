@@ -7,6 +7,11 @@ Invoke-Build invokes build scripts and their tasks, catches errors and mostly
 re-throws them after logging and doing some extra checks for tasks (failed
 tasks do not break if their references are protected as `@{Task=1}`).
 
+Safe mode. If a build is invoked with the switch `Safe` then the engine stores
+an error as the property `Error` of the result object and returns quietly. Note
+that exceptions are still possible in safe mode, they are not build failures
+but fatal errors like invalid arguments, missing build scripts, and etc.
+
 ## How To Fail
 
 There are several ways to cause failures with more or less important
@@ -69,8 +74,18 @@ failures then `try..catch` should be used.
         Invoke-Build ...
     }
     catch {
-        # build has failed, $_ is the error
-        ...
+        # build failed, $_ is the error
+    }
+
+Alternatively, a build can be invoked with the switch `Safe` (enables safe
+mode) and the parameter `Result` (needed in order to check for an error).
+
+    Invoke-Build -Safe -Result Result ...
+    if ($Result.Error) {
+        # build failed, $Result.Error is the error
+    }
+    else {
+        # build succeeded
     }
 
 ### Batch script
