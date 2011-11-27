@@ -9,6 +9,7 @@ like usual due to standard script parameters and script scope variables.
 ## Tutorial
 
 * [Script Tutorial](https://github.com/nightroman/Invoke-Build/wiki/Script-Tutorial)
+* [Parallel Builds](https://github.com/nightroman/Invoke-Build/wiki/Parallel-Builds)
 * [How Build Works](https://github.com/nightroman/Invoke-Build/wiki/How-Build-Works)
 * [Special Variables](https://github.com/nightroman/Invoke-Build/wiki/Special-Variables)
 * [Special Aliases](https://github.com/nightroman/Invoke-Build/wiki/Special-Aliases)
