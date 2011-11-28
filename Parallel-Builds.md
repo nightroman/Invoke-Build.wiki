@@ -31,25 +31,37 @@ flows specified by different tasks do not conflict:
         @{File='Project4.build.ps1'; Parameters=@{Configuration='Release'}}
     )
 
-### Avoid Host Cmdlets And Members
+### Start/Completion Order Is Not Known
+
+Build logs are shown in the same order as builds are specified in the list. But
+the order of start and completion times is not known or guaranteed to be always
+the same. That is why builds in the build list should be independent.
+
+For instance, the example is not composed correctly if *Project4* depends on
+*Project1*, that is build of *Project1* should be completed before build of
+*Project4* starts. This is not guaranteed. Besides, if build of *Project1*
+fails then build of *Project4* starts anyway, this is usually not good.
+
+### Avoid Host Cmdlets And UI Members
 
 Any user interaction, host cmdlets and UI members should be removed from
 scripts designed for parallel builds.
 
-Alternatively, some scripts may be prepared to work in standard and parallel
-modes differently. The best way is to use a script parameter telling what the
-current mode is (say, the switch `-Parallel`).
+Alternatively, scripts may be prepared to work in standard and parallel modes
+differently. The best way is to use a script parameter telling what the current
+mode is (say, the switch `-Parallel`).
 
-In many cases this simple trick may be enough: check the host name, if it is
-*Default Host* then host cmdlets and members should not be used or should be
-redefined. `Write-Host`, for example, can be redefined for doing nothing:
+In many cases this simple trick may be enough: check the host name. If it is
+*Default Host* then host cmdlets and members should be avoided, replaced with
+something else, or redefined. `Write-Host`, for example, can be redefined for
+doing nothing:
 
     # Define empty Write-Host for the default host
     if ($Host.Name -eq "Default Host") {
         function Write-Host {}
     }
 
-Be aware that there are more things to avoid in parallel builds. Unfortunately
-it is not that easy to list them all. Just one example: `Out-String` does not
-work properly if strict mode is enabled with some hosts, see
+There are more things to avoid in parallel builds. Unfortunately it is not that
+easy to list them all. Just one example: `Out-String` does not work properly if
+strict mode is enabled with some hosts, see
 [Connect](https://connect.microsoft.com/PowerShell/feedback/details/708182).
