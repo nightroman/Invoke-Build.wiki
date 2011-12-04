@@ -1,5 +1,5 @@
 
-## Invoke-Build (this project, PowerShell)
+## Invoke-Build (this project, PowerShell scripts)
 
 [.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
 
@@ -13,11 +13,12 @@ The script automates project tasks like:
     * zip for the project downloads
     * NuGet for the NuGet Gallery
 
-## Mdbc (C#, PowerShell binary module)
+## SplitPipeline, Mdbc (C#, PowerShell modules)
 
-[.build.ps1](https://github.com/nightroman/Mdbc/blob/master/.build.ps1)
+* [SplitPipeline/.build.ps1](https://github.com/nightroman/SplitPipeline/blob/master/.build.ps1)
+* [Mdbc/.build.ps1](https://github.com/nightroman/Mdbc/blob/master/.build.ps1)
 
-This script is an example of mixed build tools: Invoke-Build and MSBuild work
+These scripts are examples of mixed build tools: Invoke-Build and MSBuild work
 together and call each other. See how the configuration parameter is passed in
 both directions.
 
@@ -32,9 +33,11 @@ command line is:
 
     PowerShell.exe -NoProfile "Invoke-Build PostBuild $(ProjectDir)..\.build.ps1 @{Configuration='$(ConfigurationName)'}"
 
-Other tasks are typical: clean, test, build help, create zip packages.
+Other tasks are typical: clean, test, build and test help, create Zip and NuGet
+packages. Both projects use Invoke-Build for testing, each test is represented
+by a task in a test build script.
 
-## Helps (PowerShell)
+## Helps (PowerShell script)
 
 [.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
