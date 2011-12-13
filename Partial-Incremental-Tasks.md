@@ -64,11 +64,11 @@ with missing or out-of-date output are piped.
 Though it is not mandatory, it is typical for partial incremental task scripts
 to have the `process` block. This block is called for each input path. The
 current input and output paths are represented by the automatic variables `$_`
-and `$$` respectively. The script processes the input file `$_` and
-creates or updates the output file `$$`:
+and `$2` respectively. The script processes the input file `$_` and
+creates or updates the output file `$2`:
 
     {process{
-        # convert the file $_ into the file $$
+        # convert the file $_ into the file $2
         ...
     }}
 
@@ -82,7 +82,7 @@ after the `process` iterations. They can use the automatic variables `$Inputs`
             ...
         }
         process {
-            # convert the file $_ into the file $$
+            # convert the file $_ into the file $2
             ...
         }
         end {
@@ -94,7 +94,7 @@ after the `process` iterations. They can use the automatic variables `$Inputs`
 Note: in PowerShell if a script block is just code with no `begin`, `process`,
 and `end` blocks then it is treated as the `end` block. A partial incremental
 task can be defined in this way but the code has to deal with entire `$Inputs`
-and `$Outputs` instead of `$_` and `$$`.
+and `$Outputs` instead of `$_` and `$2`.
 
     {
         # convert all $Inputs files into $Outputs files
