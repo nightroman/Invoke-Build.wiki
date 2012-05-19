@@ -24,5 +24,6 @@ like usual due to standard script parameters and script scope variables.
 * [Using for Test Automation](https://github.com/nightroman/Invoke-Build/wiki/Using-for-Test-Automation)
 * [Build Scripts in Projects](https://github.com/nightroman/Invoke-Build/wiki/Build-Scripts-in-Projects)
 * [Use Wrapper Scripts](https://github.com/nightroman/Invoke-Build/wiki/Use-Wrapper-Scripts)
+* [Build Graphs](https://github.com/nightroman/Invoke-Build/wiki/Build-Graphs)
 
 ----
