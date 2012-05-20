@@ -20,7 +20,7 @@ like usual due to standard script parameters and script scope variables.
 
 ## Appendix
 
-* [Visualization of Build Graphs](https://github.com/nightroman/Invoke-Build/wiki/Build-Graphs)
+* [Visualization of Build Graphs](https://github.com/nightroman/Invoke-Build/wiki/Visualization-of-Build-Graphs)
 * [Comparison with MSBuild](https://github.com/nightroman/Invoke-Build/wiki/Comparison-with-MSBuild)
 * [Using for Test Automation](https://github.com/nightroman/Invoke-Build/wiki/Using-for-Test-Automation)
 * [Build Scripts in Projects](https://github.com/nightroman/Invoke-Build/wiki/Build-Scripts-in-Projects)
