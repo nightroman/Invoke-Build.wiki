@@ -17,3 +17,9 @@ shows some more features provided by *Show-BuildGraph.ps1*:
 - Protected calls are shown as dotted edges.
 
 ![picture](https://github.com/downloads/nightroman/Invoke-Build/BuildGraphMdbc.png)
+
+Such pictures are useful for build analysis, troubleshooting, refactoring, and
+etc. For instance, it is easy to see that the *Pack* task and its related tasks
+can be safely moved altogether to a separate build script in the second example
+without changing its logic and duplicating code. In the first example this is
+presumably not the case.
