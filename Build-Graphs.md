@@ -5,15 +5,15 @@ build script task dependencies using *dot*, the tool from
 
 For example, here is the build task graph created for the build script of this
 project. Note that tasks with own code are shown as boxes, tasks that simply
-call other tasks are shown as ovals.
+trigger other tasks are shown as ovals.
 
 ![picture](https://github.com/downloads/nightroman/Invoke-Build/BuildGraphThis.png)
 
 This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/master/.build.ps1))
-shows some more features:
+shows some more features provided by *Show-BuildGraph.ps1*:
 
-- Task call numbers are shown.
-- Calls edges go from top to bottom.
+- Task call numbers can be shown.
+- Call edges can go from top to bottom.
 - Protected calls are shown as dotted edges.
 
 ![picture](https://github.com/downloads/nightroman/Invoke-Build/BuildGraphMdbc.png)
