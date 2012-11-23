@@ -28,10 +28,9 @@ existing checkpoint file:
 
 ### Preparing Build Scripts For Persistent Builds
 
-Scripts which do not set data used by other tasks (script parameters, script
-scope variables, global variables, etc.) are normally ready for persistent
-builds. Other scripts have to define two functions `Export-Build` and
-`Import-Build`.
+Scripts which do not set data used by tasks (script parameters, script scope
+variables, global variables, etc.) are normally ready for persistent builds.
+Other scripts have to define two functions `Export-Build` and `Import-Build`.
 
 `Export-Build` is called after each task of a persistent build. It outputs data
 to be exported to a checkpoint file. `Import-Build` is called once on resuming
