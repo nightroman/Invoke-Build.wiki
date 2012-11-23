@@ -4,27 +4,29 @@ automated with persistent builds that can be resumed after interruptions.
 
 ### Starting Persistent Builds
 
-In order to make a build persistent use the parameter `Persist` and provide a
-file path where checkpoints are stored after each completed task. In addition
+In order to make a build persistent use the parameter `Checkpoint` and provide
+a file path where checkpoints are stored after each completed task. In addition
 provide at least one of the parameters `Task`, `File`, or `Parameters` even
-with default values. Otherwise the build resumes instead of starting. For
-example, this command starts a persistent build with the task `.`, the default
-build file, and no parameters:
+with default values. Otherwise the build resumes instead of starting.
 
-    Invoke-Build . -Persist checkpoint.clixml
+For example, this command starts a persistent build with the task `.`, the
+default build file, and no parameters:
+
+    Invoke-Build . -Checkpoint checkpoint.clixml
 
 Note that the `.` task is the default but it cannot be omitted in this example
 because in such a case the build resumes, not starts.
 
 ### Resuming Persistent Builds
 
-In order to resume an interrupted build use the same parameter `Persist` with
-an existing file which was created by a previously interrupted build. Do not
-use any of `Task`, `File`, or `Parameters` because these data are restored from
-the specified file. For example, this command resumes the build from the
-existing checkpoint file:
+In order to resume an interrupted build use the same parameter `Checkpoint`
+with an existing file which was created by a previously interrupted build. Do
+not use any of `Task`, `File`, or `Parameters` because these data are restored
+from the specified file.
 
-    Invoke-Build -Persist checkpoint.clixml
+For example, this command resumes the build from the existing checkpoint file:
+
+    Invoke-Build -Checkpoint checkpoint.clixml
 
 ### Preparing Build Scripts For Persistent Builds
 
@@ -65,3 +67,5 @@ Note that script parameters are also variables in the script scope. But they
 have to be exported and imported only if they are changed during the build or
 their default values are calculated by not constant expressions, for example,
 by calling the function `Get-BuildProperty` (alias `property`).
+
+NOTE: Some data are not suitable for clixml serialization.
