@@ -1,7 +1,7 @@
 
 The Invoke-Build parameter `Result` is used to tell where to store build
-results like invoked task objects, error and warning messages, error and
-warning counts, and an error that stops a build.
+results like invoked task objects, error and warning messages, list of all
+tasks, and an error that stops a build.
 
 For example, if a build script have tasks which are called protected (notation
 `@{Task=1}`), then the build may succeed, that is complete without terminating
@@ -11,8 +11,8 @@ information and perform some actions on errors:
     # Build
     Invoke-Build Test Tests.build.ps1 -Result Result
 
-    # Analyse the ErrorCount
-    if ($Result.ErrorCount) {
+    # Analyse the Errors
+    if ($Result.Errors.Count) {
         Write-Warning "Some tests failed."
         ...
     }
@@ -20,14 +20,6 @@ information and perform some actions on errors:
         Write-Host "All tests succeeded."
         ...
     }
-
-In addition to the main script data `Tasks`, `Messages`, `ErrorCount`, and
-`WarningCount` the result contains aggregate data of all invoked build scripts
-including the main and all nested. Such result properties are `AllTasks`,
-`AllMessages`, `AllErrorCount`, `AllWarningCount`. If in the above example
-*Tests.build.ps1* tasks call Invoke-Build with other test scripts then a caller
-may want to check for `$Result.AllErrorCount` in order to be sure that nothing
-has failed, even in nested builds.
 
 ## Example: Show All Tasks Summary
 
@@ -39,9 +31,7 @@ This code snippet shows all tasks summary after the build (even failed).
     }
     finally {
         # Show task summary information after the build
-        $Result.AllTasks |
-        Format-Table Elapsed, Name, Error -AutoSize |
-        Out-String
+        $Result.Tasks | Format-Table Elapsed, Name, Error -AutoSize
     }
 
 ## Example: Show Task Durations and Script Names
@@ -54,13 +44,12 @@ names, e.g. typical: `Build`, `Clean`, `Test`, ...).
     Invoke-Build -Result Result
 
     # Show invoked tasks ordered by Elapsed with ScriptName included
-    $Result.AllTasks |
+    $Result.Tasks |
     Sort-Object Elapsed |
     Format-Table -AutoSize Elapsed, @{
         Name = 'Task'
         Expression = {$_.Name + ' @ ' + $_.InvocationInfo.ScriptName}
-    } |
-    Out-String
+    }
 
 ## See Also
 
@@ -68,5 +57,3 @@ The included into the package script
 [Build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Build.ps1)
 also uses the parameter `Result` in order to show task summary information if
 the switch `Summary` is present.
-
-----

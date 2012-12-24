@@ -19,8 +19,8 @@ differences in errors.
 
 ### Assert
 
-Use `assert` (`Assert-BuildTrue`) in order to check for a condition and fail
-with the default or a custom message if a condition is not evaluated to true.
+Use `assert` (`Assert-Build`) in order to check for a condition and fail with
+the default or a custom message if a condition is not evaluated to true.
 
     task Example {
         assert (...) "Something is wrong."
@@ -98,11 +98,11 @@ are for failures.
     if ERRORLEVEL 1 goto fail
 
     echo Build succeeded.
-    exit 0
+    exit /b 0
 
     :fail
     echo Build FAILED.
-    exit 1
+    exit /b 1
 
 ### MSBuild script
 

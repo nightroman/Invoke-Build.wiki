@@ -58,9 +58,9 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
 ## Task Jobs Are Tasks and Scripts
 
-Task jobs are specified by the parameter `Jobs`. This list combines dependent
-task references and own scripts in any required order. For instance, the task
-`.` in the previous example may have its own scripts in addition to tasks:
+Task jobs are specified by the parameter `Jobs`. This list combines other task
+references and own scripts in any required order. For instance, the task `.` in
+the previous example may have its own scripts in addition to tasks:
 
     task . {
         # do some job before the Build

@@ -1,12 +1,11 @@
 
 The following variable names are reserved by the build engine: *WhatIf*,
-*BuildRoot*, *BuildFile*, *BuildTask*, *BuildHook*, *BuildInfo*, *BuildList*.
-These names must not be used for new variables in the build script scope,
-including build script parameters.
+*BuildRoot*, *BuildFile*, *BuildTask*, \*. Scripts should not create such
+variables (including script parameters) and normally should not change existing.
 
-The special variable `$_` can be defined and visible. Scripts and tasks can use
-it as their own, that is assign at first and then use. They must not make any
-assumptions about its incoming value and use it without assignment.
+The special variable `$_` can be defined by the engine and visible. Scripts and
+tasks can use it as their own, that is assign at first and then use. They must
+not make any assumptions about its incoming value unless it is a special case.
 
 ## $WhatIf
 
@@ -49,15 +48,14 @@ It is the full path of the build script. It can be used for reading.
 It is the list of initial tasks being invoked. Normally it is the value of the
 parameter *Task* of *Invoke-Build.ps1*. It can be used for reading.
 
-## $BuildHook, $BuildInfo, $BuildList
+## `${*}`
 
-These variables are for the build engine. They should not be used by scripts
-and tasks, even for reading.
+This variable is strictly for the build engine. For technical reasons it is not
+private and therefore it is exposed to scripts. But it should not be used by
+scripts and tasks, even for reading.
 
 ## Other Variables
 
 The engine uses more variables. All of them are private and their names start
 with '-'. Scripts and tasks should not use such variables (`${-...}`). It is
 unlikely that they ever do but this is still possible and should be avoided.
-
-----

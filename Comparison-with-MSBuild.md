@@ -12,9 +12,9 @@ tools. But build flow, script structure, and main concepts are almost the same.
     Import                       Dot-source or invoke
     Target                       Task
     Condition                    -If
-    Inputs, Outputs              -Incremental or -Partial
-    DependsOnTargets             -Jobs, referenced task names
-    Tasks                        -Jobs, PowerShell script blocks
+    Inputs, Outputs              -Inputs -Outputs [-Partial]
+    DependsOnTargets             -Jobs, referenced tasks
+    Tasks                        -Jobs, script blocks
     AfterTargets, BeforeTargets  -After, -Before
 
 ## Remarks
@@ -25,7 +25,7 @@ not have to provide numerous tools for scripts, PowerShell has enough tools.
 Only a few extra helpers like `use`, `exec`, `assert`, `property` are added.
 
 Invoke-Build task jobs combine two MSBuild features together: dependent targets
-and own target tasks. The `Jobs` parameter is a list of strings (dependent task
+and own target tasks. The parameter `Jobs` is a list of strings (dependent task
 names, analogue of dependent targets) and script blocks (analogue of own target
 tasks). Thus, `Jobs` can define classic MSBuild scenarios (dependent tasks
 first, own scripts second) and more scenarios with dependent tasks after or
