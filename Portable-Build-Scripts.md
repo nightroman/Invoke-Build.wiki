@@ -20,9 +20,8 @@ These challenges are resolved with the special aliases defined by the engine:
 * `Invoke-Build` is a self-alias of the currently running script *Invoke-Build.ps1*
 * `Invoke-Builds` is an alias of the script *Invoke-Builds.ps1* in the same directory.
 
-Portable build scripts should follow one simple rule. They use these aliases
-instead of script names. In other words, they should call the scripts just by
-names without file extensions and paths.
+Portable build scripts follow one simple rule. They invoke scripts by these
+these aliases, not by script names with extensions or paths.
 
 **Example**
 
