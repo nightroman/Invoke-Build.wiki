@@ -84,6 +84,6 @@ Here is the build script with an incremental task combined from the pieces above
 ## More Examples
 
 The script [PowerShellFar.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1)
-contains two incremental tasks *BuildFarMacroHelp* and *BuildPowerShellFarHelp*.
-They build PowerShell help files (XML) only when they are out-of-date with
-respect to their sources.
+contains the task *BuildPowerShellFarHelp*. It makes a PowerShell help file
+(XML) only when it is out-of-date with respect to its sources (files in the
+specified directory).
