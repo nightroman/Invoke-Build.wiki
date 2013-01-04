@@ -20,8 +20,10 @@ These challenges are resolved with the special aliases defined by the engine:
 * `Invoke-Build` is a self-alias of the currently running script *Invoke-Build.ps1*
 * `Invoke-Builds` is an alias of the script *Invoke-Builds.ps1* in the same directory.
 
-Portable build scripts follow one simple rule. They invoke scripts by these
-these aliases, not by script names with extensions or paths.
+Portable build scripts follow one simple rule. They invoke other builds by
+aliases, not by script names with extensions or paths. With file extensions or
+paths *Invoke-Build.ps1* and *Invoke-Builds.ps1* are invoked only from command
+lines or standard PowerShell scripts, not build scripts.
 
 **Example**
 
@@ -35,8 +37,10 @@ The task *Test* in *.build.ps1* simply dispatches the call to other scripts:
         }
     }
 
-If *Invoke-Build.ps1* is kept in the same directory with build scripts then it
-is called by its relative path:
+Note that the script uses the alias `Invoke-Build` for building other scripts.
+But the script itself is invoked differently from command lines. For example,
+if *Invoke-Build.ps1* is in the same directory then it is called by its
+relative path:
 
     ./Invoke-Build.ps1 Test .build.ps1
 
