@@ -84,7 +84,7 @@ or returned by a script block):
             ...
         }
         process {
-        # process the file $_ and output results to the file $2
+            # process the file $_ and output results to the file $2
             ...
         }
         end {
