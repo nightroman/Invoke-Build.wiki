@@ -24,8 +24,8 @@ after the last script job. If a task has no own script jobs then extra tasks
 are added to the end.
 
 4) Before the first own script job is invoked, the inputs and outputs from the
-parameters `Incremental` or `Partial` are evaluated and compared. If they are
-not specified or outputs are out-of-date then all script jobs are invoked.
+parameters `Inputs` and `Outputs` are evaluated and compared. If they are not
+specified or outputs are out-of-date then all script jobs are invoked.
 Otherwise all scripts are skipped, only referenced tasks are invoked.
 
 Before any script code is invoked (job, condition, inputs, outputs, or event),
