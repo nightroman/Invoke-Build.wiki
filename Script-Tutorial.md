@@ -28,7 +28,7 @@ Build output looks like
 This script defines three tasks: `Build` builds a C# project, `Clean`
 removes temporary data, and the task `.` invokes `Build` and then `Clean`:
 
-    use $null MSBuild
+    use Framework\v4.0.30319 MSBuild
 
     task Build {
         exec { MSBuild Project.csproj /t:Build /p:Configuration=Release }
@@ -56,11 +56,12 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
     Invoke-Build Clean, Build
 
-## Task Jobs Are Tasks and Scripts
+## Jobs Are References and Script Blocks
 
-Task jobs are specified by the parameter `Jobs`. This list combines other task
-references and own scripts in any required order. For instance, the task `.` in
-the previous example may have its own scripts in addition to tasks:
+Task jobs are specified by the parameter `Jobs`. Its name can be omitted if it
+is used as positional. This list combines references to other tasks and own
+script blocks in required order. For instance, the task `.` in the previous
+example may have its own scripts in addition to tasks:
 
     task . {
         # do some job before the Build
@@ -91,7 +92,7 @@ only. This slightly modified script makes this configurable:
         $Configuration = 'Release'
     )
 
-    use $null MSBuild
+    use Framework\v4.0.30319 MSBuild
 
     task Build {
         exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
