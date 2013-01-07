@@ -314,11 +314,9 @@ transformed into a task like this:
 
 ## Advanced Incremental Tasks
 
-Not yet mentioned task parameters `Incremental` and `Partial` are used in order
-to define incremental and partial incremental tasks. These advanced techniques
-are discussed in here:
+Not yet mentioned task parameters `Inputs`, `Outputs`, and the switch `Partial`
+are used in order to define incremental and partial incremental tasks. These
+advanced techniques are described in here:
 
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
-
-----
