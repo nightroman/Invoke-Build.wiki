@@ -1,14 +1,12 @@
 
 ## *Hello World* Script
 
-The *Hello World* script would be:
-
     task Hello {
         'Hello World'
     }
 
 Assuming that the script is called *.build.ps1* and its directory is the
-current PowerShell location, it is invoked simply as
+current PowerShell location it can be invoked simply as
 
     Invoke-Build
 
@@ -17,16 +15,16 @@ if it is defined, otherwise the first added task, `Hello` in this script.
 
 Build output looks like
 
-    Build  .../.build.ps1
-    Hello (1/1):
+    Build  ...\.build.ps1
+    /Hello (1/1):
     Hello World
-    Done Hello, 00:00:00
-    Build succeeded. 1 tasks, 0 errors, 0 warnings, 00:00:00.0468006
+    Done /Hello 00:00:00.01
+    Build succeeded. 1 tasks, 0 errors, 0 warnings, 00:00:00.02
 
 ## More Real Script
 
-This script defines three tasks: `Build` builds a C# project, `Clean`
-removes temporary data, and the task `.` invokes `Build` and then `Clean`:
+This script defines three tasks: `Build` builds a C# project, `Clean` removes
+temporary data, and the task `.` invokes `Build` and then `Clean`:
 
     use Framework\v4.0.30319 MSBuild
 
@@ -48,7 +46,7 @@ Points of interest:
 * `use` is the alias of `Use-BuildAlias` which is used in order to simplify calls to external tools like MSBuild;
 * `exec` is the alias of `Invoke-BuildExec` which is used to call an executable and check for valid exit codes;
 * Tasks `Build` and `Clean` consist of one script job and do not reference other tasks;
-* The task `.` consists of two task jobs and does not have its own script jobs.
+* The task `.` references two other tasks and does not have its own script jobs.
 * The task `.` is invoked by default.
 
 Any combination of defined tasks can be invoked. For example, there is no such
@@ -56,12 +54,11 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
     Invoke-Build Clean, Build
 
-## Jobs Are References and Script Blocks
+## Task Script Blocks and References
 
-Task jobs are specified by the parameter `Jobs`. Its name can be omitted if it
-is used as positional. This list combines references to other tasks and own
-script blocks in required order. For instance, the task `.` in the previous
-example may have its own scripts in addition to tasks:
+Task jobs are defined by the parameter `Jobs` with its often omitted. Jobs are
+script blocks and references to other tasks. For instance, the task `.` in the
+previous example may have its own scripts in addition to task references:
 
     task . {
         # do some job before the Build
@@ -73,22 +70,20 @@ example may have its own scripts in addition to tasks:
         # do something after all
     }
 
-## Script Parameters
+## Script Parameters For Tasks
 
-Build script parameters are standard PowerShell script parameters. Invoke-Build
-does not require anything special. Parameters are available for the script code
-for reading and writing as `$var` and for all tasks for reading as `$var` and
-for writing as `$script:var`.
+Build script parameters are standard PowerShell script parameters. They are
+available for the script code for reading and writing as `$var` and for all
+tasks for reading as `$var` and for writing as `$script:var`.
 
-Note: script parameters are just script variables (see later). The only
+Note: script parameters are usual script variables (see later). The only
 difference is that their values can be assigned via the Invoke-Build's
 parameter `Parameters` on script invocation.
 
 In the previous example the task `Build` builds the *Release* configuration
 only. This slightly modified script makes this configurable:
 
-    param
-    (
+    param (
         $Configuration = 'Release'
     )
 
@@ -104,15 +99,14 @@ build the *Debug* configuration as well:
 
     Invoke-Build Build -Parameters @{ Configuration = 'Debug' }
 
-## Script Variables
+## Script Variables For Tasks
 
 Build script variables are standard PowerShell variables in the script scope.
-Invoke-Build does not require anything special. Variables are available for the
-script code for reading and writing as `$var` and for all tasks for reading as
-`$var` and for writing as `$script:var`.
+Variables are available for the script code for reading and writing as `$var`
+and for all tasks for reading as `$var` and for writing as `$script:var`.
 
-**Example:** The variable `$Tests` is defined in the script scope. It is
-available for all tasks.
+**Example:** The variable `$Tests` is defined in the script scope and available
+for all tasks (even defined before because tasks are invoked after the script):
 
     $Tests = 'SmokeTests.build.ps1', 'MoreTests.build.ps1'
 
@@ -123,7 +117,8 @@ available for all tasks.
     }
 
 **Note:** The special task `*` invokes all tasks starting from roots. It is
-normally used for testing with tests defined as build tasks.
+normally used on testing with tests defined as build tasks. Tests are often
+invoked altogether.
 
 Nested scripts invoked by Invoke-Build have their own script scopes with their
 own parameters and variables. Parent variables can be accessed, normally for
@@ -134,10 +129,9 @@ Tasks may use existing script variables or create new. New script variables are
 normally created for use in other tasks.
 
 **Example:** The task `Version` gets the file version and stores it in the
-script variable as `$script:Version = ...`. Others tasks `Zip` and `NuGet` has
-this task included into their jobs before their own scripts. Thus, these
-scripts can count on existence of the script variable `$Version` and use it for
-package names:
+script variable as `$script:Version = ...`. Tasks `Zip` and `NuGet` reference
+this task before their own scripts. Thus, the scripts assume existence of the
+script variable `$Version` and use it for package names:
 
     task Version {
         $script:Version = (Get-Item Project.dll).VersionInfo.FileVersion
@@ -155,44 +149,18 @@ package names:
 
 ## Tasks Are Invoked Once
 
-This is the main principle of build flows. A task can be referenced by other
-tasks many times. But as soon as it is invoked once, its contribution to the
-build is over.
+This is the main rule of build flows. A task can be referenced by other tasks
+many times. But as soon as it is invoked, its contribution to a build is over.
 
 When the task `PackAll` is invoked in the previous example then `Version` is
 referenced twice by the tasks scheduled for the build: at first by `Zip` and
 then by `NuGet`. But in fact it is invoked only when `Zip` calls it.
 
-Imagine, instead of the above *build script* the classic *function library
-script* is used:
-
-    function Get-Version {
-        (Get-Item Project.dll).VersionInfo.FileVersion
-    }
-
-    function New-Zip {
-        & 7z a Project.$(Get-Version).zip Project.dll
-    }
-
-    function New-NuGet {
-        NuGet pack Project.nuspec -Version $(Get-Version)
-    }
-
-    function PackAll {
-        Zip; NuGet
-    }
-
-The function `PackAll` calls the functions `New-Zip` and `New-NuGet`, each of
-them calls `Get-Version`. The script scenario is similar to the build example.
-But `Get-Version` is invoked twice doing the same job. This double job can be
-avoided but the script needs some work. With tasks in build scripts this work
-is done by the engine.
-
 ## Build "Properties"
 
-Although the helper `property` (alias of `Get-BuildProperty`) is inspired by
-MSBuild, Invoke-Build's concept of build properties is different (this is one
-of just a couple of conceptual differences).
+The helper `property` (alias of `Get-BuildProperty`) is inspired by MSBuild.
+But Invoke-Build's concept of properties is different. This is one of just a
+few conceptual differences.
 
 Invoke-Build properties are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
@@ -206,14 +174,13 @@ variable or a default value. Note: nulls are treated as not defined, so that
 `property` never gets nulls, it fails if nothing is defined.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
-in these three ways: as script parameters, as variables defined in a parent
-scope, and as existing environment variables. Note: if nothing of that is the
-case then `(property DevModuleDir)` throws an exception because there is no
-default value specified. But `(property Configuration Release)` does not fail,
-it uses the default value `Release`.
+in three ways: as script parameters, as variables defined in a parent scope,
+and as existing environment variables. Note: if nothing of that is the case
+then `(property DevModuleDir)` throws an exception because there is no default
+value specified. But `(property Configuration Release)` does not fail, it uses
+the default value `Release`.
 
-    param
-    (
+    param (
         $DevModuleDir = (property DevModuleDir),
         $Configuration = (property Configuration Release)
     )
@@ -229,13 +196,12 @@ chosen names that unlikely can already exist and be not related to the build.
 
 The task parameter `If` specifies a condition, either a value evaluated on
 creation or a script block evaluated on invocation. If it is present and
-evaluated to false then the task jobs are not invoked.
+evaluated to false then the task is not invoked.
 
 In the following example the task `MakeHelp` is invoked only if the current
 configuration is *Release*:
 
-    param
-    (
+    param (
         $Configuration = 'Release'
     )
 
@@ -255,17 +221,17 @@ If a condition is a script block and a task is called more than once then it is
 possible that it is skipped at first due to its condition evaluated to false
 but still invoked later when its condition gets true.
 
-## Protected Tasks and Error Analysis
+## Protected Task References and Errors
 
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as protected (`@{Task = 1}`) by the
 calling task and all other tasks having a chance to be invoked in this build.
 
-The `error` (alias of `Get-BuildError`) is used in order to analyse errors of
-protected task calls. Note: `error` is useless after not protected task calls,
-it is not invoked if a failure happens there because the build is stopped.
+The helper `error` (alias of `Get-BuildError`) is used in order to get errors
+of protected tasks. `error` is useless with not protected tasks, it is not
+invoked because the whole build is stopped on failures.
 
-In this example `Task2` calls `Task1` as protected and then analyses its error:
+In this example `Task2` calls `Task1` protected and then analyses its errors:
 
     task Task1 {
         # code with potential failures
@@ -283,11 +249,10 @@ In this example `Task2` calls `Task1` as protected and then analyses its error:
         }
     }
 
-## Tasks Jobs Altered by Other Tasks
+## Task Jobs Altered by Other Tasks
 
 The task parameters `After` and `Before` are used in order to alter build task
-jobs in special cases, normally when direct changes of task job sequences are
-not suitable.
+jobs in special cases when direct changes of task jobs are not suitable.
 
     task Build {
         # original Build code
@@ -301,22 +266,16 @@ not suitable.
         # when Build is called this code is invoked after it
     }
 
-When the build engine preprocesses tasks the task `Build` is actually
-transformed into a task like this:
+When the build engine preprocesses tasks the task `Build` is transformed into a
+task which is in this case equivalent to this:
 
-    task Build {
-        # when Build is called this code is invoked before it
-    }, {
-        # original Build code
-    }, {
-        # when Build is called this code is invoked after it
-    }
+    task Build BeforeBuild, <original task jobs>, AfterBuild
 
-## Advanced Incremental Tasks
+## Incremental Tasks
 
-Not yet mentioned task parameters `Inputs`, `Outputs`, and the switch `Partial`
-are used in order to define incremental and partial incremental tasks. These
-advanced techniques are described in here:
+Other task parameters `Inputs`, `Outputs`, and the switch `Partial` are used in
+order to define incremental and partial incremental tasks. These techniques are
+described in here:
 
 * [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
 * [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
