@@ -56,9 +56,9 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
 ## Task Script Blocks and References
 
-Task jobs are defined by the parameter `Jobs` with its often omitted. Jobs are
-script blocks and references to other tasks. For instance, the task `.` in the
-previous example may have its own scripts in addition to task references:
+Task jobs are defined by the parameter `Jobs` with its name often omitted. Jobs
+are script blocks and references to other tasks. For instance, the task `.` in
+the previous example may have its own scripts in addition to task references:
 
     task . {
         # do some job before the Build
@@ -95,7 +95,7 @@ only. This slightly modified script makes this configurable:
 
 The command `Invoke-Build Build` still builds the *Release* configuration due
 to the default script parameter value. But it is now possible to specify and
-build the *Debug* configuration as well:
+build *Debug* as well:
 
     Invoke-Build Build -Parameters @{ Configuration = 'Debug' }
 
@@ -267,7 +267,7 @@ jobs in special cases when direct changes of task jobs are not suitable.
     }
 
 When the build engine preprocesses tasks the task `Build` is transformed into a
-task which is in this case equivalent to this:
+task which is equivalent to this:
 
     task Build BeforeBuild, <original task jobs>, AfterBuild
 
