@@ -51,7 +51,7 @@ invokes the task `Pack` and shows summary information:
     Pack/NuGet is done, 00:00:00.6708012
     Pack is done, 00:00:02.2620039
     WARNING: Git status: MM Build.ps1, M  Demo/.build.ps1, M  Invoke-Build.ps1, ...
-    Build succeeded with warnings. 8 tasks, 0 errors, 1 warnings, 00:00:02.4024042
+    Build succeeded with warnings. 8 tasks, 0 errors, 1 warnings 00:00:02.4024042
     00:00:00.2184003 ConvertMarkdown c:/rom/aps/Markdown.tasks.ps1:15
     00:00:00.7800014 Help C:/PS/Invoke-Build/.build.ps1:60
     00:00:00.1248003 UpdateScript C:/PS/Invoke-Build/.build.ps1:47

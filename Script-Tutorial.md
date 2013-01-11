@@ -5,13 +5,14 @@
         'Hello World'
     }
 
-Assuming that the script is called *.build.ps1* and its directory is the
-current PowerShell location it can be invoked simply as
+If the script directory is the current PowerShell location and the script is
+called *.build.ps1* (or *\*.build.ps1* and it is the only like *\*.build.ps1*
+in its directory) then it is the default script invoked as
 
     Invoke-Build
 
-By the convention, if there is no task specified then the `.` task is invoked
-if it is defined, otherwise the first added task, `Hello` in this script.
+If there is no task specified then the default task is invoked which is the `.`
+task if it is defined, otherwise the first added task, `Hello` in this script.
 
 Build output looks like
 
@@ -19,7 +20,7 @@ Build output looks like
     /Hello (1/1):
     Hello World
     Done /Hello 00:00:00.01
-    Build succeeded. 1 tasks, 0 errors, 0 warnings, 00:00:00.02
+    Build succeeded. 1 tasks, 0 errors, 0 warnings 00:00:00.02
 
 ## More Real Script
 
