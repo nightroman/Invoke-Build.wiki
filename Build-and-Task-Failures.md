@@ -1,16 +1,16 @@
 
-Build and task failures are exceptions and terminating errors, not terminating
+Build and task failures are exceptions and terminating errors. Non terminating
 errors are ignored. By default all errors are terminating because the engine
 sets `$ErrorActionPreference = 'Stop'` before invoking build scripts.
 
 Invoke-Build invokes build scripts and their tasks, catches errors and mostly
 re-throws them after logging and doing some extra checks for tasks (failed
-tasks do not break if their references are protected as `@{Task=1}`).
+tasks do not stop builds if their references are protected as `@{Task=1}`).
 
-Safe mode. If a build is invoked with the switch `Safe` then the engine stores
-an error as the property `Error` of the result object and returns quietly. Note
-that exceptions are still possible in safe mode, they are not build failures
-but fatal errors like invalid arguments, missing build scripts, and etc.
+If a build is invoked with the switch `Safe` then the engine stores an error as
+the property `Error` of the result object and returns quietly. Exceptions are
+still possible, they are not build failures but fatal errors like invalid
+arguments, missing build scripts, and etc.
 
 ## How To Fail
 
@@ -41,11 +41,10 @@ Use standard PowerShell `throw` in order to throw an exception from task code
 
 Error source information points to the code line where an error is thrown.
 
-### Do Not Write-Error in Tasks
+### Write-Error
 
 Do not use `Write-Error` in tasks. It works but error source information is not
-quite useful, it points to some engine code that calls a task, not actual error
-source.
+useful, it points to some engine code that calls a task, not the error source.
 
 On the other hand, `Write-Error` can be useful in a function shared between
 tasks if such errors should point to a task which calls a function and causes
@@ -77,8 +76,8 @@ failures then `try..catch` should be used.
         # build failed, $_ is the error
     }
 
-Alternatively, a build can be invoked with the switch `Safe` (enables safe
-mode) and the parameter `Result` (needed in order to check for an error).
+Alternatively, invoke a build with the switch `Safe` and the parameter `Result`
+and then check the result property `Error`.
 
     Invoke-Build -Safe -Result Result ...
     if ($Result.Error) {
