@@ -5,9 +5,9 @@
         'Hello World'
     }
 
-If the script directory is the current PowerShell location and the script is
-called *.build.ps1* (or *\*.build.ps1* and it is the only like *\*.build.ps1*
-in its directory) then it is the default script invoked as
+If the script directory is the current PowerShell location and the script name
+is `.build.ps1` (or `*.build.ps1` and it is the only like this there) then it
+is the default script which can be invoked simply as
 
     Invoke-Build
 
