@@ -17,12 +17,16 @@ is called build. Concepts are similar to MSBuild. Scripts are similar to psake.
 * [Build Result Analysis](https://github.com/nightroman/Invoke-Build/wiki/Build-Result-Analysis)
 * [Portable Build Scripts](https://github.com/nightroman/Invoke-Build/wiki/Portable-Build-Scripts)
 
+## Helpers
+
+* [Build.ps1](https://github.com/nightroman/Invoke-Build/wiki/Build.ps1)
+* [TabExpansion2](https://github.com/nightroman/Invoke-Build/wiki/TabExpansion2)
+
 ## Appendix
 
 * [Visualization of Build Graphs](https://github.com/nightroman/Invoke-Build/wiki/Visualization-of-Build-Graphs)
 * [Comparison with MSBuild](https://github.com/nightroman/Invoke-Build/wiki/Comparison-with-MSBuild)
 * [Using for Test Automation](https://github.com/nightroman/Invoke-Build/wiki/Using-for-Test-Automation)
 * [Build Scripts in Projects](https://github.com/nightroman/Invoke-Build/wiki/Build-Scripts-in-Projects)
-* [Use Wrapper Scripts](https://github.com/nightroman/Invoke-Build/wiki/Use-Wrapper-Scripts)
 
 ----
