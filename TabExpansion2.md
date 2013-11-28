@@ -1,6 +1,6 @@
 
-PowerShell v3 has powerful code completion tools and ability to customize and
-extend them even though official guidelines are seemingly missing.
+PowerShell v3 provides powerful code completion tools and ability to customize
+and extend them even though official guidelines are seemingly missing.
 
 One known from the Web way is to replace the built-in function `TabExpansion2`
 with slightly modified. The new one exposes options and provides extension
