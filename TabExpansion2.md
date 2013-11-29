@@ -18,7 +18,7 @@ This is it. Custom completers for *Build.ps1* and *Invoke-Build.ps1* should
 start to work. Namely:
 
 - `Task` - Task names are completed from the default or specified build script.
-- `File` - `[Tab]`, if nothing is yet specified, expands to *.build.ps1* and *.test.ps1* files.
+- `File` - For `**` gets directories otherwise directories and *.ps1* files.
 
 NOTE: Another useful feature is ability to complete dynamic parameters of
 [Build.ps1](https://github.com/nightroman/Invoke-Build/wiki/Build.ps1)
