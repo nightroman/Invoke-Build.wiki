@@ -1,18 +1,16 @@
 
 *Build.ps1* is a wrapper of *Invoke-Build.ps1* with several extra options and
-features. It is specifically designed for interactive use from a command line.
+features. It is designed mostly for interactive use from a command line.
 
-Note that *Invoke-Build.ps1* is still preferable for use in scripts. With its
-fewer features it is faster and it is less likely going to introduce breaking
-changes. As far as *Build.ps1* is mostly for command lines it is assumed to be
-relatively safe to change in the future.
+*Invoke-Build.ps1* is preferable for use in scripts. With its fewer features it
+is faster and it is less likely going to introduce significant changes.
 
 ----
 ## Dynamic Parameters
 
-*Build.ps1* creates dynamic parameters from build script parameters. Namely, if
-a build script parameter names do not conflict with *Build.ps1* parameter names
-then script parameters can be specified for Build.ps1 itself.
+*Build.ps1* creates its dynamic parameters from build script parameters.
+Namely, if a build script parameters do not conflict with *Build.ps1*
+parameters then script parameters can be specified for *Build.ps1*.
 
 Example. *My.build.ps1* has the following parameters:
 
@@ -25,20 +23,18 @@ Then it is invoked with its parameters like this:
 
     Build task1 My.build.ps1 -Platform x64 -Configuration Debug
 
-This syntax is natural and it is easier to type than using the alternative
-syntax with `Parameters`:
+This syntax is natural and easier than the alternative with `Parameters`:
 
     Build task1 My.build.ps1 -Parameters @{Platform = 'x64'; Configuration = 'Debug'}
 
 Moreover, dynamic parameters are recognised and processed by *TabExpansion*
 which improves discoverability of parameters and reduces typing even more.
 
-NOTE: Dynamic parameters and `-Parameters @{...}` are mutually exclusive. If
-`Parameters` is used then dynamic parameters are not created and attempts to
-use them result in errors.
+NOTE: `-Parameters @{...}` is the only way if a build script parameters
+conflict with *Build.ps1* parameters.
 
-NOTE: `-Parameters @{...}` is the only way if a build script parameter names
-intersect with *Build.ps1* parameter names.
+NOTE: Dynamic parameters and `-Parameters @{...}` are mutually exclusive.
+If `Parameters` is used then dynamic parameters are not created.
 
 ----
 ## Additional Options
