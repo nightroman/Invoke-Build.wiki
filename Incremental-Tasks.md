@@ -74,7 +74,7 @@ Scripts can but do not have to use them, like in this example:
 Here is the build script with an incremental task combined from the pieces above:
 
     # Use the compiler from .NET 4.0
-    use Framework\v4.0.30319 MSBuild
+    use 4.0 MSBuild
 
     # Build the Library.dll if it is missing or out-of-date
     task Build -Inputs { Get-Item *.cs } -Outputs Library.dll {

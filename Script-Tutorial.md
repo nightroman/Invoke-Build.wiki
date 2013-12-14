@@ -27,7 +27,7 @@ Build output looks like
 This script defines three tasks: `Build` builds a C# project, `Clean` removes
 temporary data, and the task `.` invokes `Build` and then `Clean`:
 
-    use Framework\v4.0.30319 MSBuild
+    use 4.0 MSBuild
 
     task Build {
         exec { MSBuild Project.csproj /t:Build /p:Configuration=Release }
@@ -88,7 +88,7 @@ only. This slightly modified script makes this configurable:
         $Configuration = 'Release'
     )
 
-    use Framework\v4.0.30319 MSBuild
+    use 4.0 MSBuild
 
     task Build {
         exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
