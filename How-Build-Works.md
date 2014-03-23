@@ -26,15 +26,18 @@ specified or outputs are out-of-date then all script blocks are invoked.
 Otherwise script blocks are skipped, only referenced tasks are invoked.
 
 The `$ErrorActionPreference` for each build script is set to *Stop*, otherwise
-it is too easy to miss errors that should stop the build. Scripts may change it
-at the script level once for all their tasks.
+it is too easy to miss errors that should normally stop the build. Scripts may
+change it at the script level once for all their tasks.
 
-Before any script code is invoked (jobs, conditions, inputs, outputs, or
-events) the current location is set to `$BuildRoot` which is by default the
-build script directory.
+Before any script code is invoked, i.e. a script itself, task jobs, conditions,
+inputs, outputs, and events, the current location is set to `$BuildRoot` which
+is by default the build script directory. This is very useful for accessing
+other files by relative paths, including invocation of other scripts.
 
 As soon as a task gets invoked and succeeds or fails, its contribution to the
 current build is over, the task itself and its parts are never invoked again.
+Code that may have to be invoked more than once should be defined as a
+function, not a task. This function is called by tasks when needed.
 
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as protected (`@{Task=1}`) by the
