@@ -42,7 +42,7 @@ on *Project1*, that is build of *Project1* should be completed before build of
 *Project4* starts. This order is not guaranteed. Besides, build of *Project4*
 is always performed in the example, even if build of *Project1* fails.
 
-### Avoid Host Cmdlets And UI Members
+### Avoid Host Cmdlets and UI Members
 
 Any user interaction and use of host cmdlets and UI members should be removed
 from scripts designed for parallel builds.
