@@ -14,6 +14,6 @@ shows some more features provided by *Show-BuildGraph.ps1*:
 
 - Task call numbers can be shown.
 - Call edges can go from top to bottom.
-- Protected calls are shown as dotted edges.
+- Safe references are shown as dotted edges.
 
 ![picture](https://github.com/downloads/nightroman/Invoke-Build/BuildGraphMdbc.png)

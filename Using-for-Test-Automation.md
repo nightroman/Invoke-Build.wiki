@@ -21,7 +21,7 @@ That is why there are some shortcomings:
 * Log is just bulk of text and this is not quite configurable;
 * Analysis of test results is possible but not right out-of-the-box;
 * There is no timeout, tests running too long are not interrupted[1];
-* A failed test stops testing unless it is called protected by other tests [1].
+* A failed test stops testing unless it is called safe by other tests [1].
 
 [1] These issues can be partially bypassed by using several test scripts and
 invoking them as parallel builds by *Invoke-Builds.ps1*.

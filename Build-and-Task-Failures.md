@@ -3,9 +3,9 @@ Build and task failures are exceptions and terminating errors. Non terminating
 errors are ignored. By default all errors are terminating because the engine
 sets `$ErrorActionPreference = 'Stop'` before invoking build scripts.
 
-Invoke-Build invokes build scripts and their tasks, catches errors and mostly
+Invoke-Build invokes build scripts and their tasks, catches errors, and mostly
 re-throws them after logging and doing some extra checks for tasks (failed
-tasks do not stop builds if their references are protected as `@{Task=1}`).
+tasks do not stop builds if their references are safe `(job Task -Safe)`).
 
 If a build is invoked with the switch `Safe` then the engine stores an error as
 the property `Error` of the result object and returns quietly. Exceptions are

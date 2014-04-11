@@ -3,10 +3,10 @@ The Invoke-Build parameter `Result` is used to tell where to store build
 results like invoked task objects, error and warning messages, list of all
 tasks, and an error that stops a build.
 
-For example, if a build script have tasks which are called protected (notation
-`@{Task=1}`), then the build may succeed, that is complete without terminating
-errors, but it still may have some tasks failed. A caller may want to get this
-information and perform some actions on errors:
+For example, if a build script have tasks which are called safe `(job -Safe)`,
+then the build may succeed, that is complete without terminating errors, but it
+still may have some tasks failed. A caller may want to get this information and
+perform some actions on errors:
 
     # Build
     Invoke-Build Test Tests.build.ps1 -Result Result

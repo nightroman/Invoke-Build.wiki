@@ -222,24 +222,24 @@ If a condition is a script block and a task is called more than once then it is
 possible that it is skipped at first due to its condition evaluated to false
 but still invoked later when its condition gets true.
 
-## Protected Task References and Errors
+## Safe Task References and Errors
 
 If a task throws an exception or writes a terminating error then the whole
-build fails unless the task is referenced as protected (`@{Task = 1}`) by the
+build fails unless the task is referenced as safe `(job Task -Safe)` by the
 calling task and all other tasks having a chance to be invoked in this build.
 
 The helper `error` (alias of `Get-BuildError`) is used in order to get errors
-of protected tasks. `error` is useless with not protected tasks, it is not
-invoked because the whole build is stopped on failures.
+of tasks called safe. `error` is useless with unsafe references because the
+whole build stops on failures.
 
-In this example `Task2` calls `Task1` protected and then analyses its errors:
+In this example `Task2` calls `Task1` safe and then analyses its errors:
 
     task Task1 {
         # code with potential failures
         ...
     }
 
-    task Task2 @{Task1 = 1}, {
+    task Task2 (job Task1 -Safe), {
         if (error Task1) {
             # Task1 failed
             ...
