@@ -1,32 +1,31 @@
 
 Why are these build scripts? Why not just use normal scripts with functions
-instead of scripts with tasks? This is a fair question, this is possible, and
-in many cases this is the right choice. But in some scenarios scripts with
+instead of scripts with tasks? This is a reasonable question and in many cases
+scripts with functions is the right choice. But in some scenarios scripts with
 tasks are easier to compose and use due to special conventions and features.
 
 ---
 ### Typical scenarios for build scripts
 
-There is a group of files in a directory and a series of repetitive operations
-on these files. Such a directory is often called "project". The operations
+There is a group of files in a directory and some operations on these files,
+perhaps related. Such a directory is often called "project". The operations
 should be automated and easily invoked one by one, by sets, or altogether.
 
-This is a typical scenario where a build script with tasks may have advantages
+This is a typical scenario where a build script with tasks may have advantage
 over a normal script with functions, especially if its location is the project
 directory.
 
 ---
 ### The current location is known
 
-The current location is always set to `$BuildRoot`, the directory of a build
-script being invoked, normally the project directory. This is done before
-invoking any code: the script itself, tasks, conditions, events, inputs,
-outputs, etc.
+The current location is always set to the directory of a build script being
+invoked, often the project directory. This is done before invoking any code:
+the script itself, tasks, conditions, events, inputs, outputs, etc.
 
-Thanks to this convention, tasks dealing with particular project files always
-know how to access them, simply by their relative paths. External scripts in
-the same project are also invoked easily by relative paths. Tasks can change
-the current location and do not have to care of restoring it for other tasks.
+Due to this convention, tasks dealing with project files simply access them by
+relative paths. External scripts in the same project are also easily invoked by
+relative paths. Tasks may change the current location and do not have to care
+of restoring it.
 
 This is not the case for normal scripts. The location of files has to be set
 current manually or specified by a parameter or calculated. Invocation of
@@ -60,10 +59,10 @@ A task may be referenced many times by other tasks in the task trees being
 built. But as soon as it is invoked, it is never invoked again in the same
 build.
 
-This is not the case with functions which call other functions themselves.
-Without extra coding any function works every time when it is invoked by the
-others. This may be difficult to ignore for expensive functions and multiple
-calls may have to be avoided for other reasons.
+This is not the case with functions which call other functions. A function may
+be called by several other functions. As a result, without extra care it may do
+the same job many times. This may be difficult to ignore for expensive jobs.
+Also, multiple calls may have to be avoided for other reasons.
 
 ---
 ### Default error action is Stop
@@ -76,13 +75,13 @@ But in scripts *Continue* seems to be dangerous. It is too easy to miss errors
 that should actually stop a script for analysis. That is why the build engine
 sets the default error action to *Stop*, for safety and certainty.
 
-A build script may change it. But at least it knows that its default error
-action is always *Stop*. It seems to be reasonable to keep it and specify
-relaxed error actions for particular commands, when really needed.
+Thus, a build script knows that its default error action is always *Stop*. It
+may change it or better keep it and specify relaxed error actions for some
+commands.
 
 This is not the case for a normal script. The default error action is unknown,
-it depends on various factors. Thus, carefully written normal scripts should
-take care of this themselves if the default error action matters.
+it depends on various factors. Thus, normal scripts should take care of this
+themselves if the default error action matters.
 
 ---
 ### Handy features and tools
@@ -95,8 +94,7 @@ separately after a build.
 Incremental tasks provide effective ways to process files with out of date
 output and skip files with up to date output.
 
-The build engine provides some pure helper tools. Build scripts do not have to
-use them. But they may relay on their presence and use them when needed in
+The build engine provides a few helper tools. Build scripts may use them in
 order to avoid some tedious coding.
 
 * **use** - helps to create aliases to often used external tools
