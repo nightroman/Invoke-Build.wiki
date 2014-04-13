@@ -89,15 +89,15 @@ take care of this themselves if the default error action matters.
 
 Invocation of build scripts comes with simple and yet useful logging, with
 colors in a console, task duration measurement, processing of failures with
-shown error messages and the task stack. Warnings are collected and shown
+shown error messages and their task stacks. Warnings are collected and shown
 separately after a build.
 
 Incremental tasks provide effective ways to process files with out of date
-output files and skip files with up to date output.
+output and skip files with up to date output.
 
-The build engine exposes a few tools which are pure helpers. Build scripts do
-not have to use them. But they may relay on their presence and use them when
-needed in order to avoid some tedious coding.
+The build engine exposes a few pure helper tools. Build scripts do not have to
+use them. But they may relay on their presence and use them when needed in
+order to avoid some tedious coding.
 
 * **use** - helps to create aliases to often used external tools
 * **exec** - invokes an application and checks its exit code
