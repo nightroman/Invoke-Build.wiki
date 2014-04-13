@@ -5,9 +5,8 @@ the corresponding input files.
 
 Tasks with one-to-one correspondence between input and output files are called
 *partial incremental* and they normally use the build pattern described in
-[here](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks).
-A typical example of a partial incremental task is conversion of files from one
-format into another.
+[[Partial Incremental Tasks]]. A typical example is conversion of files from
+one format into another.
 
 Other incremental tasks do not have one-to-one input-output correspondence but
 they still have input files to be converted into one or more output files. For

@@ -278,5 +278,5 @@ Other task parameters `Inputs`, `Outputs`, and the switch `Partial` are used in
 order to define incremental and partial incremental tasks. These techniques are
 described in here:
 
-* [Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Incremental-Tasks)
-* [Partial Incremental Tasks](https://github.com/nightroman/Invoke-Build/wiki/Partial-Incremental-Tasks)
+* [[Incremental Tasks]]
+* [[Partial Incremental Tasks]]

@@ -21,6 +21,5 @@ start to work. Namely:
 - `File` - For `**` gets directories otherwise directories and *.ps1* files.
 
 NOTE: Another useful feature is ability to complete dynamic parameters of
-[Build.ps1](https://github.com/nightroman/Invoke-Build/wiki/Build.ps1)
-that come from a build script, the default or specified. This feature
-is built-in and should work right away.
+[[Build.ps1]] that come from a build script, the default or specified. This
+feature is built-in and should work right away.
