@@ -41,8 +41,8 @@ composition of complex task trees. The trees can be visualized with tools like
 *Show-BuildGraph.ps1*.
 
 A caller of the build script does not have to know all the relations. It just
-specifies the root tasks to be invoked, their task trees will be built and
-invoked by the engine automatically.
+specifies tasks that should to be done. Tasks that actually should be invoked
+are discovered and processed by the engine according to task references.
 
 This is not the case for a set of functions in a normal script. All required
 functions have to be known to a caller and invoked explicitly in a correct
@@ -62,15 +62,15 @@ build.
 
 This is not the case with functions which call other functions themselves.
 Without extra coding any function works every time when it is invoked by the
-others. This may be a problem difficult to ignore for expensive functions in
-the first place. And some multiple calls should be avoided for other reasons.
+others. This may be difficult to ignore for expensive functions and multiple
+calls may have to be avoided for other reasons.
 
 ---
 ### Default error action is Stop
 
 The default PowerShell error action is *Continue*, so that not terminating
-errors do not stop the command and the script. This is rather useful in
-interactive mode when errors are analysed before typing next commands.
+errors do not stop processing. This may be useful in interactive mode when
+errors are analysed before typing next commands.
 
 But in scripts *Continue* seems to be dangerous. It is too easy to miss errors
 that should actually stop a script for analysis. That is why the build engine
@@ -95,7 +95,7 @@ separately after a build.
 Incremental tasks provide effective ways to process files with out of date
 output and skip files with up to date output.
 
-The build engine exposes a few pure helper tools. Build scripts do not have to
+The build engine provides some pure helper tools. Build scripts do not have to
 use them. But they may relay on their presence and use them when needed in
 order to avoid some tedious coding.
 
