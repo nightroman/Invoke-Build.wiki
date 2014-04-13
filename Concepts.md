@@ -72,16 +72,16 @@ The default PowerShell error action is *Continue*, so that not terminating
 errors do not stop the command and the script. This is rather useful in
 interactive mode when errors are analysed before typing next commands.
 
-But in scripts *Continue* seems to be too dangerous. It is too easy to miss
-errors that should have actually stopped the script. That is why the build
-engine sets the default error action to *Stop*, for safety and certainty.
+But in scripts *Continue* seems to be dangerous. It is too easy to miss errors
+that should actually stop a script for analysis. That is why the build engine
+sets the default error action to *Stop*, for safety and certainty.
 
 A build script may change it. But at least it knows that its default error
 action is always *Stop*. It seems to be reasonable to keep it and specify
-relaxed error action for particular commands, when really needed.
+relaxed error actions for particular commands, when really needed.
 
-This is not the case for normal PowerShell scripts. The default error action is
-unknown, it depends on a caller. Thus, carefully written normal scripts should
+This is not the case for a normal script. The default error action is unknown,
+it depends on various factors. Thus, carefully written normal scripts should
 take care of this themselves if the default error action matters.
 
 ---

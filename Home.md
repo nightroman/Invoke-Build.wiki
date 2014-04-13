@@ -6,7 +6,7 @@ is called build. Concepts are similar to MSBuild. Scripts are similar to psake.
 
 ## Tutorial
 
-* [[Concept]]
+* [[Concepts]]
 * [[Script Tutorial]]
 * [[Parallel Builds]]
 * [[Persistent Builds]]
