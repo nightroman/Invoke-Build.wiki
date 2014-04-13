@@ -2,7 +2,7 @@
 MSBuild is yet another build automation tool, part of the .NET Framework.
 Invoke-Build is designed to be very similar. Of course, their scripts use
 different languages (PowerShell and XML) and different built-in and external
-tools. But build flow, script structure, and main concepts are very similar.
+tools. But build flow, script structure, and main concepts are mostly the same.
 
     MSBuild                      Invoke-Build
     -------                      ------------
@@ -18,19 +18,18 @@ tools. But build flow, script structure, and main concepts are very similar.
     Tasks                        -Jobs, script blocks
     AfterTargets, BeforeTargets  -After, -Before
 
-## Remarks
+### Remarks
 
 MSBuild targets consist of calls to build-in or external tools. Invoke-Build
 tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
 not provide numerous tools for scripts, PowerShell has enough tools. Still,
 some helpers are provided, like `use`, `exec`, `assert`, `property`.
 
-Invoke-Build task jobs combine two MSBuild features together: dependent targets
-and own target tasks. The parameter `Jobs` is a list of task references
-(analogue of `DependsOnTargets`) and script blocks (analogue of MSBuild tasks).
-Thus, `Jobs` can define classic MSBuild scenarios (referenced tasks first, own
-scripts second) and more scenarios with referenced tasks after or even between
-script jobs.
+Invoke-Build task jobs combine two MSBuild features: referenced targets and own
+target tasks. The parameter `Jobs` is a list of task references (analogue of
+`DependsOnTargets`) and script blocks (analogue of MSBuild tasks). Thus, jobs
+define classic MSBuild scenarios (referenced tasks first, own scripts second)
+and new scenarios with referenced tasks after or even between script jobs.
 
 Invoke-Build "properties" are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
@@ -41,3 +40,5 @@ either use them explicitly as `$env:Name` or get by the helper `property`.
 MSBuild lets to ignore some errors and perform actions on errors. Invoke-Build
 also lets to deal with errors: some tasks are allowed to fail without breaking
 the build and then downstream tasks can analyse these errors.
+
+---
