@@ -91,8 +91,8 @@ may change it or better keep it and specify relaxed error actions for some
 commands.
 
 This is not the case for a normal script. The default error action is unknown,
-it depends on various factors. Thus, normal scripts should take care of this
-themselves if the default error action matters.
+it depends on various factors, and more likely it is the default *Continue*,
+that is not safe. Thus, normal scripts should take care of this themselves.
 
 ---
 ### Handy features and tools
