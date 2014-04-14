@@ -65,6 +65,17 @@ the same job many times. This may be difficult to ignore for expensive jobs.
 Also, multiple calls may have to be avoided for other reasons.
 
 ---
+### Simple useful sanity checks
+
+A build script is checked by the engine for missing referenced tasks and cyclic
+references. If there is any then the build stops before invocation of tasks and
+the problem is explained.
+
+This is not the case for a normal script with functions. Actual processing
+starts as soon as functions are called. Problems like missing functions or
+cyclic references are discovered somewhere in the middle of the process.
+
+---
 ### Default error action is Stop
 
 The default PowerShell error action is *Continue*, so that not terminating
