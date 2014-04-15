@@ -74,6 +74,7 @@ the problem is explained.
 This is not the case for a normal script with functions. Actual processing
 starts as soon as functions are called. Problems like missing functions or
 cyclic references are discovered somewhere in the middle of the process.
+Note that by default calls to missing functions do not even stop.
 
 ---
 ### Default error action is Stop
@@ -82,17 +83,18 @@ The default PowerShell error action is *Continue*, so that not terminating
 errors do not stop processing. This may be useful in interactive mode when
 errors are analysed before typing next commands.
 
-But in scripts *Continue* seems to be dangerous. It is too easy to miss errors
-that should actually stop a script for analysis. That is why the build engine
-sets the default error action to *Stop*, for safety and certainty.
+But in scripts *Continue* seems to be dangerous. It is too easy to miss errors,
+like missing commands, that should actually stop a script for analysis. That is
+why the build engine sets the default error action to *Stop*, for safety and
+certainty.
 
 Thus, a build script knows that its default error action is always *Stop*. It
 may change it or better keep it and specify relaxed error actions for some
 commands.
 
-This is not the case for a normal script. The default error action is unknown,
-it depends on various factors, and more likely it is the default *Continue*,
-that is not safe. Thus, normal scripts should take care of this themselves.
+This is not the case for a normal script. The current default error action is
+unknown, it depends on various factors, and very likely it is the default not
+safe *Continue*. Thus, normal scripts should take care of this themselves.
 
 ---
 ### Handy features and tools
