@@ -167,8 +167,8 @@ then by *NuGet*. But in fact it is invoked only when *Zip* calls it.
 ### Build "properties"
 
 Invoke-Build "properties" are usual PowerShell script variables and parameters,
-just like MSBuild properties defined in XML scripts (variables) and properties
-that come from command lines (parameters).
+like MSBuild properties defined in XML scripts (variables) and properties that
+come from command lines (parameters), or environment variables.
 
 MSBuild deals with environment variables using the same syntax. In contrast,
 Invoke-Build scripts do not use environment variables in the same way. They
