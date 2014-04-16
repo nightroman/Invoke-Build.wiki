@@ -1,5 +1,6 @@
 
-## *Hello World* Script
+---
+### *Hello World* script
 
     task Hello {
         'Hello World'
@@ -11,8 +12,8 @@ is the default script which can be invoked simply as
 
     Invoke-Build
 
-If there is no task specified then the default task is invoked which is the `.`
-task if it is defined, otherwise the first added task, `Hello` in this script.
+If there is no task specified then the default task is invoked which is the "."
+task if it is defined, otherwise the first added task, *Hello* in this script.
 
 Build output looks like
 
@@ -22,10 +23,11 @@ Build output looks like
     Done /Hello 00:00:00.01
     Build succeeded. 1 tasks, 0 errors, 0 warnings 00:00:00.02
 
-## More Real Script
+---
+### More real script
 
-This script defines three tasks: `Build` builds a C# project, `Clean` removes
-temporary data, and the task `.` invokes `Build` and then `Clean`:
+This script defines three tasks: *Build* builds a C# project, *Clean* removes
+temporary data, and the task "." invokes *Build* and then *Clean*:
 
     use 4.0 MSBuild
 
@@ -39,26 +41,27 @@ temporary data, and the task `.` invokes `Build` and then `Clean`:
 
     task . Build, Clean
 
-Now the command `Invoke-Build` without parameters invokes the default task `.`
+Now the command `Invoke-Build` without parameters invokes the default task "."
 because it is defined. It builds the project and cleans after that.
 
 Points of interest:
 
-* `use` is the alias of `Use-BuildAlias` which is used in order to simplify calls to external tools like MSBuild;
-* `exec` is the alias of `Invoke-BuildExec` which is used to call an executable and check for valid exit codes;
-* Tasks `Build` and `Clean` consist of one script job and do not reference other tasks;
-* The task `.` references two other tasks and does not have its own script jobs.
-* The task `.` is invoked by default.
+* `use` (alias of `Use-BuildAlias`) is used in order to simplify calls to external tools like MSBuild;
+* `exec` (alias of `Invoke-BuildExec`) is used to call an executable and check valid exit codes;
+* Tasks *Build* and *Clean* consist of one script job and do not reference other tasks;
+* The task "." references two other tasks and does not have its own script jobs.
+* The task "." is invoked by default.
 
 Any combination of defined tasks can be invoked. For example, there is no such
 a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
     Invoke-Build Clean, Build
 
-## Task Script Blocks and References
+---
+### Task script blocks and references
 
 Task jobs are defined by the parameter `Jobs` with its name often omitted. Jobs
-are script blocks and references to other tasks. For instance, the task `.` in
+are script blocks and references to other tasks. For instance, the task "." in
 the previous example may have its own scripts in addition to task references:
 
     task . {
@@ -71,7 +74,8 @@ the previous example may have its own scripts in addition to task references:
         # do something after all
     }
 
-## Script Parameters For Tasks
+---
+### Script parameters for tasks
 
 Build script parameters are standard PowerShell script parameters. They are
 available for the script code for reading and writing as `$var` and for all
@@ -81,7 +85,7 @@ Note: script parameters are usual script variables (see later). The only
 difference is that their values can be assigned via the Invoke-Build's
 parameter `Parameters` on script invocation.
 
-In the previous example the task `Build` builds the *Release* configuration
+In the previous example the task *Build* builds the *Release* configuration
 only. This slightly modified script makes this configurable:
 
     param (
@@ -100,7 +104,8 @@ build *Debug* as well:
 
     Invoke-Build Build -Parameters @{ Configuration = 'Debug' }
 
-## Script Variables For Tasks
+---
+### Script variables for tasks
 
 Build script variables are standard PowerShell variables in the script scope.
 Variables are available for the script code for reading and writing as `$var`
@@ -129,8 +134,8 @@ for the nested scripts *SmokeTests.build.ps1* and *MoreTests.build.ps1*.
 Tasks may use existing script variables or create new. New script variables are
 normally created for use in other tasks.
 
-**Example:** The task `Version` gets the file version and stores it in the
-script variable as `$script:Version = ...`. Tasks `Zip` and `NuGet` reference
+**Example:** The task *Version* gets the file version and stores it in the
+script variable as `$script:Version = ...`. Tasks *Zip* and *NuGet* reference
 this task before their own scripts. Thus, the scripts assume existence of the
 script variable `$Version` and use it for package names:
 
@@ -148,20 +153,20 @@ script variable `$Version` and use it for package names:
 
     task PackAll Zip, NuGet
 
-## Tasks Are Invoked Once
+---
+### Tasks are invoked once
 
 This is the main rule of build flows. A task can be referenced by other tasks
 many times. But as soon as it is invoked, its contribution to a build is over.
 
-When the task `PackAll` is invoked in the previous example then `Version` is
-referenced twice by the tasks scheduled for the build: at first by `Zip` and
-then by `NuGet`. But in fact it is invoked only when `Zip` calls it.
+When the task *PackAll* is invoked in the previous example then *Version* is
+referenced twice by the tasks scheduled for the build, at first by *Zip* and
+then by *NuGet*. But in fact it is invoked only when *Zip* calls it.
 
-## Build "Properties"
+---
+### Build "properties"
 
 The helper `property` (alias of `Get-BuildProperty`) is inspired by MSBuild.
-But Invoke-Build's concept of properties is different. This is one of just a
-few conceptual differences.
 
 Invoke-Build properties are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
@@ -169,17 +174,17 @@ that come from command lines (parameters).
 
 But MSBuild also deals with environment variables using the same syntax. In
 contrast, Invoke-Build scripts do not use environment variables in the same
-way. These variables should be either referenced explicitly as `$env:var` or
-obtained by the helper `property`. It gets a value of session or environment
-variable or a default value. Note: nulls are treated as not defined, so that
-`property` never gets nulls, it fails if nothing is defined.
+way. They should be either referenced explicitly as `$env:var` or obtained by
+`property`. It gets a value of session or environment variable or a default
+value. Nulls are treated as not defined, so that `property` never gets nulls,
+it fails if nothing is defined.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
 in three ways: as script parameters, as variables defined in a parent scope,
 and as existing environment variables. Note: if nothing of that is the case
 then `(property DevModuleDir)` throws an exception because there is no default
 value specified. But `(property Configuration Release)` does not fail, it uses
-the default value `Release`.
+the default value *Release*.
 
     param (
         $DevModuleDir = (property DevModuleDir),
@@ -193,13 +198,14 @@ the default value `Release`.
 **Caution:** Such build "properties" should be used sparingly with carefully
 chosen names that unlikely can already exist and be not related to the build.
 
-## Conditional Tasks
+---
+### Conditional tasks
 
 The task parameter `If` specifies a condition, either a value evaluated on
 creation or a script block evaluated on invocation. If it is present and
 evaluated to false then the task is not invoked.
 
-In the following example the task `MakeHelp` is invoked only if the current
+In the following example the task *MakeHelp* is invoked only if the current
 configuration is *Release*:
 
     param (
@@ -215,24 +221,25 @@ configuration is *Release*:
     },
     MakeHelp
 
-Note that the task `MakeHelp` is still defined even if its condition is not
-true. Thus, other tasks may refer to it, like the task `Build` does.
+Note that the task *MakeHelp* is still defined even if its condition is not
+true. Thus, other tasks may refer to it, like the task *Build* does.
 
 If a condition is a script block and a task is called more than once then it is
 possible that it is skipped at first due to its condition evaluated to false
 but still invoked later when its condition gets true.
 
-## Safe Task References and Errors
+---
+### Safe task references and errors
 
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as safe `(job Task -Safe)` by the
 calling task and all other tasks having a chance to be invoked in this build.
 
 The helper `error` (alias of `Get-BuildError`) is used in order to get errors
-of tasks called safe. `error` is useless with unsafe references because the
-whole build stops on failures.
+of tasks called safe. Note that `error` is useless with unsafe references
+because the whole build stops on failures.
 
-In this example `Task2` calls `Task1` safe and then analyses its errors:
+In this example *Task2* calls *Task1* safe and then analyses its errors:
 
     task Task1 {
         # code with potential failures
@@ -250,10 +257,11 @@ In this example `Task2` calls `Task1` safe and then analyses its errors:
         }
     }
 
-## Task Jobs Altered by Other Tasks
+---
+### Task jobs altered by other tasks
 
 The task parameters `After` and `Before` are used in order to alter build task
-jobs in special cases when direct changes of task jobs are not suitable.
+jobs in special cases when direct changes task source code are not suitable.
 
     task Build {
         # original Build code
@@ -267,12 +275,13 @@ jobs in special cases when direct changes of task jobs are not suitable.
         # when Build is called this code is invoked after it
     }
 
-When the build engine preprocesses tasks the task `Build` is transformed into a
+When the build engine preprocesses tasks the task *Build* is transformed into a
 task which is equivalent to this:
 
     task Build BeforeBuild, <original task jobs>, AfterBuild
 
-## Incremental Tasks
+---
+### Incremental Tasks
 
 Other task parameters `Inputs`, `Outputs`, and the switch `Partial` are used in
 order to define incremental and partial incremental tasks. These techniques are
