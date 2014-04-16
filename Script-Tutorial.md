@@ -166,25 +166,22 @@ then by *NuGet*. But in fact it is invoked only when *Zip* calls it.
 ---
 ### Build "properties"
 
-The helper `property` (alias of `Get-BuildProperty`) is inspired by MSBuild.
-
-Invoke-Build properties are usual PowerShell script variables and parameters,
+Invoke-Build "properties" are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
 that come from command lines (parameters).
 
-But MSBuild also deals with environment variables using the same syntax. In
-contrast, Invoke-Build scripts do not use environment variables in the same
-way. They should be either referenced explicitly as `$env:var` or obtained by
-`property`. It gets a value of session or environment variable or a default
-value. Nulls are treated as not defined, so that `property` never gets nulls,
-it fails if nothing is defined.
+MSBuild deals with environment variables using the same syntax. In contrast,
+Invoke-Build scripts do not use environment variables in the same way. They
+should be referenced explicitly as `$env:var` or obtained by `property`. It
+gets a value of session or environment variable or the default. Nulls are
+treated as not defined, so that `property` never gets nulls, it fails.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
 in three ways: as script parameters, as variables defined in a parent scope,
-and as existing environment variables. Note: if nothing of that is the case
-then `(property DevModuleDir)` throws an exception because there is no default
-value specified. But `(property Configuration Release)` does not fail, it uses
-the default value *Release*.
+and as existing environment variables. If nothing is the case then `(property
+DevModuleDir)` throws an exception because there is no default value specified.
+But `(property Configuration Release)` does not fail, it uses the default value
+*Release*.
 
     param (
         $DevModuleDir = (property DevModuleDir),
@@ -195,8 +192,8 @@ the default value *Release*.
         Copy-Item Bin/$Configuration/MyModule.dll $DevModuleDir/MyModule
     }
 
-**Caution:** Such build "properties" should be used sparingly with carefully
-chosen names that unlikely can already exist and be not related to the build.
+Build "properties" should be used sparingly with carefully chosen names that
+unlikely can exist and be not related to the build.
 
 ---
 ### Conditional tasks
@@ -261,7 +258,8 @@ In this example *Task2* calls *Task1* safe and then analyses its errors:
 ### Task jobs altered by other tasks
 
 The task parameters `After` and `Before` are used in order to alter build task
-jobs in special cases when direct changes task source code are not suitable.
+jobs in special cases when a build script is imported (dot-sourced) and its
+changes are not suitable.
 
     task Build {
         # original Build code
