@@ -1,8 +1,8 @@
 
 The following variable names are reserved by the build engine: `$WhatIf`,
-`$BuildRoot`, `$BuildFile`, `$BuildTask`, `${*}`, and variables `${-...}`.
-Scripts should not create such variables (including script parameters) and
-should not change existing, except `$BuildRoot` in some special cases.
+`$BuildRoot`, `$BuildFile`, `$BuildTask`, and variables `${*...}`. Scripts
+should not create such variables (including script parameters) and should not
+change existing, except `$BuildRoot` in some special cases.
 
 The special variable `$_` can be defined by the engine and visible. Scripts and
 tasks can use it as their own, that is assign at first and then use. They must
@@ -52,17 +52,11 @@ It is the list of initial tasks being invoked. Normally it is the value of the
 parameter *Task* of *Invoke-Build.ps1*. It can be used for reading.
 
 ---
-### `${*}`
+### Variables and functions `*...`
 
-This variable is strictly for the build engine. For technical reasons it is not
-private and therefore it is exposed to scripts. But it should not be used by
-scripts and tasks, even for reading.
-
----
-### Other variables
-
-The engine uses more variables. All their names start with "-". Scripts should
-not use such variables (`${-...}`). It is unlikely that they ever do but this
-is still possible and should be avoided.
+Function and variable names starting with `*` are reserved for the engine. For
+technical reasons they cannot be completely hidden from scripts. Scripts should
+not use functions and variables with such names. It is unlikely that they ever
+do this but this is possible and should be avoided.
 
 ---
