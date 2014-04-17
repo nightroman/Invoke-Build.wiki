@@ -21,7 +21,8 @@ perform some actions on errors:
         ...
     }
 
-## Example: Show All Tasks Summary
+---
+### Example: show all tasks summary
 
 This code snippet shows all tasks summary after the build (even failed).
 
@@ -34,7 +35,8 @@ This code snippet shows all tasks summary after the build (even failed).
         $Result.Tasks | Format-Table Elapsed, Name, Error -AutoSize
     }
 
-## Example: Show Task Durations and Script Names
+---
+### Example: show task durations and script names
 
 This code snippet shows all tasks ordered by the `Elapsed` times and adds task
 `ScriptName`s to task names (this is useful if different scripts have same task
@@ -51,9 +53,12 @@ names, e.g. typical: `Build`, `Clean`, `Test`, ...).
         Expression = {$_.Name + ' @ ' + $_.InvocationInfo.ScriptName}
     }
 
-## See Also
+---
+### See also
 
 The included into the package script
 [Build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Build.ps1)
 also uses the parameter `Result` in order to show task summary information if
 the switch `Summary` is present.
+
+---

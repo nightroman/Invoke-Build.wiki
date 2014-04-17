@@ -5,8 +5,8 @@ features. It is designed mostly for interactive use from a command line.
 *Invoke-Build.ps1* is preferable for use in scripts. With its fewer features it
 is faster and it is less likely going to introduce significant changes.
 
-----
-## Dynamic Parameters
+---
+### Dynamic parameters
 
 *Build.ps1* creates its dynamic parameters from build script parameters.
 Namely, if a build script parameters do not conflict with *Build.ps1*
@@ -36,8 +36,8 @@ conflict with *Build.ps1* parameters.
 NOTE: Dynamic parameters and `-Parameters @{...}` are mutually exclusive.
 If `Parameters` is used then dynamic parameters are not created.
 
-----
-## Additional Options
+---
+### Additional options
 
 The script adds these features:
 
@@ -48,12 +48,13 @@ The script adds these features:
 * The switch `Tree` tells to show task tree for the specified or all tasks.
 * The switch `Comment` tells to show task comments in addition to the tree.
 
-----
+---
+
 Example. The command
 
     Build Package -Summary
 
-invokes the task `Package` and shows summary information after the build:
+invokes the task *Package* and shows summary information after the build:
 
     ...
     Done /Package 00:00:01.5288000
@@ -68,7 +69,8 @@ invokes the task `Package` and shows summary information after the build:
     00:00:00.0780000 GitStatus C:\ROM\APS\Do\Invoke-Build\.build.ps1:34
     00:00:01.5288000 Package C:\ROM\APS\Do\Invoke-Build\.build.ps1:63
 
-----
+---
+
 Example. The command
 
     Build Package -Tree
@@ -86,7 +88,8 @@ shows the task tree:
             {}
         {}
 
-----
+---
+
 Example. The command
 
     Build -Comment
@@ -118,4 +121,4 @@ also shows the tree and includes task comments:
             {}
         {}
 
-----
+---

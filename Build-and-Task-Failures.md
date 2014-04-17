@@ -12,12 +12,14 @@ the property `Error` of the result object and returns quietly. Exceptions are
 still possible, they are not build failures but fatal errors like invalid
 arguments, missing build scripts, and etc.
 
-## How To Fail
+---
+### How to fail
 
 There are several ways to cause failures with more or less important
 differences in errors.
 
-### Assert
+----
+#### Assert
 
 Use `assert` (`Assert-Build`) in order to check for a condition and fail with
 the default or a custom message if a condition is not evaluated to true.
@@ -30,7 +32,8 @@ Error messages from `assert` are distinctive, they emphasize failures caused by
 unexpected conditions. Error source information points to the line of code
 where `assert` fails.
 
-### Throw
+----
+#### Throw
 
 Use standard PowerShell `throw` in order to throw an exception from task code
 (it is often just an error message).
@@ -41,7 +44,8 @@ Use standard PowerShell `throw` in order to throw an exception from task code
 
 Error source information points to the code line where an error is thrown.
 
-### Write-Error
+----
+#### Write-Error
 
 Do not use `Write-Error` in tasks. It works but error source information is not
 useful, it points to some engine code that calls a task, not the error source.
@@ -62,9 +66,11 @@ useful than errors produced by `throw` or `assert`.
         }
     }
 
-## Build Failure Detection
+---
+### Build Failure Detection
 
-### PowerShell script
+----
+#### PowerShell script
 
 If Invoke-Build is called from PowerShell and a caller is about to process
 failures then `try..catch` should be used.
@@ -87,7 +93,8 @@ and then check the result property `Error`.
         # build succeeded
     }
 
-### Batch script
+----
+#### Batch script
 
 If Invoke-Build is called by other applications with *PowerShell.exe* then a
 caller analyses the exit code. It is 0 if a build succeeds. Other exit codes
@@ -103,7 +110,8 @@ are for failures.
     echo Build FAILED.
     exit /b 1
 
-### MSBuild script
+----
+#### MSBuild script
 
 One use case is invoking Invoke-Build from MSBuild using the task *Exec*.
 Nothing special is needed for failure detection, this task fails when
@@ -119,3 +127,5 @@ too. The post build event fails if Invoke-Build fails.
         <PostBuildEvent>PowerShell.exe -NoProfile "Invoke-Build ..."</PostBuildEvent>
         <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
     </PropertyGroup>
+
+---

@@ -17,6 +17,7 @@ Builds are specified by hashtables where `Task`, `File`, and `Parameters`
 entries correspond to the `Invoke-Build` parameters with the same names.
 The extra entry `Log` tells to write build output to the specified file.
 
+---
 ### Example
 
 Five parallel builds are invoked with various combinations of build parameters.
@@ -31,7 +32,8 @@ specified by different tasks do not conflict:
         @{File='Project4.build.ps1'; Parameters=@{Configuration='Release'}}
     )
 
-### Build Start/End Order Is Unknown
+---
+### Build order is unknown
 
 Build logs are shown in the same order as builds are specified in the list. But
 the order of start and completion times is not known or guaranteed to be always
@@ -42,19 +44,19 @@ on *Project1*, that is build of *Project1* should be completed before build of
 *Project4* starts. This order is not guaranteed. Besides, build of *Project4*
 is always performed in the example, even if build of *Project1* fails.
 
-### Avoid Host Cmdlets and UI Members
+---
+### Avoid host cmdlets and UI members
 
 Any user interaction and use of host cmdlets and UI members should be removed
 from scripts designed for parallel builds.
 
 Alternatively, scripts may be prepared to work in standard and parallel modes
 differently. A good way is to use a script parameter telling what the current
-mode is (say, the switch `-Parallel` always used on calls by `Invoke-Builds`).
+mode is (say, the switch `-Parallel` used on calls by `Invoke-Builds`).
 
 But a simple trick is enough now: check the host name. If it is *Default Host*
 then host cmdlets and members should be avoided, replaced with something else,
 or redefined. `Write-Host`, for example, can be redefined for doing nothing.
-But the trick will not work if eventually the engine uses another host.
 
     # Define empty Write-Host for "Default Host"
     if ($Host.Name -eq "Default Host") {
@@ -65,3 +67,5 @@ There are more things to avoid in parallel builds. Unfortunately it is not that
 easy to list them all. Just one example: `Out-String` does not work properly if
 strict mode is enabled with some hosts, see
 [Connect](https://connect.microsoft.com/PowerShell/feedback/details/708182).
+
+---

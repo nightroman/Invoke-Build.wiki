@@ -1,19 +1,21 @@
 
-## Invoke-Build (this project, PowerShell scripts)
+---
+### Invoke-Build, Helps (PowerShell scripts)
 
-[.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
+* [.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
+* [.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
-The script automates project tasks like:
+These scripts are for pure PowerShell script projects.
+The following tasks are automated:
 
 * Clean the project directory
 * Run tests and compare results with expected
 * Build the help file (PowerShell MAML format)
 * Convert markdown files to HTML for packages
-* Create packages
-    * zip for the project downloads
-    * NuGet for the NuGet Gallery
+* Create the NuGet package
 
-## SplitPipeline, Mdbc (C#, PowerShell modules)
+---
+### SplitPipeline, Mdbc (C#, PowerShell modules)
 
 * [SplitPipeline/.build.ps1](https://github.com/nightroman/SplitPipeline/blob/master/.build.ps1)
 * [Mdbc/.build.ps1](https://github.com/nightroman/Mdbc/blob/master/.build.ps1)
@@ -37,21 +39,8 @@ Other tasks are typical: clean, test, build and test help, create Zip and NuGet
 packages. Both projects use Invoke-Build for testing, each test is represented
 by a task in a test build script.
 
-## Helps (PowerShell script)
-
-[.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
-
-The script automates project tasks like:
-
-* Clean the project directory
-* Run tests
-* Build help files (PowerShell MAML format)
-* Convert markdown files to HTML for packages
-* Create packages
-    * zip for the project downloads
-    * NuGet for the NuGet Gallery
-
-## FarNet (C++, C#, PowerShell)
+---
+### FarNet (C++, C#, PowerShell)
 
 This is really a build system where Invoke-Build and MSBuild work together in
 the hierarchy of projects with Invoke-Build scripts, MSBuild scripts (C++ and
@@ -73,3 +62,5 @@ them explicitly on task dispatching.
         * [FarNet.tasks.ps1 - task library imported by 9 build scripts](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.tasks.ps1)
             * [FarNet.Settings/.build.ps1 - trivial script, all tasks are imported](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.Settings/.build.ps1)
             * Another 8 simple projects with trivial scripts ...
+
+---

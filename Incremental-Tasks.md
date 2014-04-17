@@ -22,7 +22,8 @@ Here is an incremental task template:
 It normally defines at least these three pieces: the inputs and outputs
 expressions and the script that produces the output files from the input.
 
-## The Inputs
+---
+### The inputs
 
 It is a list of input file items or paths or a script block which gets them.
 For example, for all *.cs* files in the build directory it can be:
@@ -46,7 +47,8 @@ The inputs are finally resolved by the engine into the full paths represented
 by the automatic variable `$Inputs`. All input files must exist, otherwise the
 task fails.
 
-## The Outputs
+---
+### The outputs
 
 It is a list of output file paths or a script block which gets them. A single
 file path is allowed, too. Empty output is not allowed.
@@ -57,7 +59,8 @@ maximum of inputs then the task scripts are invoked.
 
     -Inputs ... -Outputs Library.dll
 
-## The Script
+---
+### The script
 
 The script builds the output files from the input files. There are two helper
 automatic variables defined: the `$Inputs` (array of resolved full input paths)
@@ -68,7 +71,8 @@ Scripts can but do not have to use them, like in this example:
         exec { csc /optimize /target:library /out:Library.dll *.cs }
     }
 
-## Full Example
+---
+### Full example
 
 Here is the build script with an incremental task combined from the pieces above:
 
@@ -80,9 +84,12 @@ Here is the build script with an incremental task combined from the pieces above
         exec { csc /optimize /target:library /out:Library.dll *.cs }
     }
 
-## More Examples
+---
+### More examples
 
 The script [PowerShellFar.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1)
 contains the task *BuildPowerShellFarHelp*. It makes a PowerShell help file
 (XML) only when it is out-of-date with respect to its sources (files in the
 specified directory).
+
+---

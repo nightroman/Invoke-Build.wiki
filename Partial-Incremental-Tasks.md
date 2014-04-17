@@ -17,7 +17,8 @@ Here is a partial incremental task template:
 It normally defines at least these three pieces: the inputs and outputs
 expressions and the script, often with the `process` block in it.
 
-## The Inputs
+---
+### The inputs
 
 It is a list of input file items or paths or a script block which gets them.
 For example, for all markdown files in the build directory it can be:
@@ -37,7 +38,8 @@ The inputs are finally resolved by the engine into the full paths piped to the
 outputs if it is a script block (all of them) and to the task script (some of
 them). All input files must exist, otherwise the task fails.
 
-## The Outputs
+---
+### The outputs
 
 It is a list of output file paths or a script block which gets them. There must
 be one-to-one correspondence between input and output files taking their order
@@ -57,7 +59,8 @@ A list of known file names will do as well:
 
     -Partial -Inputs ... -Outputs README.htm, Release-Notes.htm
 
-## The Script
+---
+### The script
 
 The script is invoked with filtered input paths piped to it. Only input paths
 with missing or out-of-date output are piped.
@@ -103,8 +106,8 @@ and `$Outputs` instead of `$_` and `$2`.
         ...
     }
 
-
-## Examples
+---
+### Examples
 
 The build script
 [*.build.ps1*](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
@@ -125,3 +128,5 @@ one has to obtain the assembly (see links for details).
 *Markdown.pl* ([here](http://daringfireball.net/projects/markdown/))
 requires *perl*. Note: *msysgit* includes *perl* but an alias `perl` has to be
 defined if it is not in the path.
+
+---

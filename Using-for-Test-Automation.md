@@ -26,7 +26,8 @@ That is why there are some shortcomings:
 [1] These issues can be partially bypassed by using several test scripts and
 invoking them as parallel builds by *Invoke-Builds.ps1*.
 
-## The Batch Tasks * and **
+---
+### The batch tasks * and **
 
 The special tasks `*` and `**` are used in order to make invocation of tests
 easier. The following command invokes all tasks (tests) defined in the script:
@@ -45,10 +46,13 @@ a script is invoked with `*`. Note that dependencies are taken into account,
 test order is preserved. Without dependencies tasks are invoked in their
 natural order in scripts.
 
-## Invoke-Build Is Tested by Itself
+---
+### Invoke-Build is tested by itself
 
 The Invoke-Build package includes a number of build scripts in *Demo*. They
 represent the hierarchy of tests testing the build engine. The root script
-*.build.ps1* with its default task `.` triggers all the tests. Tests are
+*.build.ps1* with its default task "." triggers all the tests. Tests are
 grouped by categories in scripts. Some test sets are ordered using task
 dependencies.
+
+---
