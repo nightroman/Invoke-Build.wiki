@@ -2,8 +2,8 @@
 ---
 ### Invoke-Build, Helps (PowerShell scripts)
 
-* [.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
-* [.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
+* [Invoke-Build/.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
+* [Helps/.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
 These scripts are for pure PowerShell script projects.
 The following tasks are automated:
@@ -12,7 +12,7 @@ The following tasks are automated:
 * Run tests and compare results with expected
 * Build the help file (PowerShell MAML format)
 * Convert markdown files to HTML for packages
-* Create the NuGet package
+* Create NuGet/zip packages
 
 ---
 ### SplitPipeline, Mdbc (C#, PowerShell modules)
