@@ -73,8 +73,8 @@ the problem is explained.
 
 This is not the case for a normal script with functions. Actual processing
 starts as soon as functions are called. Problems like missing functions or
-cyclic references are discovered somewhere in the middle of the process.
-Note that by default calls to missing functions do not even stop.
+cyclic references are discovered somewhere in the middle. Note that missing
+functions by default do not even stop the process.
 
 ---
 ### Default error action is Stop
