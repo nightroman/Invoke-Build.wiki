@@ -7,11 +7,11 @@ tasks are easier to compose and use due to special conventions and features.
 ---
 ### Typical scenarios for build scripts
 
-There is a group of files in a directory and some operations on these files,
-perhaps related. Such a directory is often called "project". The operations
-should be automated and easily invoked one by one, by sets, or altogether.
+There are some files in a directory and some operations on these files, often
+related. Such a directory is normally called "project". The operations should
+be automated and easily invoked individually, in combinations, or altogether.
 
-This is a typical scenario where a build script with tasks may have advantage
+This is a typical scenario where a build script with tasks may have advantages
 over a normal script with functions, especially if its location is the project
 directory.
 
@@ -36,8 +36,8 @@ changes the current location then it may have to restore it for others.
 ### Tasks may have complex relations
 
 Tasks may refer to other tasks to be invoked as well. Task relations allow easy
-composition of complex task trees. The trees can be visualized with tools like
-*Show-BuildGraph.ps1*.
+composition of complex task trees. See [[Visualization of Build Graphs]] for
+examples.
 
 A caller of the build script does not have to know all the relations. It just
 specifies tasks that should to be done. Tasks that actually should be invoked
