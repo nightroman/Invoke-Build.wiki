@@ -1,8 +1,8 @@
 Welcome to the Invoke-Build wiki!
 
-Invoke-Build introduces task based programming in PowerShell. It invokes tasks
-from scripts written in PowerShell with domain-specific language. This process
-is called build. Concepts are similar to MSBuild. Scripts are similar to psake.
+Invoke-Build is a build automation tool which invokes tasks defined in a
+PowerShell script. Tasks are pieces of code with optional relations.
+Concepts are similar to psake and MSBuild.
 
 ## Tutorial
 
