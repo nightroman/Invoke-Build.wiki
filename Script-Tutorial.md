@@ -192,8 +192,13 @@ But `(property Configuration Release)` does not fail, it uses the default value
         Copy-Item Bin/$Configuration/MyModule.dll $DevModuleDir/MyModule
     }
 
-Build "properties" should be used sparingly with carefully chosen names that
-unlikely can exist and be not related to the build.
+**Caution**
+
+Build properties should be used sparingly with carefully chosen names which
+unlikely can exist and be not related to the build. Consider to avoid them in
+persistent builds because properties rely on external data. On resuming these
+data may be missing or different. Custom `Export-Build` and `Import-Build` may
+be designed to take this into account but it may be easier to avoid properties.
 
 ---
 ### Conditional tasks
