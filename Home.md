@@ -22,6 +22,7 @@ Concepts are similar to psake and MSBuild.
 
 * [[Build.ps1]]
 * [[TabExpansion2]]
+* [[Invoke Task from ISE]]
 
 ## Appendix
 
