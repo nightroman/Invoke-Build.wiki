@@ -16,15 +16,8 @@ The following supportive features are offered by the engine right away:
 * Tests are invoked once even if referenced by multiple parents.
 
 At the same time Invoke-Build is not specifically designed to be a test system.
-That is why there are some shortcomings:
-
-* Log is just bulk of text and this is not quite configurable;
-* Analysis of test results is possible but not right out-of-the-box;
-* There is no timeout, tests running too long are not interrupted[1];
-* A failed test stops testing unless it is called safe by other tests [1].
-
-[1] These issues can be partially bypassed by using several test scripts and
-invoking them as parallel builds by *Invoke-Builds.ps1*.
+Nevertheless, for small projects like itself it does the job very well. Small
+or not, there are about two hundred test tasks and they are easy to maintain.
 
 ---
 ### The batch tasks * and **
