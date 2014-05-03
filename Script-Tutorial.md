@@ -102,7 +102,17 @@ The command `Invoke-Build Build` still builds the *Release* configuration due
 to the default script parameter value. But it is now possible to specify and
 build *Debug* as well:
 
-    Invoke-Build Build -Parameters @{ Configuration = 'Debug' }
+    Invoke-Build Build -Configuration Debug
+
+Yes, this is so simple. If script parameters do not conflict with parameters of
+`Invoke-Build` then they are simply specified for `Invoke-Build`, thanks to the
+magic of PowerShell dynamic parameters.
+
+Conflicting parameters or parameter sets created by a program can be passed in
+a build script using the hashtable `Parameters`. For example if a script has a
+parameter `Checkpoint` (conflicting) then this syntax is used:
+
+    Invoke-Build Build -Parameters @{ Checkpoint = ... }
 
 ---
 ### Script variables for tasks

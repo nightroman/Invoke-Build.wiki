@@ -5,31 +5,28 @@ automated with persistent builds which allow resuming after interruptions.
 ---
 ### Starting persistent builds
 
-In order to make a build persistent use the parameter `Checkpoint` and provide
-a file path where checkpoints are stored after each completed task. In addition
-provide at least one of the parameters `Task`, `File`, or `Parameters`, even
-with default values. Otherwise the build is designed to resume, not start.
+In order to make a build persistent use the parameter `Checkpoint` with a path
+to the checkpoint file. The file is written after each completed task and
+removed after not interrupted builds.
 
-For example, this command starts a persistent build with the task ".", the
-default build file, and no parameters:
+For example, this command starts a persistent build with the default initial
+task and the default script:
 
-    Invoke-Build . -Checkpoint checkpoint.clixml
-
-Note that the "." task is the default but it cannot be omitted in this example
-because in such a case the build resumes.
+    Invoke-Build -Checkpoint checkpoint.clixml
 
 ---
 ### Resuming persistent builds
 
 In order to resume an interrupted build use the same parameter `Checkpoint`
-with an existing file which was created by a previously interrupted build. Do
-not use any of `Task`, `File`, or `Parameters` because they are restored from
-the checkpoint file and presence of any of them tells the build to start, not
-resume.
+with an existing file which was created by a previously interrupted build and
+specify the switch `Resume`. In fact, the switch simply can be added to the
+command that started this build. The initial tasks, the script and its
+parameters, if any, are all ignored, their values are restored from the
+checkpoint file.
 
-For example, this command resumes the build from the existing checkpoint file:
+For example, this command resumes a build from the checkpoint file:
 
-    Invoke-Build -Checkpoint checkpoint.clixml
+    Invoke-Build -Checkpoint checkpoint.clixml -Resume
 
 ---
 ### Preparing build scripts

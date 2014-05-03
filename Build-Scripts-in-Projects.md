@@ -33,7 +33,7 @@ the just built module and its satellite files to one of the PowerShell module
 directories, so that it is ready to use/debug after the build. The post-build
 command line is:
 
-    PowerShell.exe -NoProfile "Invoke-Build PostBuild $(ProjectDir)..\.build.ps1 @{Configuration='$(ConfigurationName)'}"
+    PowerShell.exe -NoProfile Invoke-Build PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
 Other tasks are typical: clean, test, build and test help, create Zip and NuGet
 packages. Both projects use Invoke-Build for testing, each test is represented

@@ -113,6 +113,6 @@ order to avoid some tedious coding.
 * **use** - helps to create aliases to often used external tools
 * **exec** - invokes an application and checks its exit code
 * **assert** - tests a condition and fails if it is not true
-* **property** - gets a variable or an environment variable
+* **property** - gets a session or environment variable
 
 ---

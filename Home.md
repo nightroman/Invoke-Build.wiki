@@ -30,5 +30,6 @@ Concepts are similar to psake and MSBuild.
 * [[Comparison with MSBuild]]
 * [[Using for Test Automation]]
 * [[Build Scripts in Projects]]
+* [[Design Notes]]
 
 ----
