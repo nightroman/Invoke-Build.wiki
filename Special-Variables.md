@@ -11,13 +11,14 @@ not make any assumptions about its incoming value unless it is a special case.
 ---
 ### $WhatIf
 
-It is the parameter `WhatIf` of *Invoke-Build.ps1*. It can designed for
-scripts, not tasks, tasks are not supposed to be invoked when it is true.
+It is the parameter `WhatIf` of *Invoke-Build.ps1*. It is used by scripts in
+order to skip some actions. It is not used in tasks and other user code,
+because they are not invoked when `WhatIf` is true.
 
 `$WhatIf` is true in the following cases:
 
 * The switch *WhatIf* is present on Invoke-Build invocation;
-* Invoke-Build is invoked with the special task *?* (show/get tasks).
+* Invoke-Build is invoked with the special task *?* or *??*.
 
 ---
 ### $BuildRoot
@@ -31,25 +32,30 @@ allowed to alter it in special cases, for example:
 Example:
 
     param(
-        # Custom build root. Let it still be $BuildRoot by default.
-        $WorkingDirectory = $BuildRoot
+        # Custom build root, still the original $BuildRoot by default.
+        $BuildRoot = $BuildRoot
     )
 
-    # Alter the build root. Make sure it is the resolved provider path.
-    $BuildRoot = Convert-Path (Resolve-Path -LiteralPath $WorkingDirectory)
+    # Alter the build root. Make sure it is the full path.
+    if (<something>) {
+        $BuildRoot = ...
+    }
 
-    task ... # It is called with the current location set to the altered root
+    # Tasks are called with the current location set to $BuildRoot,
+    # either the default, or set by the parameter, or the altered.
+
+    task ...
 
 ---
 ### $BuildFile
 
-It is the full path of the build script. It can be used for reading.
+It is the full path of the build script. It can be used for reading only.
 
 ---
 ### $BuildTask
 
 It is the list of initial tasks being invoked. Normally it is the value of the
-parameter *Task* of *Invoke-Build.ps1*. It can be used for reading.
+parameter *Task* of *Invoke-Build.ps1*. It can be used for reading only.
 
 ---
 ### Variables and functions `*...`
