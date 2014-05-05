@@ -17,8 +17,8 @@ task if it is defined, otherwise the first added task, *Hello* in this script.
 
 Build output looks like
 
-    Build  ...\.build.ps1
-    /Hello (1/1):
+    Build Hello ...\.build.ps1
+    Task /Hello (1/1):
     Hello World
     Done /Hello 00:00:00.01
     Build succeeded. 1 tasks, 0 errors, 0 warnings 00:00:00.02
@@ -27,7 +27,7 @@ Build output looks like
 ### More real script
 
 This script defines three tasks: *Build* builds a C# project, *Clean* removes
-temporary data, and the task "." invokes *Build* and then *Clean*:
+temporary data, and the task "." invokes *Build* and *Clean*:
 
     use 4.0 MSBuild
 
@@ -47,7 +47,7 @@ because it is defined. It builds the project and cleans after that.
 Points of interest:
 
 * `use` (alias of `Use-BuildAlias`) is used in order to simplify calls to external tools like MSBuild;
-* `exec` (alias of `Invoke-BuildExec`) is used to call an executable and check valid exit codes;
+* `exec` (alias of `Invoke-BuildExec`) is used to call an executable and check its exit code;
 * Tasks *Build* and *Clean* consist of one script job and do not reference other tasks;
 * The task "." references two other tasks and does not have its own script jobs.
 * The task "." is invoked by default.
@@ -58,10 +58,10 @@ a task as *RebuildAll* in the script. But the equivalent action can be invoked:
     Invoke-Build Clean, Build
 
 ---
-### Task script blocks and references
+### Task references and script blocks
 
 Task jobs are defined by the parameter `Jobs` with its name often omitted. Jobs
-are script blocks and references to other tasks. For instance, the task "." in
+are references to other tasks and script blocks. For instance, the task "." in
 the previous example may have its own scripts in addition to task references:
 
     task . {
@@ -74,6 +74,11 @@ the previous example may have its own scripts in addition to task references:
         # do something after all
     }
 
+Note that other task references do not have to precede own scripts. The order
+is up to an author. Thus, a task may not only reference tasks that it depends
+on but also specify tasks to be invoked after. The term "depends on" is not
+quite applicable, such references are rather "continuations".
+
 ---
 ### Script parameters for tasks
 
@@ -82,13 +87,12 @@ available for the script code for reading and writing as `$var` and for all
 tasks for reading as `$var` and for writing as `$script:var`.
 
 Note: script parameters are usual script variables (see later). The only
-difference is that their values can be assigned via the Invoke-Build's
-parameter `Parameters` on script invocation.
+difference is that their values can be specified on invoking a script.
 
-In the previous example the task *Build* builds the *Release* configuration
-only. This slightly modified script makes this configurable:
+In the previous example the task *Build* builds the *Release* configuration.
+This slightly modified script makes this configurable:
 
-    param (
+    param(
         $Configuration = 'Release'
     )
 
@@ -193,7 +197,7 @@ DevModuleDir)` throws an exception because there is no default value specified.
 But `(property Configuration Release)` does not fail, it uses the default value
 *Release*.
 
-    param (
+    param(
         $DevModuleDir = (property DevModuleDir),
         $Configuration = (property Configuration Release)
     )
@@ -220,7 +224,7 @@ evaluated to false then the task is not invoked.
 In the following example the task *MakeHelp* is invoked only if the current
 configuration is *Release*:
 
-    param (
+    param(
         $Configuration = 'Release'
     )
 
@@ -273,8 +277,8 @@ In this example *Task2* calls *Task1* safe and then analyses its errors:
 ### Task jobs altered by other tasks
 
 The task parameters `After` and `Before` are used in order to alter build task
-jobs in special cases when a build script is imported (dot-sourced) and its
-changes are not suitable.
+jobs in special cases, for example if a build script is imported (dot-sourced)
+and its direct changes are not suitable.
 
     task Build {
         # original Build code
