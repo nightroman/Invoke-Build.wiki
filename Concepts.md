@@ -36,8 +36,7 @@ changes the current location then it may have to restore it for others.
 ### Tasks may have complex relations
 
 Tasks may refer to other tasks to be invoked as well. Task relations allow easy
-composition of complex task trees. See [[Visualization of Build Graphs]] for
-examples.
+composition of complex task trees. See [[Show Build Graph]] for examples.
 
 A caller of the build script does not have to know all the relations. It just
 specifies tasks that should to be done. Tasks that actually should be invoked
@@ -79,13 +78,13 @@ functions by default do not even stop the process.
 ---
 ### Default error action is Stop
 
-The default PowerShell error action is *Continue*, so that not terminating
+The default PowerShell error action is *Continue*, so that non terminating
 errors do not stop processing. This may be useful in interactive mode when
 errors are analysed before typing next commands.
 
-But in scripts *Continue* seems to be dangerous. It is too easy to miss errors,
-like missing commands, that should actually stop a script for analysis. That is
-why the build engine sets the default error action to *Stop*, for safety and
+But in scripts *Continue* is too dangerous. It is too easy to miss errors, like
+missing commands, that should actually stop a script for analysis. That is why
+the build engine sets the default error action to *Stop*, for safety and
 certainty.
 
 Thus, a build script knows that its default error action is always *Stop*. It
