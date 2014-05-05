@@ -1,4 +1,3 @@
-Welcome to the Invoke-Build wiki!
 
 Invoke-Build is a build automation tool which invokes tasks defined in a
 PowerShell script. Tasks are pieces of code with optional relations.
@@ -20,13 +19,13 @@ Concepts are similar to psake and MSBuild.
 
 ## Helpers
 
-* [[Build.ps1]]
 * [[TabExpansion2]]
+* [[Show Build Trees]]
+* [[Show Build Graph]]
 * [[Invoke Task from ISE]]
 
 ## Appendix
 
-* [[Visualization of Build Graphs]]
 * [[Comparison with MSBuild]]
 * [[Using for Test Automation]]
 * [[Build Scripts in Projects]]
