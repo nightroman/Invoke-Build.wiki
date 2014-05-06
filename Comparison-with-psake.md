@@ -82,6 +82,9 @@ features, similar features implemented differently, and some features dropped.
   failure is fatal. It is a caller of the task decides, that is another task,
   and such an option is provided: `task ... (job MayFail -Safe), ...`
 
+- The `RequiredVariables` is not used. The command `property` called for each
+  required variable can be used instead in the beginning of a task code.
+
 - The `Description` is not used as not quite relevant. If this is needed then
   it is better to use task comments which are also easier to compose. Such a
   tool may be added on a request.
