@@ -78,12 +78,13 @@ features, similar features implemented differently, and some features dropped.
   of a task. It can be added as a separate job, too: `task ... {main code},
   {assert (...)}`.
 
+- The `RequiredVariables` is not used. The command `property` called for each
+  required variable can be used instead in the beginning of a task code, in a
+  separate script job if it has to be called even before referenced tasks.
+
 - The `ContinueOnError` is not used. A task cannot decide whether or not its
   failure is fatal. It is a caller of the task decides, that is another task,
   and such an option is provided: `task ... (job MayFail -Safe), ...`
-
-- The `RequiredVariables` is not used. The command `property` called for each
-  required variable can be used instead in the beginning of a task code.
 
 - The `Description` is not used as not quite relevant. If this is needed then
   it is better to use task comments which are also easier to compose. Such a
