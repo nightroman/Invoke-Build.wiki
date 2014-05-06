@@ -89,3 +89,10 @@ not it is used uninitialised then the value of not removed parameter
 *Checkpoint* would be used unintentionally.
 
 ---
+### Source code is difficult
+
+This is probably true. The code is a workhorse. But the tool should be easy to
+use without learning the code. The documentation is provided. Help alone
+without wiki is larger than the source code.
+
+---
