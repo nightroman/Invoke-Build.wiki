@@ -39,6 +39,10 @@ features, similar features implemented differently, and some features dropped.
 - Invoke-Build takes care of hiding its variables from user code. Otherwise
   such parent scope variables in some cases affect user code unexpectedly.
 
+- Invoke-Build defines and resolves default scripts and tasks differently. The
+  default task is a usual task with no limitations, it is just about its name
+  (".") or position (first added).
+
 - Invoke-Build does not use the concept of a single *Framework* because scripts
   may use tools from several frameworks. Instead, it provides the command `use`
   which helps to create aliases for framework tools.
@@ -51,10 +55,9 @@ features, similar features implemented differently, and some features dropped.
   but MSBuild allows this as well and PowerShell allows function redefinition,
   too. Ability to redefine is rather more useful than dangerous.
 
-- Configuration files are not used, build script parameters seem to be enough.
-  Custom output of task headers and footers is not used but `Enter-Task` and
-  `Exit-Task` may output some data in addition. These features may be
-  implemented on requests explaining their value.
+- Configuration files are not used. Custom output of task headers and footers
+  is not used, `Enter-Task` and `Exit-Task` may output some data in addition.
+  These features may be implemented on requests explaining their value.
 
 ---
 ### Task differences
@@ -79,8 +82,8 @@ features, similar features implemented differently, and some features dropped.
   {assert (...)}`.
 
 - The `RequiredVariables` is not used. The command `property` called for each
-  required variable can be used instead in the beginning of a task code, in a
-  separate script job if it has to be called even before referenced tasks.
+  variable can be used instead in the beginning of a task code, in a separate
+  script job if it has to be called before referenced tasks.
 
 - The `ContinueOnError` is not used. A task cannot decide whether or not its
   failure is fatal. It is a caller of the task decides, that is another task,
