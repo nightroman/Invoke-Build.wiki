@@ -19,8 +19,8 @@ features, similar features implemented differently, and some features dropped.
 
 - Invoke-Build maintains its state in its current script scope. When a build
   completes all used data and service functions are gone. Also, environment
-  variables, like the *Path*, are not changed, even temporarily. Nothing is
-  changed in the session unless a build script causes such changes.
+  variables, like *Path*, are not changed, even temporarily. In other words,
+  nothing is changed in the session unless build scripts cause changes.
 
 - Several build scripts can be invoked in parallel, for example by the utility
   *Invoke-Builds.ps1*. The engine is prepared to work in hosts like *Default
@@ -31,17 +31,16 @@ features, similar features implemented differently, and some features dropped.
   stopped task. Not all builds can be persistent though.
 
 - As many other build automation tools, Invoke-Build supports incremental tasks
-  with inputs and outputs processed in an effective way.
+  with inputs and outputs processed in effective ways.
 
 - Invoke-Build can invoke all tasks (`*`) and all tasks in all `*.test.ps1`
   files (`**`). This is used for step sequences and tests defined as tasks.
 
-- Invoke-Build takes care of hiding its variables from user code. Otherwise
-  such parent scope variables in some cases affect user code unexpectedly.
+- Invoke-Build can return information about defined tasks (e.g. for tasks
+  visualization, TabExpansion) and build details for post-build analysis.
 
 - Invoke-Build defines and resolves default scripts and tasks differently. The
-  default task is a usual task with no limitations, it is just about its name
-  (".") or position (first added).
+  default task is a normal task, either called "." or the first added.
 
 - Invoke-Build does not use the concept of a single *Framework* because scripts
   may use tools from several frameworks. Instead, it provides the command `use`
@@ -53,11 +52,14 @@ features, similar features implemented differently, and some features dropped.
 
 - Invoke-Build allows duplicated tasks, the last added wins. This is debatable
   but MSBuild allows this as well and PowerShell allows function redefinition,
-  too. Ability to redefine is rather more useful than dangerous.
+  too. Ability to redefine is more useful than dangerous.
 
 - Configuration files are not used. Custom output of task headers and footers
   is not used, `Enter-Task` and `Exit-Task` may output some data in addition.
   These features may be implemented on requests explaining their value.
+
+- Invoke-Build takes care of hiding its variables from user code. Otherwise
+  exposed variables in some cases affect user code unexpectedly.
 
 ---
 ### Task differences
@@ -83,7 +85,7 @@ features, similar features implemented differently, and some features dropped.
 
 - The `RequiredVariables` is not used. The command `property` called for each
   variable can be used instead in the beginning of a task code, in a separate
-  script job if it has to be called before referenced tasks.
+  job if it has to be called before referenced tasks.
 
 - The `ContinueOnError` is not used. A task cannot decide whether or not its
   failure is fatal. It is a caller of the task decides, that is another task,
