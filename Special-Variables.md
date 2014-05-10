@@ -1,8 +1,8 @@
 
 The following variable names are reserved by the build engine: `$WhatIf`,
-`$BuildRoot`, `$BuildFile`, `$BuildTask`, and variables `${*...}`. Scripts
-should not create such variables (including script parameters) and should not
-change existing, except `$BuildRoot` in some special cases.
+`$BuildRoot`, `$BuildFile`, `$BuildTask`, `$Task`, and variables `${*...}`.
+Scripts should not create such variables (including script parameters) and
+should not change existing, except `$BuildRoot` in some special cases.
 
 The special variable `$_` can be defined by the engine and visible. Scripts and
 tasks can use it as their own, that is assign at first and then use. They must
@@ -56,6 +56,21 @@ It is the full path of the build script. It can be used for reading only.
 
 It is the list of initial tasks being invoked. Normally it is the value of the
 parameter *Task* of *Invoke-Build.ps1*. It can be used for reading only.
+
+---
+### $Task
+
+It is the current task being processed. It is available for the task script
+blocks defined by parameters `If`, `Inputs`, `Outputs`, `Jobs` and the event
+functions `Enter|Exit-BuildTask` and `Enter|Exit-BuildJob`.
+
+The following properties are available for reading:
+
+- `Name` - task name, `[string]`
+- `Started` - start time, `[DateTime]`
+- In `Exit-BuildTask` only:
+    - `Error` - an error stopped the task
+    - `Elapsed` - task duration, `[TimeSpan]`
 
 ---
 ### Variables and functions `*...`
