@@ -31,14 +31,17 @@ temporary data, and the task "." invokes *Build* and *Clean*:
 
     use 4.0 MSBuild
 
+    # Synopsis: Build the project.
     task Build {
         exec { MSBuild Project.csproj /t:Build /p:Configuration=Release }
     }
 
+    # Synopsis: Remove temp files.
     task Clean {
         Remove-Item bin, obj -Recurse -Force -ErrorAction 0
     }
 
+    # Synopsis: Build and clean.
     task . Build, Clean
 
 Now the command `Invoke-Build` without parameters invokes the default task "."
@@ -51,11 +54,22 @@ Points of interest:
 * Tasks *Build* and *Clean* consist of one script job and do not reference other tasks;
 * The task "." references two other tasks and does not have its own script jobs.
 * The task "." is invoked by default.
+* Help comments `# Synopsis: ...`
 
 Any combination of defined tasks can be invoked. For example, there is no such
 a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
     Invoke-Build Clean, Build
+
+Help comments are used for task help shown by the special task *?*
+
+    PS> Invoke-Build ?
+
+    Name  Jobs         Synopsis
+    ----  ----         --------
+    Build {}           Build the project.
+    Clean {}           Remove temp files.
+    .     Build, Clean Build and clean.
 
 ---
 ### Task references and script blocks
