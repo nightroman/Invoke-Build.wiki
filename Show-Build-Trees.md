@@ -1,56 +1,27 @@
 
 The script *Show-BuildTree.ps1* which is included in the package visualizes
-specified build task trees as indented text with optional code comments.
+specified build task trees as indented text with brief task details.
 
----
+**Example**
 
-Example. The command
+This command invoked for the build script of this project
 
-    Show-BuildTree Package
+    Show-BuildTree NuGet
 
-shows the task tree:
+shows the following task tree with brief details
 
-    Package (NuGet, PackageTest)
-        ConvertMarkdown (Package)
+    NuGet (PushNuGet) - Make the NuGet package.
+        Version (NuGet, PushRelease, Zip) - Set $script:Version.
             {}
-        Help (., Package)
-            {}
-        UpdateScript (Package, Test)
-            {}
-        GitStatus (Package)
-            {}
-        {}
-
----
-
-Example. The command
-
-    Show-BuildTree Package -Comment
-
-also shows the tree and includes task comments:
-
-    # Make the package directory z\tools for NuGet.
-    Package (NuGet, PackageTest)
-        <#
-        Task: Convert markdown files to HTML files (using MarkdownDeep).
-        Requires:
-        * MarkdownDeep.dll and its environment variable $env:MarkdownDeep
-            * NuGet install MarkdownDeep.NET
-            * https://github.com/toptensoftware/MarkdownDeep
-        Inputs: Markdown files in the current location.
-        Outputs: *.htm files with same base names as input.
-        #>
-        ConvertMarkdown (Package)
-            {}
-        # Build the PowerShell help file in the working directory.
-        Help (., Package)
-            {}
-        # Copy scripts and help from working location to the project.
-        # Fail if the project files are newer, to be resolved manually.
-        UpdateScript (Package, Test)
-            {}
-        # Warn about not empty git status if .git exists.
-        GitStatus (Package)
+        Package (NuGet, Zip) - Make the package directory z\tools for NuGet.
+            ConvertMarkdown (Package)
+                {}
+            Help (., Package) - Build the PowerShell help file.
+                {}
+            UpdateScript (Package, Test) - Copy scripts and help from working location to the project.
+                {}
+            GitStatus (Package) - Warn about not empty git status if .git exists.
+                {}
             {}
         {}
 

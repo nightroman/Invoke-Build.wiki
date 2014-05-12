@@ -91,9 +91,9 @@ features, similar features implemented differently, and some features dropped.
   failure is fatal. It is a caller of the task decides, that is another task,
   and such an option is provided: `task ... (job MayFail -Safe), ...`
 
-- The `Description` is not used as not quite relevant. If this is needed then
-  it is better to use task comments which are also easier to compose. Such a
-  tool may be added on a request.
+- The documentation comment `# Synopsis: ...` is used instead of `Description`.
+  It is easier to compose and avoids data irrelevant for a build. Help task *?*
+  returns objects, not text. They can be formatted further as required.
 
 - `Alias`, `MaxRetries`, `RetryTriggerErrorPattern` are not used. They may be
   useful but they are not "must have". Keeping things simple is useful as well.
