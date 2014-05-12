@@ -72,11 +72,12 @@ Help comments are used for task help shown by the special task *?*
     .     Build, Clean Build and clean.
 
 ---
-### Task references and script blocks
+### Jobs are references and actions
 
 Task jobs are defined by the parameter `Jobs` with its name often omitted. Jobs
-are references to other tasks and script blocks. For instance, the task "." in
-the previous example may have its own scripts in addition to task references:
+are references to other tasks and script block actions. For instance, the task
+"." in the previous example may have its own actions in addition to task
+references:
 
     task . {
         # do some job before the Build
