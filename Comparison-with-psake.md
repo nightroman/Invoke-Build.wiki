@@ -64,10 +64,10 @@ features, similar features implemented differently, and some features dropped.
 ---
 ### Task differences
 
-- New parameters `Inputs`, `Outputs`, and `Partial` are for incremental tasks.
-
-- New parameters `Before` and `After` allow alteration of other tasks. They are
-  used, for example, when imported tasks cannot be modified directly.
+- New parameters
+    - `Inputs`, `Outputs`, and `Partial` are for incremental tasks.
+    - `Before` and `After` allow alteration of other tasks.
+    - `Data`, `Done`, and `Source` are for task wrappers.
 
 - Parameters `PreAction`, `Depends`, `Action`, and `PostAction` are replaced
   with the `Jobs` (the name is often omitted), the list of references and own
