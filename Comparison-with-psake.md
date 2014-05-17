@@ -61,13 +61,17 @@ features, similar features implemented differently, and some features dropped.
 - Invoke-Build takes care of hiding its variables from user code. Otherwise
   exposed variables in some cases affect user code unexpectedly.
 
+- Invoke-Build allows definition of new tasks with specific features and new
+  parameters, not necessarily designed for build scenarios. E.g. `check` for
+  check-lists, `repeat` for schedules, `test` for testing.
+
 ---
 ### Task differences
 
 - New parameters
     - `Inputs`, `Outputs`, and `Partial` are for incremental tasks.
     - `Before` and `After` allow alteration of other tasks.
-    - `Data`, `Done`, and `Source` are for task wrappers.
+    - `Data`, `Done`, and `Source` are for extensions.
 
 - Parameters `PreAction`, `Depends`, `Action`, and `PostAction` are replaced
   with the `Jobs` (the name is often omitted), the list of references and own

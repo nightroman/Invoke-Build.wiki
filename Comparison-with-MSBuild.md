@@ -41,4 +41,9 @@ MSBuild lets to ignore some errors and perform actions on errors. Invoke-Build
 also lets to deal with errors: some tasks are allowed to fail without breaking
 the build and then downstream tasks can analyse these errors.
 
+Invoke-Build allows definition of new tasks with specific features and new
+parameters, not necessarily designed for build scenarios. E.g. `check` for
+check-lists, `repeat` for schedules, `test` for testing, and etc. MSBuild
+presumably does not directly support definition of new targets.
+
 ---

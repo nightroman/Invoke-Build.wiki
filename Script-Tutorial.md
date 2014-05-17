@@ -3,7 +3,7 @@
 ### *Hello World* script
 
     task Hello {
-        'Hello World'
+        'Hello, World!'
     }
 
 If the script directory is the current PowerShell location and the script name
@@ -18,8 +18,8 @@ task if it is defined, otherwise the first added task, *Hello* in this script.
 Build output looks like
 
     Build Hello ...\.build.ps1
-    Task /Hello (1/1):
-    Hello World
+    Task /Hello
+    Hello, World!
     Done /Hello 00:00:00.01
     Build succeeded. 1 tasks, 0 errors, 0 warnings 00:00:00.02
 

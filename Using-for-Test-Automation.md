@@ -42,7 +42,7 @@ natural order in scripts.
 ---
 ### Invoke-Build is tested by itself
 
-The Invoke-Build package includes a number of build scripts in *Demo*. They
+The Invoke-Build package includes a number of build scripts in *Tests*. They
 represent the hierarchy of tests testing the build engine. The root script
 *.build.ps1* with its default task "." triggers all the tests. Tests are
 grouped by categories in scripts. Some test sets are ordered using task
