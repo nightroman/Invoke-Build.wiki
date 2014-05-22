@@ -21,8 +21,27 @@ perform some actions on errors:
         ...
     }
 
+**Caution**. The list `Errors` will continue to exist (so it is safe to use
+`Errors.Count`) but objects may change in the future. For better and safer
+analysis iterate through `Tasks` and check their `Error`, see below.
+
 ---
-### Example: show all tasks summary
+### Detailed error analysis
+
+Note that `Errors` contains raw errors with no related task data. For more
+detailed error analysis iterate through `Tasks` and check their `Error`. In
+this way in addition to an error there is useful task information as well:
+`Name`, `InvocationInfo.ScriptName`, and `InvocationInfo.ScriptLineNumber`.
+
+    foreach($t in $Result.Tasks) {
+        if ($t.Error) {
+            "Task '$($t.Name)' at $($t.InvocationInfo.ScriptName):$($t.InvocationInfo.ScriptLineNumber)"
+            $t.Error
+        }
+    }
+
+---
+### Show all tasks summary
 
 This code snippet shows all tasks summary after the build (even failed).
 
@@ -36,7 +55,7 @@ This code snippet shows all tasks summary after the build (even failed).
     }
 
 ---
-### Example: show task durations and script names
+### Show task durations and script names
 
 This code snippet shows all tasks ordered by the `Elapsed` times and adds task
 `ScriptName`s to task names (this is useful if different scripts have same task
