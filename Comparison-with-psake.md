@@ -5,6 +5,10 @@ Unfortunately psake was not designed to work in all required scenarios and it wa
 As far as another tool was needed anyway, a new tool was born with some new
 features, similar features implemented differently, and some features dropped.
 
+[Convert-psake.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Convert-psake.ps1)
+converts psake scripts to Invoke-Build. Its comments provide conversion
+guidelines for manual conversion or adjustments after automatic.
+
 ---
 ### Engine differences
 
