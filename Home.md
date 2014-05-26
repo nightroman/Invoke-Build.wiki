@@ -14,6 +14,7 @@ Concepts are similar to psake and MSBuild.
 * [[Parallel Builds]]
 * [[Persistent Builds]]
 * [[Portable Build Scripts]]
+* [[Using for Test Automation]]
 
 **Helpers**
 
@@ -26,7 +27,6 @@ Concepts are similar to psake and MSBuild.
 
 * [[Comparison with MSBuild]]
 * [[Comparison with psake]]
-* [[Using for Test Automation]]
 * [[Build Scripts in Projects]]
 * [[Design Notes]]
 

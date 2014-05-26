@@ -1,31 +1,26 @@
 
 Invoke-Build happens to be useful for test automation, especially in PowerShell
-oriented projects. If one already uses Invoke-Build for build automation then
-the test automation tool is also at hands.
+oriented projects. It is easy and natural to organize PowerShell tests as tasks
+in build scripts. The following supportive features are offered right away:
 
-It is easy and natural to organize PowerShell tests as tasks in build scripts.
-The following supportive features are offered by the engine right away:
-
-* Test start/end/output logging;
-* Test duration time measurement;
-* `assert` is a little but handy feature;
-* With `*` or `**` all tests are invoked easily;
-* Tests may have dependencies and hierarchical structure;
-* Tests are invoked individually or in batches (scripts or trees);
-* Tests have easy access to input files using relative file paths;
+* Built-in `assert` is a must have feature.
+* Tests start, end, output, and duration logging.
+* Tests are invoked individually or by sets (`*, **`).
+* Tests may have dependencies and hierarchical structure.
+* Tests have easy access to input files using relative file paths.
 * Tests are invoked once even if referenced by multiple parents.
 
 At the same time Invoke-Build is not specifically designed to be a test system.
 Nevertheless, for small projects like itself it does the job very well. Small
-or not, there are about two hundred test tasks and they are easy to maintain.
+or not, there are more than 200 test tasks and their maintenance is easy.
 
 ---
 ### The batch tasks * and **
 
 The special tasks `*` and `**` are used in order to make invocation of tests
-easier. The following command invokes all tasks (tests) defined in the script:
+easy. The following command invokes all tasks (tests) defined in the script:
 
-    Invoke-Build * InvalidTasks.test.ps1
+    Invoke-Build * Smoke.test.ps1
 
 The task `**` invokes `*` for all files `*.test.ps1` found in the directory
 *Tests* and its subdirectories:
@@ -39,13 +34,16 @@ a script is invoked with `*`. Note that dependencies are taken into account,
 test order is preserved. Without dependencies tasks are invoked in their
 natural order in scripts.
 
----
-### Invoke-Build is tested by itself
+Unlike `**`, the batch task `*` is found useful not just for tests. Some
+scripts may be designed so that their tasks should be invoked together
+(persistent step sequences, check-lists, schedules, etc.).
 
-The Invoke-Build package includes a number of build scripts in *Tests*. They
-represent the hierarchy of tests testing the build engine. The root script
-*.build.ps1* with its default task "." triggers all the tests. Tests are
-grouped by categories in scripts. Some test sets are ordered using task
-dependencies.
+---
+### Invoke-Build is tested by tasks
+
+The build scripts in the project directory *Tests* represent the hierarchy of
+tasks testing the build engine. The root script *.build.ps1* with its default
+task "." triggers all the tests. Tests are grouped by categories in scripts.
+Some test sets are ordered using task dependencies.
 
 ---
