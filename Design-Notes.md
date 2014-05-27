@@ -49,6 +49,22 @@ names are used. In order to minimize chances of conflicts weird internal names
 starting with `*` are used.
 
 ---
+### Aliases as DSL commands
+
+Invoke-Build provides its DSL (domain specific language) commands for scripts
+as aliases, not functions, because aliases have higher precedence on command
+name resolution.
+
+Imagine, `task` is a function and a PowerShell session already has an alias
+`task` of `Do-Something` defined. Then build scripts would not work properly
+because `Do-Something` is actually invoked on their `task` statements.
+
+Thus, Invoke-Build exposes the function `Add-BuildTask` (Verb-PrefixNoun, as
+recommended in PowerShell) and its short alias `task` as the DSL command for
+scripts. In this case existing alias `task` is not a problem anymore, it is
+hidden by the alias of `Add-BuildTask`.
+
+---
 ### Continue on error
 
 Tasks do not have an option like "continue on error". This is by design, a task
