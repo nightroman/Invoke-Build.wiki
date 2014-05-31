@@ -4,10 +4,10 @@ This page could be also called "Not so frequently asked questions".
 ---
 ### Not just for building
 
-Invoke-Build, in spite of the name, is not necessarily for building something.
-It rather introduces task based programming in PowerShell and scripts with
-tasks are often easier to compose and use than traditional scripts with
-functions, see [[Concepts]].
+In spite of the name, Invoke-Build is not necessarily for building something.
+It rather introduces dependency based programming. Scripts with related tasks
+are often easier to compose and use than traditional scripts with functions,
+see [[Concepts]].
 
 Invoke-Build is designed to be a general-purpose programming tool in the first
 place. It is also a build automation tool just because typical build workflows
