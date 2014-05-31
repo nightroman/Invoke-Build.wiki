@@ -14,7 +14,8 @@ guidelines for manual conversion or adjustments after automatic.
 
 - Invoke-Build is implemented as a script, not a module function. As a result,
   build scripts may have standard script parameters, variables, functions, and
-  aliases, as if they are invoked by PowerShell.
+  aliases, as if they are invoked by PowerShell. In a module this would not be
+  possible because the script scope is a module scope, kind of global.
 
 - Invoke-Build supports dynamic parameters coming from a build script being
   invoked. That is, if a script parameters do not conflict with Invoke-Build
@@ -43,8 +44,10 @@ guidelines for manual conversion or adjustments after automatic.
 - Invoke-Build can return information about defined tasks (e.g. for tasks
   visualization, TabExpansion) and build details for post-build analysis.
 
-- Invoke-Build defines and resolves default scripts and tasks differently. The
-  default task is a normal task, either called "." or the first added.
+- Invoke-Build resolves default tasks and scripts differently. The default task
+  is a normal task, either called "." or the first added. The default script is
+  a single `*.build.ps1` or `.build.ps1` if there are more. The default script
+  is searched in the current location first and then in its parent directories.
 
 - Invoke-Build does not use the concept of a single *Framework* because scripts
   may use tools from several frameworks. Instead, it provides the command `use`
@@ -77,10 +80,9 @@ guidelines for manual conversion or adjustments after automatic.
     - `Before` and `After` allow alteration of other tasks.
     - `Data`, `Done`, and `Source` are for extensions.
 
-- Parameters `PreAction`, `Depends`, `Action`, and `PostAction` are replaced
-  with the `Jobs` (the name is often omitted), the list of references and own
-  actions in any order. Jobs are flexible and yet easier to compose with less
-  typing.
+- Parameters `Depends`, `PreAction`, `Action`, and `PostAction` are replaced
+  with `Jobs` (the name is often omitted), the list of references and actions
+  in required order. Note that referenced tasks may be specified after actions.
 
 - The parameter `If` is used instead of `PreCondition`. In addition to a script
   block evaluated on task invocation it accepts objects, results of expressions
