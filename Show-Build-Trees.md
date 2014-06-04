@@ -8,19 +8,17 @@ This command invoked for the build script of this project
 
     Show-BuildTree NuGet
 
-shows the following task tree with brief details
+shows the following task tree
 
-    NuGet (PushNuGet) - Make the NuGet package.
-        Version (NuGet, PushRelease, Zip) - Set $script:Version.
+    NuGet # Make the NuGet package.
+        Version # Set $script:Version.
             {}
-        Package (NuGet, Zip) - Make the package directory z\tools for NuGet.
-            ConvertMarkdown (Package)
+        Package # Make the package directory z\tools for NuGet.
+            ConvertMarkdown # Convert markdown files to HTML files (using MarkdownDeep).
                 {}
-            Help (., Package) - Build the PowerShell help file.
+            Help # Build the PowerShell help file.
                 {}
-            UpdateScript (Package, Test) - Copy scripts and help from working location to the project.
-                {}
-            GitStatus (Package) - Warn about not empty git status if .git exists.
+            GitStatus # Warn about not empty git status if .git exists.
                 {}
             {}
         {}

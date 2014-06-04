@@ -9,7 +9,7 @@ tasks are easier to compose and use due to special conventions and features.
 
 There are some files in a directory and some operations on these files, often
 related. Such a directory is normally called "project". The operations should
-be automated and easily invoked individually, in combinations, or altogether.
+be automated and easily invoked individually, in combinations, or all together.
 
 This is a typical scenario where a build script with tasks may have advantages
 over a normal script with functions, especially if its location is the project
