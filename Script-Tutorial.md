@@ -153,7 +153,7 @@ for all tasks (even defined before because tasks are invoked after the script):
 
 **Note:** The special task `*` invokes all tasks starting from roots. It is
 normally used on testing with tests defined as build tasks. Tests are often
-invoked altogether.
+invoked all together.
 
 Nested scripts invoked by Invoke-Build have their own script scopes with their
 own parameters and variables. Parent variables can be accessed, normally for
