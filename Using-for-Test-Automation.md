@@ -39,11 +39,20 @@ scripts may be designed so that their tasks should be invoked together
 (persistent step sequences, check-lists, schedules, etc.).
 
 ---
-### Invoke-Build is tested by tasks
+### Examples in projects
 
-The build scripts in the project directory *Tests* represent the hierarchy of
-tasks testing the build engine. The root script *.build.ps1* with its default
-task "." triggers all the tests. Tests are grouped by categories in scripts.
-Some test sets are ordered using task dependencies.
+Below is the list of some projects where all tests are implemented as tasks and
+run by Invoke-Build exclusively. The links are project directories with tests.
+
+- [Invoke-Build](https://github.com/nightroman/Invoke-Build/tree/master/Tests)
+- [Mdbc](https://github.com/nightroman/Mdbc/tree/master/Tests)
+- [PowerShelf](https://github.com/nightroman/PowerShelf/tree/master/Demo)
+- [SplitPipeline](https://github.com/nightroman/SplitPipeline/tree/master/Tests)
+
+Interestingly, these projects use Invoke-Build for its main goal, automation of
+project tasks. It is very convenient that the tool which is already in use can
+be used for running project tests as well. There is nothing new to learn for
+this, in most cases tests are one action tasks with `assert` statements which
+compare actual test results with expected.
 
 ---
