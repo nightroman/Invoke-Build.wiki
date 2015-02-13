@@ -40,6 +40,15 @@ packages. Both projects use Invoke-Build for testing, each test is represented
 by a task in a test build script.
 
 ---
+### OneBuild uses Invoke-Build
+
+* [OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
+
+*OneBuild* is a modular set of convention based .NET solution build scripts
+written in PowerShell, relying on *Invoke-Build* for task automation. See
+[OneBuild](https://github.com/lholman/OneBuild) for more details.
+
+---
 ### FarNet (C++, C#, PowerShell)
 
 This is really a build system where Invoke-Build and MSBuild work together in
