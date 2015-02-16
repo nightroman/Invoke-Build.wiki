@@ -12,7 +12,7 @@ The following tasks are automated:
 * Run tests and compare results with expected
 * Build the help file (PowerShell MAML format)
 * Convert markdown files to HTML for packages
-* Create NuGet/zip packages
+* Create packages
 
 ---
 ### SplitPipeline, Mdbc (C#, PowerShell modules)
@@ -35,9 +35,9 @@ command line is:
 
     PowerShell.exe -NoProfile Invoke-Build PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
-Other tasks are typical: clean, test, build and test help, create Zip and NuGet
-packages. Both projects use Invoke-Build for testing, each test is represented
-by a task in a test build script.
+Other tasks are typical: clean, test, build and test help, create packages.
+Both projects use Invoke-Build for testing, each test is represented by a task
+in a test build script.
 
 ---
 ### OneBuild uses Invoke-Build
@@ -70,6 +70,6 @@ them explicitly on task dispatching.
         * [FarNetMan/.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNetMan/.build.ps1)
         * [FarNet.tasks.ps1 - task library imported by 9 build scripts](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.tasks.ps1)
             * [FarNet.Settings/.build.ps1 - trivial script, all tasks are imported](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.Settings/.build.ps1)
-            * Another 8 simple projects with trivial scripts ...
+            * Other projects with trivial build scripts ...
 
 ---
