@@ -1,8 +1,8 @@
 
-MSBuild is yet another build automation tool, part of the .NET Framework.
-Invoke-Build is designed to be very similar. Of course, their scripts use
-different languages (PowerShell and XML) and different built-in and external
-tools. But build flow, script structure, and main concepts are mostly the same.
+Invoke-Build is designed to be conceptionally similar to MSBuild. Of course,
+their scripts use different languages, PowerShell and XML, and different
+built-in and external tools. But build flows, script structure, and main
+concepts are almost the same.
 
     MSBuild                      Invoke-Build
     -------                      ------------

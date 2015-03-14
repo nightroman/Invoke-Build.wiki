@@ -20,24 +20,23 @@ Why is the command `Invoke-Build` implemented as a script, i.e. not a function
 of a script module or library?
 
 The main reason which overweights all disadvantages is that a script has its
-own scope which is referenced using the prefix, i.e. "$script:Variable". As a
+own scope which is referenced using the prefix, e.g. `$script:Variable`. As a
 result, tasks may maintain their shared state in a very natural way, as script
 scope parameters, variables, functions, aliases, and etc.
 
 Yet another reason is that the script can be called directly without loading a
-module or dot-sourcing a script library. Yes, in PowerShell v3.0+ loading of a
-module is not always needed but auto-loading may be disabled and PowerShell
-v2.0 may have to be supported, too.
+module or dot-sourcing a script library. Auto-loading of modules in PowerShell
+v3.0+ is not always applicable, e.g. it may be disabled or a module may be not
+is the module path or PowerShell v2.0 may have to be supported.
 
 There are minor disadvantages. One of them is not the best possible performance
-on multiple calls. The script is parsed every time, a function would be parsed
-once on loading. But the cost is small and comparable with inevitable cost of
-build scripts.
+on multiple calls. But the cost is small and comparable with inevitable cost of
+build script parsing.
 
-Another disadvantage (vs. being a module function) is inability to have service
-functions not exposed to user code. The work around this is use of weird names,
-see below. Besides, these functions do not pollute the global scope, they are
-gone when a build completes. Thus, this is not really a big issue in practice.
+Another issue is that some internal features are exposed to user code. The work
+around this is use of weird names so that chances of conflicts are small. Also,
+internal features do not pollute the global scope, they are gone when a build
+completes. Thus, this is not really a big issue.
 
 ---
 ### Weird internal names

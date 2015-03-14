@@ -13,19 +13,22 @@ guidelines for manual conversion or adjustments after automatic.
 ### Engine differences
 
 - Invoke-Build is implemented as a script, not a module function. As a result,
-  build scripts may have standard script parameters, variables, functions, and
-  aliases, as if they are invoked by PowerShell. In a module this would not be
-  possible because the script scope is a module scope, kind of global.
+  each build script and its tasks are invoked in a separate script scope. They
+  naturally share build script parameters, variables, functions, and aliases
+  and can explicitly specify their scope using the prefix *script*.
 
 - Invoke-Build supports dynamic parameters coming from a build script being
   invoked. That is, if a script parameters do not conflict with Invoke-Build
   parameters then they are specified directly for Invoke-Build. TabExpansion
   also works for such parameters.
 
-- Invoke-Build maintains its state in its current script scope. When a build
-  completes all used data and service functions are gone. Also, environment
-  variables, like *Path*, are not changed, even temporarily. In other words,
-  nothing is changed in the session unless build scripts cause changes.
+- Invoke-Build maintains its state in its script scope. When a build completes
+  all data and service functions are gone. Environment variables like *Path*
+  are not changed, even temporarily.
+
+- As many other build tools, Invoke-Build supports incremental tasks with
+  inputs processed or skipped depending on their timestamps compared with
+  outputs.
 
 - Several build scripts can be invoked in parallel, for example by the utility
   *Invoke-Builds.ps1*. The engine is prepared to work in hosts like *Default
@@ -35,17 +38,14 @@ guidelines for manual conversion or adjustments after automatic.
   processes with expected interruptions. Such builds may be resumed at a
   stopped task. Not all builds can be persistent though.
 
-- As many other build automation tools, Invoke-Build supports incremental tasks
-  with inputs and outputs processed in effective ways.
-
 - Invoke-Build can invoke all tasks (`*`) and all tasks in all `*.test.ps1`
-  files (`**`). This is used for step sequences and tests defined as tasks.
+  files (`**`). This is normally used for invoking tests defined as tasks.
 
 - Invoke-Build can return information about defined tasks (e.g. for tasks
   visualization, TabExpansion) and build details for post-build analysis.
 
 - Invoke-Build resolves default tasks and scripts differently. The default task
-  is a normal task, either called "." or the first added. The default script is
+  is a normal task, either called '.' or the first added. The default script is
   a single `*.build.ps1` or `.build.ps1` if there are more. The default script
   is searched in the current location first and then in its parent directories.
 
@@ -58,8 +58,7 @@ guidelines for manual conversion or adjustments after automatic.
   called if its pair `Enter-*` is called, even on failures.
 
 - Invoke-Build allows duplicated tasks, the last added wins. This is debatable
-  but MSBuild allows this as well and PowerShell allows function redefinition,
-  too. Ability to redefine is more useful than dangerous.
+  but MSBuild allows this and PowerShell allows function redefinition as well.
 
 - Configuration files are not used. Custom output of task headers and footers
   is not used, `Enter-Task` and `Exit-Task` may output some data in addition.
@@ -69,8 +68,8 @@ guidelines for manual conversion or adjustments after automatic.
   exposed variables in some cases affect user code unexpectedly.
 
 - Invoke-Build allows definition of new tasks with specific features and new
-  parameters, not necessarily designed for build scenarios. E.g. `check` for
-  check-lists, `repeat` for schedules, `test` for testing.
+  parameters. E.g. `check` for check-lists, `repeat` for periodically invoked,
+  `test` for tests which allowed to fail without breaking the build, and etc.
 
 ---
 ### Task differences
@@ -81,8 +80,8 @@ guidelines for manual conversion or adjustments after automatic.
     - `Data`, `Done`, and `Source` are for extensions.
 
 - Parameters `Depends`, `PreAction`, `Action`, and `PostAction` are replaced
-  with `Jobs` (the name is often omitted), the list of references and actions
-  in required order. Note that referenced tasks may be specified after actions.
+  with `Jobs`, the name is normally omitted, the list of referenced tasks and
+  own actions. Note that referenced tasks may be specified after actions, too.
 
 - The parameter `If` is used instead of `PreCondition`. In addition to a script
   block evaluated on task invocation it accepts objects, results of expressions
@@ -102,11 +101,10 @@ guidelines for manual conversion or adjustments after automatic.
   and such an option is provided: `task ... (job MayFail -Safe), ...`
 
 - The documentation comment `# Synopsis: ...` is used instead of `Description`.
-  It is easier to compose and avoids data irrelevant for a build. Help task *?*
-  returns objects, not text. They can be formatted further as required.
+  It is easier to compose and read and avoids data irrelevant for builds. Help
+  task *?* returns objects, not text. Output can be formatted as required.
 
-- `Alias`, `MaxRetries`, `RetryTriggerErrorPattern` are not used. They may be
-  useful but they are not "must have". Keeping things simple is useful as well.
-  It is difficult to say what is more important in this case.
+- `Alias`, `MaxRetries`, `RetryTriggerErrorPattern` are not used. They are not
+  "must have". Besides, there are ways to simulate these features.
 
 ---
