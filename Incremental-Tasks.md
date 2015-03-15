@@ -87,16 +87,16 @@ Here is the build script with an incremental task combined from the pieces above
 ---
 ### More examples
 
-Build scripts of
+The build scripts of
 [Mdbc](https://github.com/nightroman/Mdbc/blob/master/.build.ps1) and
 [SplitPipeline](https://github.com/nightroman/SplitPipeline/blob/master/.build.ps1).
 The task *Meta* generates the module manifest and assembly info only when
-*Release-Notes.md* changes. Normally it means that a new version is added.
-It is extracted from the file and used for in new module and assembly files.
+*Release-Notes.md* changes. Normally it means that a new version is added. It
+is extracted from the file and used for updated module and assembly files.
 
-The script [PowerShellFar.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1)
-contains the task *BuildPowerShellFarHelp*. It makes a PowerShell help file
-(XML) only when it is out-of-date with respect to its sources (files in the
-specified directory).
+The build script of
+[PowerShellFar](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1).
+The task *BuildPowerShellFarHelp* makes a PowerShell help file (XML) only when
+it is out-of-date with respect to its specified inputs.
 
 ---
