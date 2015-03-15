@@ -8,7 +8,7 @@ modified. The new one exposes options and provides extension mechanisms, e.g.
 via profile scripts. *TabExpansionProfile.Invoke-Build.ps1* is such a script.
 
 Here is the ready to use
-[TabExpansion2.ps1](https://farnet.googlecode.com/svn/trunk/PowerShellFar/TabExpansion2.ps1)
+[TabExpansion2.ps1](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/TabExpansion2.ps1)
 which is compatible with *TabExpansionProfile.Invoke-Build.ps1* right away. How to use it:
 
 - Put *TabExpansionProfile.Invoke-Build.ps1* in the path.
