@@ -63,13 +63,13 @@ by 9 other build scripts. Another point of interest is use of `property`. It
 gets parent script values in child scripts, parents do not have to to specify
 them explicitly on task dispatching.
 
-* [.build.ps1 - root build script dispatches tasks to 2 child projects](http://code.google.com/p/farnet/source/browse/trunk/.build.ps1)
-    * [PowerShellFar.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1)
-    * [FarNet.build.ps1 - dispatches tasks to 11 child projects](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.build.ps1)
-        * [FarNet/.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet/.build.ps1)
-        * [FarNetMan/.build.ps1](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNetMan/.build.ps1)
-        * [FarNet.tasks.ps1 - task library imported by 9 build scripts](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.tasks.ps1)
-            * [FarNet.Settings/.build.ps1 - trivial script, all tasks are imported](http://code.google.com/p/farnet/source/browse/trunk/FarNet/FarNet.Settings/.build.ps1)
+* [.build.ps1 - root build script dispatches tasks to 2 child projects](https://github.com/nightroman/FarNet/blob/master/.build.ps1)
+    * [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/PowerShellFar.build.ps1)
+    * [FarNet.build.ps1 - dispatches tasks to 11 child projects](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.build.ps1)
+        * [FarNet/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet/.build.ps1)
+        * [FarNetMan/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNetMan/.build.ps1)
+        * [FarNet.tasks.ps1 - task library imported by build scripts](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.tasks.ps1)
+            * [FarNet.Settings/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Settings/.build.ps1)
             * Other projects with trivial build scripts ...
 
 ---

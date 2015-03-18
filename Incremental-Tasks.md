@@ -95,7 +95,7 @@ The task *Meta* generates the module manifest and assembly info only when
 is extracted from the file and used for updated module and assembly files.
 
 The build script of
-[PowerShellFar](http://code.google.com/p/farnet/source/browse/trunk/PowerShellFar/PowerShellFar.build.ps1).
+[PowerShellFar](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/PowerShellFar.build.ps1).
 The task *BuildPowerShellFarHelp* makes a PowerShell help file (XML) only when
 it is out-of-date with respect to its specified inputs.
 

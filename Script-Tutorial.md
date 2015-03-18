@@ -173,7 +173,7 @@ script variable `$Version` and use it for package names:
     }
 
     task Zip Version, {
-        exec { & 7z a Project.$Version.zip Project.dll }
+        exec { & 7za a Project.$Version.zip Project.dll }
     }
 
     task NuGet Version, {
