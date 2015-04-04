@@ -33,5 +33,8 @@ Other build commands (`task`, `job`, `error`, etc.) are also available. But
 they are not designed for use in normal scripts. They are just for getting
 help.
 
-Invoke-Build dot-sourcing may simplify development of normal scripts. Also, it
-makes easier to move pieces of code between build scripts and normal scripts.
+Invoke-Build dot-sourcing may simplify development of normal scripts, including
+temporary or a task-to-be code. Dot-sourcing makes it easier to move pieces of
+code between build scripts and normal scripts.
+
+---
