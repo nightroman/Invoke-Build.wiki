@@ -14,7 +14,7 @@ to import build commands for getting help. For example
     PS> Get-Command *-Build* -Type Function
     PS> ...
 
-Stating from v2.10.0, dot-sourcing is also designed for use in normal scripts.
+Starting from v2.10.0 dot-sourcing is also designed for use in normal scripts.
 When Invoke-Build is dot-sourced in a script it makes a task-like environment.
 Namely, it
 
