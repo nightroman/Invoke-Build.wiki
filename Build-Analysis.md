@@ -40,6 +40,12 @@ this way in addition to an error there is useful task information as well:
         }
     }
 
+This analysis is especially useful in testing scenarios:
+
+    Invoke-Build ** -Safe -Result Result
+
+After testing `$Result.Tasks` contains data for a detailed test report.
+
 ---
 ### Show all tasks summary
 

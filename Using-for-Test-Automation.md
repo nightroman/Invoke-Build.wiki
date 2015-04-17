@@ -27,6 +27,12 @@ The task `**` invokes `*` for all files `*.test.ps1` found in the directory
 
     Invoke-Build ** Tests
 
+When the switch `Safe` is used together with `**` then task failures stop
+current test scripts, not the whole testing, invocation of remaining test
+scripts continues:
+
+    Invoke-Build ** -Safe
+
 With `*` and `**` there is no need to call tests individually or register them
 for testing. As soon as a test task is added to a script, it gets invoked when
 a script is invoked with `*`. Note that dependencies are taken into account,
@@ -35,8 +41,7 @@ test order is preserved. Without dependencies tasks are invoked in their
 natural order in scripts.
 
 Unlike `**`, the batch task `*` is found useful not just for tests. Some
-scripts may be designed so that their tasks should be invoked together
-(persistent step sequences, check-lists, schedules, etc.).
+scripts may be designed so that their tasks should be invoked together.
 
 ---
 ### Examples in projects
@@ -54,5 +59,9 @@ project tasks. It is very convenient that the tool which is already in use can
 be used for running project tests as well. There is nothing new to learn for
 this, in most cases tests are one action tasks with `assert` statements which
 compare actual test results with expected.
+
+The project [PowerShellTraps](https://github.com/nightroman/PowerShellTraps) is
+a collection of PowerShell traps, bugs, and oddities presented by demo scripts
+and covered by tests. Tests are invoked by `Invoked-Build **`.
 
 ---

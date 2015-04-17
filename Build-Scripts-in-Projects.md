@@ -49,19 +49,28 @@ written in PowerShell, relying on *Invoke-Build* for task automation. See
 [OneBuild](https://github.com/lholman/OneBuild) for more details.
 
 ---
-### FarNet (C++, C#, PowerShell)
+### PowerShellTraps uses Invoke-Build for tests
 
-This is really a build system where Invoke-Build and MSBuild work together in
-the hierarchy of projects with Invoke-Build scripts, MSBuild scripts (C++ and
-C# projects), and Visual Studio solutions.
+* [PowerShellTraps](https://github.com/nightroman/PowerShellTraps)
+
+This GitHub project is not a software product, it is a collection of PowerShell
+traps, bugs, and oddities presented by demo scripts and covered by tests. Tests
+are invoked by `Invoked-Build **`.
+
+---
+### FarNet family (C++, C#, PowerShell)
+
+This project maintains the complex build system where Invoke-Build and MSBuild
+work together in the hierarchy of projects with Invoke-Build scripts, MSBuild
+scripts (C++ and C# projects), and Visual Studio solutions.
 
 Parent project scripts dispatch common tasks like *Build*, *Install*, *Clean*
 to child scripts, some of them dispatch these tasks further to their children.
 
 One of the scripts in this hierarchy is a build task library which is imported
-by 9 other build scripts. Another point of interest is use of `property`. It
-gets parent script values in child scripts, parents do not have to to specify
-them explicitly on task dispatching.
+by other build scripts. Another point of interest is use of `property`. It gets
+parent script values in child scripts, parents do not have to to specify them
+explicitly on task dispatching.
 
 * [.build.ps1 - root build script dispatches tasks to 2 child projects](https://github.com/nightroman/FarNet/blob/master/.build.ps1)
     * [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/PowerShellFar.build.ps1)
