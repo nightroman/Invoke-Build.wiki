@@ -1,36 +1,39 @@
 
 The Invoke-Build parameter `Result` is used to tell where to store build
-results like invoked task objects, error and warning messages, list of all
-tasks, and an error that stops a build.
+results like invoked task objects, error and warning objects, list of all
+tasks, and an error that stopped a build.
 
-For example, if a build script have tasks which are called safe `(job -Safe)`,
-then the build may succeed, that is complete without terminating errors, but it
-still may have some tasks failed. A caller may want to get this information and
-perform some actions on errors:
+The command for getting results looks like
 
-    # Build
-    Invoke-Build Test Tests.build.ps1 -Result Result
+    Invoke-Build ... -Result Result
 
-    # Analyse the Errors
-    if ($Result.Errors.Count) {
-        Write-Warning "Some tests failed."
-        ...
-    }
-    else {
-        Write-Host "All tests succeeded."
-        ...
-    }
-
-**Caution**. The list `Errors` will continue to exist (so it is safe to use
-`Errors.Count`) but objects may change in the future. For better and safer
-analysis iterate through `Tasks` and check their `Error`, see below.
+It tells to create the variable `$Result` populated with build data.
 
 ---
-### Detailed error analysis
+### Errors and warnings analysis
 
-Note that `Errors` contains raw errors with no related task data. For more
-detailed error analysis iterate through `Tasks` and check their `Error`. In
-this way in addition to an error there is useful task information as well:
+The list `$Result.Errors` contains objects:
+
+- `Error` - original error record
+- `File` - current `$BuildFile`
+- `Task` - current `$Task` or null for non-task errors
+
+The list `$Result.Warnings` contains objects:
+
+- `Message` - warning message
+- `File` - current `$BuildFile`
+- `Task` - current `$Task` or null for non-task warnings
+
+Analysis of errors and warnings is especially useful in testing scenarios when
+several build scripts `*.test.ps1` are invoked:
+
+    Invoke-Build ** -Safe -Result Result
+
+---
+### Task error analysis
+
+In order to get errors by tasks iterate through `$Result.Tasks` and check their
+`Error`. In addition to an error there is useful task information as well:
 `Name`, `InvocationInfo.ScriptName`, and `InvocationInfo.ScriptLineNumber`.
 
     foreach($t in $Result.Tasks) {
@@ -40,14 +43,8 @@ this way in addition to an error there is useful task information as well:
         }
     }
 
-This analysis is especially useful in testing scenarios:
-
-    Invoke-Build ** -Safe -Result Result
-
-After testing `$Result.Tasks` contains data for a detailed test report.
-
 ---
-### Show all tasks summary
+### Show tasks summary
 
 This code snippet shows all tasks summary after the build (even failed).
 

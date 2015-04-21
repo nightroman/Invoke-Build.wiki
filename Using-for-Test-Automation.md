@@ -7,8 +7,9 @@ in build scripts. The following supportive features are offered right away:
 * Tests start, end, output, and duration logging.
 * Tests are invoked individually or by sets (`*, **`).
 * Tests may have dependencies and hierarchical structure.
-* Tests have easy access to input files using relative file paths.
+* Tests have easy access to files using relative file paths.
 * Tests are invoked once even if referenced by multiple parents.
+* Build results can be obtained for detailed analysis and reports.
 
 At the same time Invoke-Build is not specifically designed to be a test system.
 Nevertheless, for small projects like itself it does the job very well. Small
@@ -27,11 +28,16 @@ The task `**` invokes `*` for all files `*.test.ps1` found in the directory
 
     Invoke-Build ** Tests
 
-When the switch `Safe` is used together with `**` then task failures stop
+When the switch `Safe` is used together with `**` then build failures stop
 current test scripts, not the whole testing, invocation of remaining test
 scripts continues:
 
     Invoke-Build ** -Safe
+
+Note that it makes sense to use `Safe` together with `Summary` or `Result`. The
+switch `Summary` tells to print task info including errors after the build. The
+parameter `Result` can be used in order to get build data for further detailed
+analysis and reports, see [[Build Analysis]].
 
 With `*` and `**` there is no need to call tests individually or register them
 for testing. As soon as a test task is added to a script, it gets invoked when
@@ -62,6 +68,6 @@ compare actual test results with expected.
 
 The project [PowerShellTraps](https://github.com/nightroman/PowerShellTraps) is
 a collection of PowerShell traps, bugs, and oddities presented by demo scripts
-and covered by tests. Tests are invoked by `Invoked-Build **`.
+and covered by tests. Tests are invoked by `Invoked-Build ** -Safe`.
 
 ---
