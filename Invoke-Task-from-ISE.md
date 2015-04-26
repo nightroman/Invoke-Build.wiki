@@ -1,6 +1,9 @@
 
-*Invoke-TaskFromISE.ps1* invokes the current task from the build script being
-edited in PowerShell ISE. It is invoked either in ISE or in PowerShell console.
+[Invoke-TaskFromISE.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Invoke-TaskFromISE.ps1
+
+The script *[Invoke-TaskFromISE.ps1]* invokes the current task from the build
+script being edited in PowerShell ISE. It is invoked either in ISE or in
+PowerShell console.
 
 The current task is the task found at the caret line or above. If nothing is
 found, e.g. the caret is in the beginning of the file, then the default task is
@@ -11,7 +14,7 @@ the same build script then the caret is automatically moved to the error
 position.
 
 This script may be called directly from the console pane. But it is easier to
-associate it with key shortcuts. For example, in order to invoke it in ISE by
+use associated with key shortcuts. For example, in order to invoke it in ISE by
 `[Ctrl+Shift+T]` and in console by `[Ctrl+Shift+B]` add the following lines to
 the ISE profile:
 

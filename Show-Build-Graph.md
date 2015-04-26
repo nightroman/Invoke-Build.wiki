@@ -1,7 +1,8 @@
 
-The script *Show-BuildGraph.ps1* which is included in the package visualizes
-build script task dependencies using *dot*, the tool from
-[Graphviz](http://graphviz.org/).
+[Show-BuildGraph.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Show-BuildGraph.ps1
+
+The script *[Show-BuildGraph.ps1]* visualizes build script task dependencies
+using *dot.exe*, the tool from [Graphviz](http://graphviz.org).
 
 For example, here is the build task graph created for the build script of this
 project. Note that tasks with own code are shown as boxes, tasks that simply

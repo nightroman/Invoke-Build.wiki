@@ -1,6 +1,8 @@
 
-The script *Show-BuildTree.ps1* which is included in the package visualizes
-specified build task trees as indented text with brief task details.
+[Show-BuildTree.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Show-BuildTree.ps1
+
+The script *[Show-BuildTree.ps1]* visualizes specified build task trees as
+indented text with brief task details.
 
 **Example**
 

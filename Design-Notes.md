@@ -30,13 +30,13 @@ v3.0+ is not always applicable, e.g. it may be disabled or a module may be not
 is the module path or PowerShell v2.0 may have to be supported.
 
 There are minor disadvantages. One of them is not the best possible performance
-on multiple calls. But the cost is small and comparable with inevitable cost of
-build script parsing.
+on multiple calls. But the cost is small, it may be even less than inevitable
+cost of build scripts.
 
 Another issue is that some internal features are exposed to user code. The work
 around this is use of weird names so that chances of conflicts are small. Also,
-internal features do not pollute the global scope, they are gone when a build
-completes. Thus, this is not really a big issue.
+internal features do not pollute the calling scope, they are gone when a build
+completes. So this is not a problem.
 
 ---
 ### Weird internal names
