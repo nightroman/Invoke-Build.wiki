@@ -12,7 +12,9 @@ removed after not interrupted builds.
 For example, this command starts a persistent build with the default initial
 task and the default script:
 
+```powershell
     Invoke-Build -Checkpoint checkpoint.clixml
+```
 
 ---
 ### Resuming persistent builds
