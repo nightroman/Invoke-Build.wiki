@@ -2,15 +2,19 @@
 ---
 ### *Hello World* script
 
+```powershell
     task Hello {
         'Hello, World!'
     }
+```
 
 If the script directory is the current PowerShell location and the script name
 is `.build.ps1` (or `*.build.ps1` and it is the only like this there) then it
 is the default script which can be invoked simply as
 
+```powershell
     Invoke-Build
+```
 
 If there is no task specified then the default task is invoked which is the "."
 task if it is defined, otherwise the first added task, *Hello* in this script.
@@ -29,6 +33,7 @@ Build output looks like
 This script defines three tasks: *Build* builds a C# project, *Clean* removes
 temporary data, and the task "." invokes *Build* and *Clean*:
 
+```powershell
     use 4.0 MSBuild
 
     # Synopsis: Build the project.
@@ -43,6 +48,7 @@ temporary data, and the task "." invokes *Build* and *Clean*:
 
     # Synopsis: Build and clean.
     task . Build, Clean
+```
 
 Now the command `Invoke-Build` without parameters invokes the default task "."
 because it is defined. It builds the project and cleans after that.
@@ -59,7 +65,9 @@ Points of interest:
 Any combination of defined tasks can be invoked. For example, there is no such
 a task as *RebuildAll* in the script. But the equivalent action can be invoked:
 
+```powershell
     Invoke-Build Clean, Build
+```
 
 Help comments are used for task help shown by the special task *?*
 
@@ -79,6 +87,7 @@ are references to other tasks and script block actions. For instance, the task
 "." in the previous example may have its own actions in addition to task
 references:
 
+```powershell
     task . {
         # do some job before the Build
     },
@@ -88,6 +97,7 @@ references:
     Clean, {
         # do something after all
     }
+```
 
 Note that other task references do not have to precede own scripts. The order
 is up to an author. Thus, a task may not only reference tasks that it depends
@@ -107,6 +117,7 @@ difference is that their values can be specified on invoking a script.
 In the previous example the task *Build* builds the *Release* configuration.
 This slightly modified script makes this configurable:
 
+```powershell
     param(
         $Configuration = 'Release'
     )
@@ -116,12 +127,15 @@ This slightly modified script makes this configurable:
     task Build {
         exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
     }
+```
 
 The command `Invoke-Build Build` still builds the *Release* configuration due
 to the default script parameter value. But it is now possible to specify and
 build *Debug* as well:
 
+```powershell
     Invoke-Build Build -Configuration Debug
+```
 
 Yes, this is so simple. If script parameters do not conflict with parameters of
 `Invoke-Build` then they are simply specified for `Invoke-Build`, thanks to the
@@ -131,7 +145,9 @@ Conflicting parameters or parameter sets created by a program can be passed in
 a build script using the hashtable `Parameters`. For example if a script has a
 parameter `Checkpoint` (conflicting) then this syntax is used:
 
+```powershell
     Invoke-Build Build -Parameters @{ Checkpoint = ... }
+```
 
 ---
 ### Script variables for tasks
@@ -143,6 +159,7 @@ and for all tasks for reading as `$var` and for writing as `$script:var`.
 **Example:** The variable `$Tests` is defined in the script scope and available
 for all tasks (even defined before because tasks are invoked after the script):
 
+```powershell
     $Tests = 'SmokeTests.build.ps1', 'MoreTests.build.ps1'
 
     task Test {
@@ -150,6 +167,7 @@ for all tasks (even defined before because tasks are invoked after the script):
             Invoke-Build * $_
         }
     }
+```
 
 **Note:** The special task `*` invokes all tasks starting from roots. It is
 normally used on testing with tests defined as build tasks. Tests are often
@@ -168,6 +186,7 @@ script variable as `$script:Version = ...`. Tasks *Zip* and *NuGet* reference
 this task before their own scripts. Thus, the scripts assume existence of the
 script variable `$Version` and use it for package names:
 
+```powershell
     task Version {
         $script:Version = (Get-Item Project.dll).VersionInfo.FileVersion
     }
@@ -181,6 +200,7 @@ script variable `$Version` and use it for package names:
     }
 
     task PackAll Zip, NuGet
+```
 
 ---
 ### Tasks are invoked once
@@ -212,6 +232,7 @@ DevModuleDir)` throws an exception because there is no default value specified.
 But `(property Configuration Release)` does not fail, it uses the default value
 *Release*.
 
+```powershell
     param(
         $DevModuleDir = (property DevModuleDir),
         $Configuration = (property Configuration Release)
@@ -220,6 +241,7 @@ But `(property Configuration Release)` does not fail, it uses the default value
     task Install {
         Copy-Item Bin/$Configuration/MyModule.dll $DevModuleDir/MyModule
     }
+```
 
 **Caution**
 
@@ -239,6 +261,7 @@ evaluated to false then the task is not invoked.
 In the following example the task *MakeHelp* is invoked only if the current
 configuration is *Release*:
 
+```powershell
     param(
         $Configuration = 'Release'
     )
@@ -251,6 +274,7 @@ configuration is *Release*:
         ...
     },
     MakeHelp
+```
 
 Note that the task *MakeHelp* is still defined even if its condition is not
 true. Thus, other tasks may refer to it, like the task *Build* does.
@@ -272,6 +296,7 @@ because the whole build stops on failures.
 
 In this example *Task2* calls *Task1* safe and then analyses its errors:
 
+```powershell
     task Task1 {
         # code with potential failures
         ...
@@ -287,6 +312,7 @@ In this example *Task2* calls *Task1* safe and then analyses its errors:
             ...
         }
     }
+```
 
 ---
 ### Task jobs altered by other tasks
@@ -295,6 +321,7 @@ The task parameters `After` and `Before` are used in order to alter build task
 jobs in special cases, for example if a build script is imported (dot-sourced)
 and its direct changes are not suitable.
 
+```powershell
     task Build {
         # original Build code
     }
@@ -306,11 +333,14 @@ and its direct changes are not suitable.
     task AfterBuild -After Build {
         # when Build is called this code is invoked after it
     }
+```
 
 When the build engine preprocesses tasks the task *Build* is transformed into a
 task which is equivalent to this:
 
+```powershell
     task Build BeforeBuild, <original task jobs>, AfterBuild
+```
 
 ---
 ### Incremental Tasks
