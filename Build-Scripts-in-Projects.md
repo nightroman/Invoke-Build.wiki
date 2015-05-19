@@ -26,7 +26,9 @@ both directions.
 
 The task *Build* calls MSBuild in order to build the C# project:
 
+```powershell
     exec { MSBuild Src\Mdbc.csproj /t:Build /p:Configuration=$Configuration }
+```
 
 The task *PostBuild* is called by MSBuild as the post-build event, it copies
 the just built module and its satellite files to one of the PowerShell module

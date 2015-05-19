@@ -24,9 +24,11 @@ differences in errors.
 Use `assert` (`Assert-Build`) in order to check for a condition and fail with
 the default or a custom message if a condition is not evaluated to true.
 
+```powershell
     task Example {
         assert (...) "Something is wrong."
     }
+```
 
 Error messages from `assert` are distinctive, they emphasize failures caused by
 unexpected conditions. Error source information points to the line of code
@@ -38,9 +40,11 @@ where `assert` fails.
 Use standard PowerShell `throw` in order to throw an exception from task code
 (it is often just an error message).
 
+```powershell
     task Example {
         throw "Something is wrong."
     }
+```
 
 Error source information points to the code line where an error is thrown.
 
@@ -56,6 +60,7 @@ its failure. For example, in case of invalid arguments it is important to know
 where a function is called from. In this case `Write-Error` errors are more
 useful than errors produced by `throw` or `assert`.
 
+```powershell
     task Example {
         Test "invalid name"
     }
@@ -65,6 +70,7 @@ useful than errors produced by `throw` or `assert`.
             Write-Error "Invalid name." -ErrorAction Stop
         }
     }
+```
 
 ---
 ### Build Failure Detection
@@ -75,16 +81,19 @@ useful than errors produced by `throw` or `assert`.
 If Invoke-Build is called from PowerShell and a caller is about to process
 failures then `try..catch` should be used.
 
+```powershell
     try {
         Invoke-Build ...
     }
     catch {
         # build failed, $_ is the error
     }
+```
 
 Alternatively, invoke a build with the switch `Safe` and the parameter `Result`
 and then check the result property `Error`.
 
+```powershell
     Invoke-Build -Safe -Result Result ...
     if ($Result.Error) {
         # build failed, $Result.Error is the error
@@ -92,6 +101,7 @@ and then check the result property `Error`.
     else {
         # build succeeded
     }
+```
 
 ----
 #### Batch script

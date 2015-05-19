@@ -72,11 +72,13 @@ of a task decides, i.e. another task, and such an option is provided.
 
 Example. A task *Help* which makes help files is referenced by two other tasks:
 
-    task Help {<make help files>}
+```powershell
+    task Help {<# make help files #>}
 
-    task Package ..., Help, {<make a package>}
+    task Package ..., Help, {<# make a package #>}
 
-    task Test ..., (job Help -Safe), {<invoke tests>}
+    task Test ..., (job Help -Safe), {<# invoke tests #>}
+```
 
 The task *Package* is supposed to fail if *Help* fails. So *Package* references
 *Help* normally.

@@ -31,6 +31,7 @@ allowed to alter it in special cases, for example:
 
 Example:
 
+```powershell
     param(
         # Custom build root, still the original $BuildRoot by default.
         $BuildRoot = $BuildRoot
@@ -45,6 +46,7 @@ Example:
     # either the default, or set by the parameter, or the altered.
 
     task ...
+```
 
 ---
 ### $BuildFile

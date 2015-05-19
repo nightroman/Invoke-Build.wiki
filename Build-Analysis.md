@@ -5,7 +5,9 @@ tasks, and an error that stopped a build.
 
 The command for getting results looks like
 
+```powershell
     Invoke-Build ... -Result Result
+```
 
 It tells to create the variable `$Result` populated with build data.
 
@@ -27,7 +29,9 @@ The list `$Result.Warnings` contains objects:
 Analysis of errors and warnings is especially useful in testing scenarios when
 several build scripts `*.test.ps1` are invoked:
 
+```powershell
     Invoke-Build ** -Safe -Result Result
+```
 
 ---
 ### Task error analysis
@@ -36,18 +40,21 @@ In order to get errors by tasks iterate through `$Result.Tasks` and check their
 `Error`. In addition to an error there is useful task information as well:
 `Name`, `InvocationInfo.ScriptName`, and `InvocationInfo.ScriptLineNumber`.
 
+```powershell
     foreach($t in $Result.Tasks) {
         if ($t.Error) {
             "Task '$($t.Name)' at $($t.InvocationInfo.ScriptName):$($t.InvocationInfo.ScriptLineNumber)"
             $t.Error
         }
     }
+```
 
 ---
 ### Show tasks summary
 
 This code snippet shows all tasks summary after the build (even failed).
 
+```powershell
     try {
         # Invoke the build and keep results in the variable Result
         Invoke-Build -Result Result
@@ -56,6 +63,7 @@ This code snippet shows all tasks summary after the build (even failed).
         # Show task summary information after the build
         $Result.Tasks | Format-Table Elapsed, Name, Error -AutoSize
     }
+```
 
 ---
 ### Show task durations and script names
@@ -64,6 +72,7 @@ This code snippet shows all tasks ordered by the `Elapsed` times and adds task
 `ScriptName`s to task names (this is useful if different scripts have same task
 names, e.g. typical: `Build`, `Clean`, `Test`, ...).
 
+```powershell
     # Invoke the build and keep results in the variable Result
     Invoke-Build -Result Result
 
@@ -74,5 +83,6 @@ names, e.g. typical: `Build`, `Clean`, `Test`, ...).
         Name = 'Task'
         Expression = {$_.Name + ' @ ' + $_.InvocationInfo.ScriptName}
     }
+```
 
 ---

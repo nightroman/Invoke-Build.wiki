@@ -21,18 +21,24 @@ or not, there are more than 200 test tasks and their maintenance is easy.
 The special tasks `*` and `**` are used in order to make invocation of tests
 easy. The following command invokes all tasks (tests) defined in the script:
 
+```powershell
     Invoke-Build * Smoke.test.ps1
+```
 
 The task `**` invokes `*` for all files `*.test.ps1` found in the directory
 *Tests* and its subdirectories:
 
+```powershell
     Invoke-Build ** Tests
+```
 
 When the switch `Safe` is used together with `**` then build failures stop
 current test scripts, not the whole testing, invocation of remaining test
 scripts continues:
 
+```powershell
     Invoke-Build ** -Safe
+```
 
 Note that it makes sense to use `Safe` together with `Summary` or `Result`. The
 switch `Summary` tells to print task info including errors after the build. The

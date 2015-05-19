@@ -18,6 +18,7 @@ use associated with key shortcuts. For example, in order to invoke it in ISE by
 `[Ctrl+Shift+T]` and in console by `[Ctrl+Shift+B]` add the following lines to
 the ISE profile:
 
+```powershell
     # Invoke task in ISE by Invoke-Build.ps1
     $null = $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add(
     'Invoke Task in ISE', {Invoke-TaskFromISE.ps1}, 'Ctrl+Shift+T')
@@ -25,6 +26,7 @@ the ISE profile:
     # Invoke task in console by Invoke-Build.ps1
     $null = $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add(
     'Invoke Task in Console', {Invoke-TaskFromISE.ps1 -Console}, 'Ctrl+Shift+B')
+```
 
 These commands assume that *Invoke-TaskFromISE.ps1* is in the path.
 If this is not the case then specify the full script path there.

@@ -26,7 +26,9 @@ checkpoint file.
 
 For example, this command resumes a build from the checkpoint file:
 
+```powershell
     Invoke-Build -Checkpoint checkpoint.clixml -Resume
+```
 
 ---
 ### Do not keep unused checkpoints
@@ -66,6 +68,7 @@ it does not have to use the prefix `script`.
 For example, a script uses two variables `$Version` and `$Archive` which are
 calculated by the task *SetVariables*:
 
+```powershell
     # It is a good idea to declare them always, for Set-StrictMode or to hide
     # existing in parent scopes and avoid export/import of irrelevant data
 
@@ -76,12 +79,14 @@ calculated by the task *SetVariables*:
         $script:Version = ...
         $script:Archive = ...
     }
+```
 
 Other tasks reference this task and use these variables assuming they are set.
 If a persistent build is interrupted after *SetVariables* then on resuming the
 build the variables will not be set for those tasks. `Export-Build` and
 `Import-Build` solve this problem:
 
+```powershell
     function Export-Build {
         $Version
         $Archive
@@ -90,10 +95,12 @@ build the variables will not be set for those tasks. `Export-Build` and
     function Import-Build {
         $Version, $Archive = $args[0]
     }
+```
 
 As mentioned before, in this particular case it is possible and perhaps better
 to make `$Version` and `$Archive` persistent by declaring them as parameters:
 
+```powershell
     param(
         # really used parameters
         $Platform,
@@ -102,6 +109,7 @@ to make `$Version` and `$Archive` persistent by declaring them as parameters:
         $Version,
         $Archive
     )
+```
 
 This is it, if there is nothing else to persist then custom export and import
 functions are not needed, persistence of parameters is performed by the engine.

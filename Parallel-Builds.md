@@ -24,6 +24,7 @@ Five parallel builds are invoked with various combinations of build parameters.
 Note that it is fine to reference a build script more than once if build flows
 specified by different tasks do not conflict:
 
+```powershell
     Invoke-Builds @(
         @{File='Project1.build.ps1'}
         @{File='Project2.build.ps1'; Task='MakeHelp'}
@@ -31,6 +32,7 @@ specified by different tasks do not conflict:
         @{File='Project3.build.ps1'; Log='C:\TEMP\Project3.log'}
         @{File='Project4.build.ps1'; Parameters=@{Configuration='Release'}}
     )
+```
 
 ---
 ### Build order is unknown
@@ -58,10 +60,12 @@ But a simple trick is enough now: check the host name. If it is *Default Host*
 then host cmdlets and members should be avoided, replaced with something else,
 or redefined. `Write-Host`, for example, can be redefined for doing nothing.
 
+```powershell
     # Define empty Write-Host for "Default Host"
     if ($Host.Name -eq "Default Host") {
         function Write-Host {}
     }
+```
 
 There are more things to avoid in parallel builds. Unfortunately it is not that
 easy to list them all. Just one example: `Out-String` does not work properly if

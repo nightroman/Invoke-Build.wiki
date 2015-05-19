@@ -15,9 +15,11 @@ example input is a set of *.cs* files and the output is an assembly file
 
 Here is an incremental task template:
 
+```powershell
     task Name -Inputs ... -Outputs ... [-Jobs] {
         ...
     }
+```
 
 It normally defines at least these three pieces: the inputs and outputs
 expressions and the script that produces the output files from the input.
@@ -28,11 +30,15 @@ expressions and the script that produces the output files from the input.
 It is a list of input file items or paths or a script block which gets them.
 For example, for all *.cs* files in the build directory it can be:
 
-    -Inputs (Get-Item *.cs) -Outputs ...
+```powershell
+    task ... -Inputs (Get-Item *.cs) -Outputs ...
+```
 
 or almost the same with a script block:
 
-    -Inputs {Get-Item *.cs} -Outputs ...
+```powershell
+    task ... -Inputs {Get-Item *.cs} -Outputs ...
+```
 
 The main difference between the first and the second is that the first input is
 evaluated on task creation (always) and the second only on task invocation. If
@@ -41,7 +47,9 @@ the first form catches potential issues earlier, before any task is invoked.
 
 A fixed list of known absolute or relative file paths will do as well:
 
-    -Inputs Class.cs, AssemblyInfo.cs -Outputs ...
+```powershell
+    task ... -Inputs Class.cs, AssemblyInfo.cs -Outputs ...
+```
 
 The inputs are finally resolved by the engine into the full paths represented
 by the automatic variable `$Inputs`. All input files must exist, otherwise the
@@ -57,7 +65,9 @@ If any of output items is missing then the task scripts are invoked. Otherwise
 the engine compares timestamps. If the minimum of outputs is less than the
 maximum of inputs then the task scripts are invoked.
 
-    -Inputs ... -Outputs Library.dll
+```powershell
+    task ... -Inputs ... -Outputs Library.dll
+```
 
 ---
 ### The script
@@ -67,15 +77,18 @@ automatic variables defined: the `$Inputs` (array of resolved full input paths)
 and the `$Outputs` (exactly as it was defined or returned by a script block).
 Scripts can but do not have to use them, like in this example:
 
+```powershell
     {
         exec { csc /optimize /target:library /out:Library.dll *.cs }
     }
+```
 
 ---
 ### Full example
 
 Here is the build script with an incremental task combined from the pieces above:
 
+```powershell
     # Use the .NET 4.0 compiler
     use 4.0 csc
 
@@ -83,6 +96,7 @@ Here is the build script with an incremental task combined from the pieces above
     task Build -Inputs { Get-Item *.cs } -Outputs Library.dll {
         exec { csc /optimize /target:library /out:Library.dll *.cs }
     }
+```
 
 ---
 ### More examples
