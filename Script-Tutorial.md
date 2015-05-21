@@ -99,18 +99,21 @@ Examples of tasks with various jobs:
     # Alias of another task
     task Task2 Task1
 
+    # Combination of tasks
+    task Task3 Task1, Task2
+
     # Simple action task
-    task Task3 {
+    task Task4 {
          # action
     }
 
     # Typical complex task: referenced task(s) and one own action
-    task Task4 Task1, Task2, {
+    task Task5 Task1, Task2, {
          # action after referenced tasks
     }
 
     # Possible complex task: actions and tasks in any required order
-    task Task5 {
+    task Task6 {
          # action before Task1
     },
     Task1, {
