@@ -83,26 +83,41 @@ Help comments are used for task help shown by the special task *?*
 ### Jobs are references and actions
 
 Task jobs are defined by the parameter `Jobs` with its name often omitted. Jobs
-are references to other tasks and script block actions. For instance, the task
-"." in the previous example may have its own actions in addition to task
-references:
+are references to other tasks and own script block actions. Jobs are invoked in
+the specified order.
+
+Unlike in many other task runners, task references do not have to precede own
+actions. A task may reference tasks that it depends on and also tasks to be
+invoked after own actions, i.e. continuation tasks.
+
+Examples of tasks with various jobs:
 
 ```powershell
-    task . {
-        # do some job before the Build
-    },
-    Build, {
-        # do some job after the Build
-    },
-    Clean, {
-        # do something after all
-    }
-```
+    # Dummy task with no jobs
+    task Task1
 
-Note that other task references do not have to precede own scripts. The order
-is up to an author. Thus, a task may not only reference tasks that it depends
-on but also specify tasks to be invoked after. The term "depends on" is not
-quite applicable, such references are rather "continuations".
+    # Alias of another task
+    task Task2 Task1
+
+    # Simple action task
+    task Task3 {
+         # action
+    }
+
+    # Typical complex task: referenced task(s) and one own action
+    task Task4 Task1, Task2, {
+         # action after referenced tasks
+    }
+
+    # Possible complex task: actions and tasks in any required order
+    task Task5 {
+         # action before Task1
+    },
+    Task1, {
+         # action after Task1 and before Task2
+    },
+    Task2, ...
+```
 
 ---
 ### Script parameters for tasks
