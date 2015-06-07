@@ -51,13 +51,13 @@ written in PowerShell, relying on *Invoke-Build* for task automation. See
 [OneBuild](https://github.com/lholman/OneBuild) for more details.
 
 ---
-### PowerShellTraps uses Invoke-Build for tests
+### PowerShellTraps does not build
 
-* [PowerShellTraps](https://github.com/nightroman/PowerShellTraps)
+* [PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
 
-This GitHub project is not a software product, it is a collection of PowerShell
-traps, bugs, and oddities presented by demo scripts and covered by tests. Tests
-are invoked by `Invoked-Build **`.
+This project is a collection of PowerShell issues described by markdown files,
+demo scripts, and test scripts. There is nothing to build here. The build
+script is for testing, generating the index, and other routine tasks.
 
 ---
 ### FarNet family (C++, C#, PowerShell)
