@@ -59,9 +59,8 @@ built. But as soon as it is invoked, it is never invoked again in the same
 build.
 
 This is not the case with functions which call other functions. A function may
-be called by several other functions. As a result, without extra care it may do
-the same job many times. This may be difficult to ignore for expensive jobs.
-Also, multiple calls may have to be avoided for other reasons.
+be called many times. As a result, without extra care it may do the same job
+more than once.
 
 ---
 ### Simple useful sanity checks
@@ -72,8 +71,7 @@ the problem is explained.
 
 This is not the case for a normal script with functions. Actual processing
 starts as soon as functions are called. Problems like missing functions or
-cyclic references are discovered somewhere in the middle. Note that missing
-functions by default do not even stop the process.
+cyclic references are discovered somewhere in the middle.
 
 ---
 ### Default error action is Stop
@@ -82,10 +80,9 @@ The default PowerShell error action is *Continue*, so that non terminating
 errors do not stop processing. This may be useful in interactive mode when
 errors are analysed before typing next commands.
 
-But in scripts *Continue* is too dangerous. It is too easy to miss errors, like
-missing commands, that should actually stop a script for analysis. That is why
-the build engine sets the default error action to *Stop*, for safety and
-certainty.
+But in scripts *Continue* is too dangerous. It is too easy to miss errors that
+should actually stop a script for analysis. That is why the build engine sets
+the default error action to *Stop*, for safety and certainty.
 
 Thus, a build script knows that its default error action is always *Stop*. It
 may change it or better keep it and specify relaxed error actions for some
@@ -106,12 +103,12 @@ separately after a build.
 Incremental tasks provide effective ways to process files with out of date
 output and skip files with up to date output.
 
-The build engine provides a few helper tools. Build scripts may use them in
+The build engine provides a few helper commands. Build scripts may use them in
 order to avoid some tedious coding.
 
-* **use** - helps to create aliases to often used external tools
-* **exec** - invokes an application and checks its exit code
-* **assert** - tests a condition and fails if it is not true
-* **property** - gets a session or environment variable
+* **use** helps to create aliases to often used external tools.
+* **exec** invokes an application and checks for its exit code.
+* **assert** tests a condition and fails if it is not true.
+* **property** gets a session or environment variable.
 
 ---
