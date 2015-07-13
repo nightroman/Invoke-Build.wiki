@@ -13,14 +13,14 @@ guidelines for manual conversion or adjustments after automatic.
 ### Engine differences
 
 - Invoke-Build is implemented as a script, not a module function. As a result,
-  each build script and its tasks are invoked in a separate script scope. They
-  naturally share build script parameters, variables, functions, and aliases
-  and can explicitly specify their scope using the prefix *script*.
+  it is invoked directly and each build script is invoked in a separate script
+  scope. Tasks naturally share build script parameters, variables, functions,
+  and aliases and can explicitly specify the common build scope using the
+  prefix *script*.
 
 - Invoke-Build supports dynamic parameters coming from a build script being
-  invoked. That is, if a script parameters do not conflict with Invoke-Build
-  parameters then they are specified directly for Invoke-Build. TabExpansion
-  also works for such parameters.
+  invoked. If build script parameters do not conflict with engine parameters
+  then they are specified directly for Invoke-Build. TabExpansion works, too.
 
 - Invoke-Build maintains its state in its script scope. When a build completes
   all data and service functions are gone. Environment variables like *Path*
