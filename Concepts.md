@@ -38,9 +38,9 @@ changes the current location then it may have to restore it for others.
 Tasks may refer to other tasks to be invoked as well. Task relations allow easy
 composition of complex task trees. See [[Show Build Graph]] for examples.
 
-A caller of the build script does not have to know all the relations. It just
-specifies tasks that should to be done. Tasks that actually should be invoked
-are discovered and processed by the engine according to task references.
+A build script caller does not have to know all the relations. It just calls
+the tasks that should be done. Tasks that actually should be invoked are
+discovered and processed by the engine according to task references.
 
 This is not the case for a set of functions in a normal script. All required
 functions have to be known to a caller and invoked explicitly in a correct
@@ -81,8 +81,8 @@ errors do not stop processing. This may be useful in interactive mode when
 errors are analysed before typing next commands.
 
 But in scripts *Continue* is too dangerous. It is too easy to miss errors that
-should actually stop a script for analysis. That is why the build engine sets
-the default error action to *Stop*, for safety and certainty.
+should stop a script for analysis. That is why the build engine sets the
+default error action to *Stop*, for safety and certainty.
 
 Thus, a build script knows that its default error action is always *Stop*. It
 may change it or better keep it and specify relaxed error actions for some
