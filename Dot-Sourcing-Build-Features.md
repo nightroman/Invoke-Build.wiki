@@ -18,7 +18,7 @@ Dot-sourcing is also designed for use in normal scripts. When Invoke-Build is
 dot-sourced in a script it makes a task-like environment. Namely, it
 
 - sets `$ErrorActionPreference` to *Stop*
-- sets `$BuildFile` to the build script path
+- sets `$BuildFile` to the invoked script path
 - sets `$BuildRoot` to the script directory or `<root>`
 - sets the current PowerShell location to `$BuildRoot`
 - imports utility commands
