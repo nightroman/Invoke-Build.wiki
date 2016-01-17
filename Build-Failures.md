@@ -19,7 +19,7 @@ There are several ways to cause failures with more or less important
 differences in errors.
 
 ----
-#### Assert
+#### assert and equals
 
 Use `assert` (`Assert-Build`) in order to check for a condition and fail with
 the default or a custom message if a condition is not evaluated to true.
@@ -31,11 +31,15 @@ the default or a custom message if a condition is not evaluated to true.
 ```
 
 Error messages from `assert` are distinctive, they emphasize failures caused by
-unexpected conditions. Error source information points to the line of code
-where `assert` fails.
+unexpected conditions. Error information points to the line of code where
+`assert` fails.
+
+Consider to use `equals X Y` instead of `assert (X -eq Y)`. It is easier to
+type, it avoids subtle PowerShell conversions, and its error message shows
+object values and types.
 
 ----
-#### Throw
+#### throw
 
 Use standard PowerShell `throw` in order to throw an exception from task code
 (it is often just an error message).

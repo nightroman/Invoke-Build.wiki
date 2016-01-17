@@ -3,7 +3,7 @@ Invoke-Build happens to be useful for test automation, especially in PowerShell
 oriented projects. It is easy and natural to organize PowerShell tests as tasks
 in build scripts. The following supportive features are offered right away:
 
-* Built-in `assert` is a must have feature.
+* `assert` and `equals` are must have features.
 * Tests start, end, output, and duration logging.
 * Tests are invoked individually or by sets (`*, **`).
 * Tests may have dependencies and hierarchical structure.
@@ -69,8 +69,8 @@ run by Invoke-Build exclusively. The links are project directories with tests.
 Interestingly, these projects use Invoke-Build for its main goal, automation of
 project tasks. It is very convenient that the tool which is already in use can
 be used for running project tests as well. There is nothing new to learn for
-this, in most cases tests are one action tasks with `assert` statements which
-compare actual test results with expected.
+this, in most cases tests are one action tasks with `assert` and `equals`
+statements which compare test results with expected.
 
 The project [PowerShellTraps](https://github.com/nightroman/PowerShellTraps) is
 a collection of PowerShell traps, bugs, and oddities presented by demo scripts

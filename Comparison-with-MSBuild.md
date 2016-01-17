@@ -23,7 +23,7 @@ concepts are almost the same.
 MSBuild targets consist of calls to build-in or external tools. Invoke-Build
 tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
 not provide numerous tools for scripts, PowerShell has enough tools. Still,
-some helpers are provided, like `use`, `exec`, `assert`, `property`.
+some helpers are provided, like `use`, `exec`, `assert`, `equals`, `property`.
 
 Invoke-Build task jobs combine two MSBuild features: referenced targets and own
 target tasks. The parameter `Jobs` is a list of task references (analogue of

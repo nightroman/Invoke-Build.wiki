@@ -23,6 +23,7 @@ dot-sourced in a script it makes a task-like environment. Namely, it
 - sets the current PowerShell location to `$BuildRoot`
 - imports utility commands
     - `assert`
+    - `equals`
     - `exec`
     - `property`
     - `use`

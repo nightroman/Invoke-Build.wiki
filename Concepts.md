@@ -109,6 +109,7 @@ order to avoid some tedious coding.
 * **use** helps to create aliases to often used external tools.
 * **exec** invokes an application and checks for its exit code.
 * **assert** tests a condition and fails if it is not true.
+* **equals** verifies that two specified objects are equal.
 * **property** gets a session or environment variable.
 
 ---
