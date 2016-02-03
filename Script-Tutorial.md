@@ -175,7 +175,8 @@ Variables are available for the script code for reading and writing as `$var`
 and for all tasks for reading as `$var` and for writing as `$script:var`.
 
 **Example:** The variable `$Tests` is defined in the script scope and available
-for all tasks (even defined before because tasks are invoked after the script):
+for all tasks, including tasks defined before the variable because tasks are
+invoked after the whole script is evaluated:
 
 ```powershell
     $Tests = 'SmokeTests.build.ps1', 'MoreTests.build.ps1'
@@ -187,9 +188,9 @@ for all tasks (even defined before because tasks are invoked after the script):
     }
 ```
 
-**Note:** The special task `*` invokes all tasks starting from roots. It is
-normally used on testing with tests defined as build tasks. Tests are often
-invoked all together.
+**Note:** The special task `*` used in this example invokes all tasks starting
+from roots of task trees. It is normally used on testing with tests defined as
+build tasks. Tests are often invoked all together, hence the special task `*`.
 
 Nested scripts invoked by Invoke-Build have their own script scopes with their
 own parameters and variables. Parent variables can be accessed, normally for
@@ -239,9 +240,9 @@ come from command lines (parameters), or environment variables.
 
 MSBuild deals with environment variables using the same syntax. In contrast,
 Invoke-Build scripts do not use environment variables in the same way. They
-should be referenced explicitly as `$env:var` or obtained by `property`. It
-gets a value of session or environment variable or the default. Nulls are
-treated as not defined, so that `property` never gets nulls, it fails.
+should be referenced explicitly as `$env:var` or obtained by `property`. The
+latter gets a value of session or environment variable or the default. Nulls
+are treated as not defined, so that `property` never gets nulls, it fails.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
 in three ways: as script parameters, as variables defined in a parent scope,
@@ -265,8 +266,8 @@ But `(property Configuration Release)` does not fail, it uses the default value
 
 Build properties should be used sparingly with carefully chosen names which
 unlikely can exist and be not related to the build. Consider to avoid them in
-persistent builds because properties rely on external data. On resuming these
-data may be missing or different. Custom `Export-Build` and `Import-Build` may
+persistent builds because properties rely on external data. On resuming a build
+these data may be missing or different. `Export-Build` and `Import-Build` may
 be designed to take this into account but it may be easier to avoid properties.
 
 ---
