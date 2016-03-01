@@ -24,4 +24,5 @@
 * [[Comparison with MSBuild]]
 * [[Comparison with psake]]
 * [[Build Scripts in Projects]]
+* [[Related Projects]]
 * [[Design Notes]]
