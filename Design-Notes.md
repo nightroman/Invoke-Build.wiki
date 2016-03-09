@@ -38,6 +38,10 @@ around this is use of weird names so that chances of conflicts are small. Also,
 internal features do not pollute the calling scope, they are gone when a build
 completes. So this is not a problem.
 
+In PowerShell 5.0 or with PowerShellGet the scripts may be easily installed as
+a module by the command `Install-Module InvokeBuild`. The module is still based
+on scripts, it just provides aliases for invoking them.
+
 ---
 ### Weird internal names
 
