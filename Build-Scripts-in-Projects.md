@@ -83,4 +83,13 @@ explicitly on task dispatching.
             * [FarNet.Settings/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Settings/.build.ps1)
             * Other projects with trivial build scripts ...
 
+
+---
+### red-gate projects build scripts
+
+Some red-gate projects use Invoke-Build scripts with extra wrappers.
+
+- [XmlDoc2CmdletDoc/build.ps1](https://github.com/red-gate/XmlDoc2CmdletDoc/blob/master/.build/build.ps1)
+- [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
+
 ---
