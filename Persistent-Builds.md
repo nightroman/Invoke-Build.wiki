@@ -36,14 +36,8 @@ For example, this command resumes a build from the checkpoint file:
 ### Do not keep unused checkpoints
 
 If a persistent build fails and it is not going to be resumed then the created
-checkpoint file, if any, should be removed manually. Otherwise, there is a
-little chance that it can be eventually used for resuming unintentionally.
-
-Example. A persistent build fails at the very first task. In this case resuming
-does not make much sense, the build should be simply invoked again. Thus, the
-checkpoint file is not written. As far as it is not written, it cannot be used
-for resuming by mistake, it does not exist ... unless it was created by an old
-build and not removed, as recommended.
+checkpoint file should be removed manually. Otherwise, there is a little chance
+that it can be eventually used for resuming unintentionally.
 
 ---
 ### Preparing build scripts
