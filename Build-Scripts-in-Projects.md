@@ -37,6 +37,10 @@ command line is:
 
     PowerShell.exe -NoProfile Invoke-Build PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
+Or even simpler with *ib.cmd* which also bypasses execution policy restrictions:
+
+    ib PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
+
 Other tasks are typical: clean, test, build and test help, create packages.
 Both projects use Invoke-Build for testing, each test is represented by a task
 in a test build script.
@@ -85,9 +89,9 @@ explicitly on task dispatching.
 
 
 ---
-### red-gate projects build scripts
+### red-gate build scripts
 
-Some red-gate projects use Invoke-Build scripts with extra wrappers.
+Some red-gate projects use Invoke-Build scripts:
 
 - [XmlDoc2CmdletDoc/build.ps1](https://github.com/red-gate/XmlDoc2CmdletDoc/blob/master/.build/build.ps1)
 - [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
