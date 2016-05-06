@@ -6,8 +6,8 @@ automated with persistent builds which allow resuming after interruptions.
 ### Starting persistent builds
 
 In order to make a build persistent use the parameter `Checkpoint` with a path
-to the checkpoint file. The file is written after each completed task and
-removed after not interrupted builds.
+to the checkpoint file. The file is written before processing of each task and
+deleted if the build completes.
 
 For example, this command starts a persistent build with the default initial
 task and the default script:
@@ -21,10 +21,9 @@ task and the default script:
 
 In order to resume an interrupted build use the same parameter `Checkpoint`
 with an existing file which was created by a previously interrupted build and
-specify the switch `Resume`. In fact, the switch simply can be added to the
-command that started this build. The initial tasks, the script and its
-parameters, if any, are all ignored, their values are restored from the
-checkpoint file.
+specify the switch `Resume`. In interactive scenarios the switch can be simply
+added to the failed command taken from history. Build parameters are ignored
+and restored from the checkpoint file.
 
 For example, this command resumes a build from the checkpoint file:
 
