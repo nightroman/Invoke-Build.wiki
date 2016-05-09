@@ -36,4 +36,12 @@ Invoke-Build dot-sourcing may simplify development of normal scripts, including
 temporary utilities or a task-to-be code. Dot-sourcing makes it easier to move
 pieces of code between build scripts and normal scripts.
 
+**Avoid variable conflict**
+
+On dot-sourcing Invoke-Build parameters become variables in the current scope
+and override existing variables with the same names. Therefore such variables
+should not be created before dot-sourcing. They may be created or used after
+dot-sourcing. Invoke-Build removes its parameters in order to avoid pollution
+of the current scope and hiding of parent scope variables with the same names.
+
 ---
