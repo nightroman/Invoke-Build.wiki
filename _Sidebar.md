@@ -18,6 +18,7 @@
 * [[Show Build Trees]]
 * [[Show Build Graph]]
 * [[Invoke Task from ISE]]
+* [[Generate VSCode Tasks]]
 
 **Appendix**
 
