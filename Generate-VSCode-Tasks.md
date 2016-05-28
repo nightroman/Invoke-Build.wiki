@@ -11,6 +11,9 @@ first task.
 In order to invoke another task from VSCode use `[Ctrl-P]` and type `task`.
 Then type a task name or select it from the opened list of all tasks.
 
+Only tasks with certain names are included. They contain alphanumeric
+characters, "_", ".", and "-", with the first character other than "-".
+
 **Handy output links**
 
 If an error stops the build then VSCode output window shows the links to the
