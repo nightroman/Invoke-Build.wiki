@@ -10,6 +10,8 @@ first task.
 
 In order to invoke another task from VSCode use `[Ctrl-P]` and type `task`.
 Then type a task name or select it from the opened list of all tasks.
+Or bind a key to `"command": "workbench.action.tasks.runTask"`,
+see *File \ Preferences \ Keyboard Shortcuts*.
 
 Only tasks with certain names are included. They contain alphanumeric
 characters, "_", ".", and "-", with the first character other than "-".
