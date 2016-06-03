@@ -14,7 +14,7 @@ Or bind a key to `"command": "workbench.action.tasks.runTask"`,
 see *File \ Preferences \ Keyboard Shortcuts*.
 
 Only tasks with certain names are included. They contain alphanumeric
-characters, "_", ".", and "-", with the first character other than "-".
+characters, '_', '.', and '-', with the first character other than '-'.
 
 In order to invoke some tasks in a console host outside VSCode specify the
 tag `#ConsoleHost` in a comment preceding the task definition. Note that all
@@ -44,8 +44,9 @@ existing files are replaced.
 **Step 2.**
 Invoke *New-VSCodeTask.ps1*.
 
-If the default build script is in the workspace root directory and
-*Invoke-Build.ps1* is in the path then parameters are not needed:
+If the default build script is in the workspace directory, *Invoke-Build.ps1*
+is in the workspace or subdirectory or in the path then parameters are not
+needed:
 
     New-VSCodeTask
 
@@ -55,6 +56,10 @@ Otherwise paths relative to the workspace should be be used. For example:
 
     New-VSCodeTask .\Scripts\Build.ps1 .\Tools\Invoke-Build\Invoke-Build.ps1
 
+Note that in the above example the second argument makes sense only if there
+are several versions of Invoke-Build.ps1 in the workspace for some reasons.
+Otherwise Invoke-Build.ps1 will be discovered, the argument is not needed.
+
 **NOTES**
 
 When you generate VSCode tasks make sure you do not have anything important in
@@ -62,6 +67,7 @@ When you generate VSCode tasks make sure you do not have anything important in
 
 Do not edit the generated files. Modify the build script instead. VSCode tasks
 do not have to regenerated on every change. This is needed only when tasks are
-added, removed, renamed, reordered, or their tags changed.
+added, removed, renamed, reordered, their tags change, or the Invoke-Build.ps1
+location in the workspace changes.
 
 ***
