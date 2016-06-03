@@ -51,15 +51,14 @@ If the default build script is in the workspace root directory and
 
 Otherwise specify the parameter `BuildFile` or `InvokeBuild` or both. If the
 workspace directory is not going to be moved then absolute paths may be used.
-Otherwise path relative to the workspace root should be be used. For example:
+Otherwise paths relative to the workspace should be be used. For example:
 
     New-VSCodeTask .\Scripts\Build.ps1 .\Tools\Invoke-Build\Invoke-Build.ps1
 
 **NOTES**
 
-When you generate VSCode tasks for a workspace the first time make sure you do
-not have *tasks.cmd* and *tasks.json* in *.vscode* or anything important in it.
-The files are going to be replaced.
+When you generate VSCode tasks make sure you do not have anything important in
+*tasks.cmd* and *tasks.json* in *.vscode*. The files are going to be replaced.
 
 Do not edit the generated files. Modify the build script instead. VSCode tasks
 do not have to regenerated on every change. This is needed only when tasks are
