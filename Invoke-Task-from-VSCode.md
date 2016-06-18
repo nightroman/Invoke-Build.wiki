@@ -32,7 +32,7 @@ and add two commands:
         param($Context)
         Invoke-TaskFromVSCode.ps1 -Console
     }
-```powershell
+```
 
 These commands assume that Invoke-TaskFromVSCode.ps1 is in the path.
 If this is not the case then specify the full script path there.
