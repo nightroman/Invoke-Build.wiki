@@ -23,6 +23,7 @@ Concepts are similar to psake and MSBuild.
 * [[Show Build Trees]]
 * [[Show Build Graph]]
 * [[Invoke Task from ISE]]
+* [[Invoke Task from VSCode]]
 * [[Generate VSCode Tasks]]
 
 **Appendix**
