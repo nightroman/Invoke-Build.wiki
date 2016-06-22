@@ -1,27 +1,48 @@
 
-PowerShell v3.0+ provides powerful code completion tools and ability to
-customize and extend them even though official guidelines are seemingly
-missing.
+[Invoke-Build.ArgumentCompleters.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Invoke-Build.ArgumentCompleters.ps1
 
-One known way is to replace the built-in function `TabExpansion2` with slightly
-modified. The new one exposes options and provides extension mechanisms, e.g.
-via profile scripts. *TabExpansionProfile.Invoke-Build.ps1* is such a script.
+PowerShell v3+ provides powerful code completion tools and ability to customize
+and extend them even though official guidelines are seemingly missing. The most
+useful feature is custom argument completers.
 
-Here is the ready to use
-[TabExpansion2.ps1](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/TabExpansion2.ps1)
-which is compatible with *TabExpansionProfile.Invoke-Build.ps1* right away. How to use it:
+The script [Invoke-Build.ArgumentCompleters.ps1] registers Invoke-Build
+completers. In PowerShell v5 it can be installed to the path from PSGallery:
 
-- Put *TabExpansionProfile.Invoke-Build.ps1* in the path.
-- Invoke *TabExpansion2.ps1*, normally in the beginning of a PowerShell session from a profile script.
+````powershell
+    Install-Script Invoke-Build.ArgumentCompleters
+````
 
-This is it. Custom completers for *Invoke-Build.ps1* should start to work.
-Namely:
+or downloaded:
+
+````powershell
+    Save-Script Invoke-Build.ArgumentCompleters -Path .
+````
+
+Completers are defined for two parameters:
 
 - `Task` - Task names are completed from the default or specified build script.
 - `File` - For `**` gets directories otherwise directories and *.ps1* files.
 
-Another useful feature is ability to complete *Invoke-Build.ps1* dynamic
-parameters which come from a build script, the default or specified.
-This feature is built-in and should work right away.
+Note that it is possible to complete Invoke-Build dynamic parameters which come
+from a build script, the default or specified. This feature is built-in and it
+should work right away without custom tools.
+
+The script can be used in a few possible ways described below.
+
+#### PowerShell v5 native `Register-ArgumentCompleter`
+
+Simply invoke `Invoke-Build.ArgumentCompleters.ps1`, e.g. in a profile.
+
+#### [TabExpansionPlusPlus](https://github.com/lzybkr/TabExpansionPlusPlus)
+
+Put `Invoke-Build.ArgumentCompleters.ps1` to the TabExpansionPlusPlus module
+directory in order to be loaded automatically. Or invoke it after importing
+the module, e.g. in a profile.
+
+#### [TabExpansion2.ps1](https://www.powershellgallery.com/packages/TabExpansion2)
+
+Put `Invoke-Build.ArgumentCompleters.ps1` to the path in order to be loaded
+automatically on the first completion. Or invoke after `TabExpansion2.ps1`,
+e.g. in a profile.
 
 ---
