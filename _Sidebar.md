@@ -15,11 +15,11 @@
 **Helpers**
 
 * [[TabExpansion2]]
-* [[Show Build Trees]]
-* [[Show Build Graph]]
 * [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]
 * [[Generate VSCode Tasks]]
+* [[Show Build Trees]]
+* [[Show Build Graph]]
 
 **Appendix**
 
