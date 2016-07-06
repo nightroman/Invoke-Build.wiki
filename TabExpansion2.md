@@ -27,22 +27,31 @@ Note that it is possible to complete Invoke-Build dynamic parameters which come
 from a build script, the default or specified. This feature is built-in and it
 should work right away without custom tools.
 
-The script can be used in a few possible ways described below.
+### How to use with different completion engines
 
 #### PowerShell v5 native `Register-ArgumentCompleter`
 
 Simply invoke `Invoke-Build.ArgumentCompleters.ps1`, e.g. in a profile.
 
-#### [TabExpansionPlusPlus](https://github.com/lzybkr/TabExpansionPlusPlus)
+#### [TabExpansionPlusPlus](https://github.com/lzybkr/TabExpansionPlusPlus) (module)
 
 Put `Invoke-Build.ArgumentCompleters.ps1` to the TabExpansionPlusPlus module
 directory in order to be loaded automatically. Or invoke it after importing
 the module, e.g. in a profile.
 
-#### [TabExpansion2.ps1](https://www.powershellgallery.com/packages/TabExpansion2)
+#### [TabExpansion2.ps1](https://www.powershellgallery.com/packages/TabExpansion2) (script)
 
 Put `Invoke-Build.ArgumentCompleters.ps1` to the path in order to be loaded
 automatically on the first completion. Or invoke after `TabExpansion2.ps1`,
 e.g. in a profile.
+
+### Use $WhatIf or Enter-Build in build scripts
+
+This is recommended for all build scripts and especially for scripts designed
+for task name completion. If a build script does anything significant before
+invoking tasks then this code should be either inside `if (!$WhatIf) {...}` or
+`function Enter-Build {...}`. Otherwise it is invoked on task name completion,
+getting task info (`Invoke-Build ?`), showing code (`Invoke-Build -WhatIf`),
+and other scenarios that should not actually invoke a build.
 
 ---
