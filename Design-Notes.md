@@ -43,6 +43,17 @@ a module by the command `Install-Module InvokeBuild`. The module is still based
 on scripts, it just provides aliases for invoking them.
 
 ---
+### Jobs instead of Depends and Action
+
+Unlike other tasks runners, Invoke-Build does not have an explicit parameter
+for task dependencies. Instead, it uses the parameter `Jobs`, where jobs are
+task references and actions in any required number and order. This covers the
+classic "task dependency" scenarios and more complex with continuation tasks
+and multiple actions.
+
+See [Task dependency syntax clarity](https://github.com/nightroman/Invoke-Build/issues/26)
+
+---
 ### Weird internal names
 
 Invoke-Build uses internal functions and variables. Even being declared private
