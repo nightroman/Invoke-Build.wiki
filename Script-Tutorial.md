@@ -298,6 +298,15 @@ configuration is *Release*:
 Note that the task *MakeHelp* is still defined even if its condition is not
 true. Thus, other tasks may refer to it, like the task *Build* does.
 
+If the variable `$Configuration` is supposed to change during the build and the
+task depends on its current value then a script block should be used instead:
+
+```powershell
+    task MakeHelp -If {$Configuration -eq 'Release'} {
+        ...
+    }
+```
+
 If a condition is a script block and a task is called more than once then it is
 possible that it is skipped at first due to its condition evaluated to false
 but still invoked later when its condition gets true.

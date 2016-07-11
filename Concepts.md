@@ -5,11 +5,11 @@ scripts with functions is the right choice. But in some scenarios scripts with
 tasks are easier to compose and use due to special conventions and features.
 
 ---
-### Typical scenarios for build scripts
+### Typical build script scenarios
 
-There are some files in a directory and some operations on these files, often
-related. Such a directory is normally called "project". The operations should
-be automated and easily invoked individually, in combinations, or all together.
+There are some files in a directory and some operations on these files, tasks,
+often related. Such a directory is often called "project" or "workspace". The
+tasks should be automated and easily invoked individually or as combinations.
 
 This is a typical scenario where a build script with tasks may have advantages
 over a normal script with functions, especially if its location is the project
@@ -33,14 +33,14 @@ external scripts by relative paths also needs some coding. If a function
 changes the current location then it may have to restore it for others.
 
 ---
-### Tasks may have complex relations
+### Tasks may have relations
 
 Tasks may refer to other tasks to be invoked as well. Task relations allow easy
 composition of complex task trees. See [[Show Build Graph]] for examples.
 
-A build script caller does not have to know all the relations. It just calls
-the tasks that should be done. Tasks that actually should be invoked are
-discovered and processed by the engine according to task references.
+A build script caller does not have to know all the relations. It calls the
+tasks that should be done. Related tasks are discovered by the engine and
+invoked in the proper order according to defined relations.
 
 This is not the case for a set of functions in a normal script. All required
 functions have to be known to a caller and invoked explicitly in a correct
@@ -52,7 +52,7 @@ also possible, and a caller does not have to specify functions to be invoked
 anyway. But...
 
 ---
-### Tasks are invoked just once
+### Tasks are invoked once
 
 A task may be referenced many times by other tasks in the task trees being
 built. But as soon as it is invoked, it is never invoked again in the same
@@ -63,15 +63,14 @@ be called many times. As a result, without extra care it may do the same job
 more than once.
 
 ---
-### Simple useful sanity checks
+### Useful sanity checks
 
 A build script is checked by the engine for missing referenced tasks and cyclic
 references. If there is any then the build stops before invocation of tasks and
 the problem is explained.
 
-This is not the case for a normal script with functions. Actual processing
-starts as soon as functions are called. Problems like missing functions or
-cyclic references are discovered somewhere in the middle.
+This is not the case for a normal script with functions. Problems like missing
+functions or cyclic references are discovered somewhere in the middle.
 
 ---
 ### Default error action is Stop
