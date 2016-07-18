@@ -18,9 +18,9 @@ guidelines for manual conversion or adjustments after automatic.
   and aliases and can explicitly specify the common build scope using the
   prefix *script*.
 
-- Invoke-Build supports dynamic parameters coming from a build script being
-  invoked. If build script parameters do not conflict with engine parameters
-  then they are specified directly for Invoke-Build. TabExpansion works, too.
+- Build script parameters are defined using the usual `param()` syntax and they
+  are specified directly for Invoke-Build, thanks to its dynamic parameters
+  propagated from a script. Code completion supports such parameters, too.
 
 - Invoke-Build maintains its state in its script scope. When a build completes
   all data and service functions are gone. Environment variables like *Path*

@@ -155,17 +155,11 @@ build *Debug* as well:
     Invoke-Build Build -Configuration Debug
 ```
 
-Yes, this is so simple. If script parameters do not conflict with parameters of
-`Invoke-Build` then they are simply specified for `Invoke-Build`, thanks to the
-magic of PowerShell dynamic parameters.
+Yes, this is so simple. Script parameters are specified for `Invoke-Build`,
+thanks to its dynamic parameters propagated from a build script.
 
-Conflicting parameters or parameter sets created by a program can be passed in
-a build script using the hashtable `Parameters`. For example if a script has a
-parameter `Checkpoint` (conflicting) then this syntax is used:
-
-```powershell
-    Invoke-Build Build -Parameters @{ Checkpoint = ... }
-```
+Note that build scripts cannot use parameters reserved for the engine:
+`Task`, `File`, `Result`, `Safe`, `Summary`, `Checkpoint`, `Resume`, `WhatIf`.
 
 ---
 ### Script variables for tasks
