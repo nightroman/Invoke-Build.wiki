@@ -93,6 +93,7 @@ explicitly on task dispatching.
 
 Some red-gate projects use Invoke-Build scripts:
 
+- [build-script-template/build.ps1](https://github.com/red-gate/build-script-template/blob/master/.build/build.ps1)
 - [XmlDoc2CmdletDoc/build.ps1](https://github.com/red-gate/XmlDoc2CmdletDoc/blob/master/.build/build.ps1)
 - [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
 
