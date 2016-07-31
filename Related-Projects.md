@@ -22,7 +22,20 @@ A Visual Studio Team Services extension which contains a build task that runs
 
 This repo contain an example/template that could be used when adding a build script to a project.
 
-* We have a PowerShell script that runs the build. This script does everything, including gathering dependencies, generating version numbers, compiling, running tests, building and publishing NuGet packages. A build on TeamCity should, ideally, be a call to this script, and it should produce the same output as running it locally.
+* We have a PowerShell script that runs the build. This script does everything,
+  including gathering dependencies, generating version numbers, compiling,
+  running tests, building and publishing NuGet packages. A build on TeamCity
+  should, ideally, be a call to this script, and it should produce the same
+  output as running it locally.
 * We use [Invoke-Build](https://github.com/nightroman/Invoke-Build) as our 'make'.
 * We have a `build\_init.ps1` script that defines the entry points for the PowerShell commands.
 * We use [RedGate.Build](https://github.com/red-gate/RedGate.Build) as a useful library of build-related functions.
+
+---
+### [PSModuleBuild](https://github.com/zloeber/PSModuleBuild)
+
+This is more of a scaffolding framework which can be used to kickstart a
+generic PowerShell module project. It includes the base files and scripts
+required to perform regular build releases, uploading to the PowerShell
+gallery, and other such fun. All the hard work is done with the excellent
+*Invoke-Build* project engine and a rather large set of build tasks for it.
