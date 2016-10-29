@@ -1,4 +1,9 @@
 
+**NOTE** Consider to name build scripts like `<project-name>.build.ps1`, not
+`.build.ps1`. The latter is historically used in some mentioned projects and
+was fine for Windows. But PowerShell 6.0 is going to be cross-platform.
+On `*nix` systems `.build.ps1` files are hidden from `ls` by default.
+
 ---
 ### Invoke-Build, Helps (PowerShell scripts)
 

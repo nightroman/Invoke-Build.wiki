@@ -8,9 +8,9 @@
     }
 ```
 
-If the script directory is the current PowerShell location and the script name
-is `.build.ps1` (or `*.build.ps1` and it is the only like this there) then it
-is the default script which can be invoked simply as
+If the script name is like `*.build.ps1`, e.g. `Hello.build.ps1`, then it is
+the default build file in its directory. In this directory it may be invoked
+simply as
 
 ```powershell
     Invoke-Build
@@ -21,7 +21,7 @@ task if it is defined, otherwise the first added task, *Hello* in this script.
 
 Build output looks like
 
-    Build Hello ...\.build.ps1
+    Build Hello ...\Hello.build.ps1
     Task /Hello
     Hello, World!
     Done /Hello 00:00:00.01

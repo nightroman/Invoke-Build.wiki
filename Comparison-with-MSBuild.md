@@ -6,9 +6,9 @@ concepts are almost the same.
 
     MSBuild                      Invoke-Build
     -------                      ------------
-    Default build script         A single *.build.ps1 or .build.ps1
-    InitialTargets               Whatever a build script invokes
-    DefaultTargets               The . or the first added task
+    Default project *proj        Default script *.build.ps1
+    InitialTargets               The top level script code
+    DefaultTargets               The . or the first task
     Properties                   Script/environment variables
     Import                       Dot-source or invoke
     Target                       Task
