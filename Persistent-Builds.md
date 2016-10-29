@@ -82,12 +82,12 @@ build the variables will not be set for those tasks. `Export-Build` and
 `Import-Build` solve this problem:
 
 ```powershell
-    function Export-Build {
+    Export-Build {
         $Version
         $Archive
     }
 
-    function Import-Build {
+    Import-Build {
         $Version, $Archive = $args[0]
     }
 ```

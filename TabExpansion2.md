@@ -49,9 +49,9 @@ e.g. in a profile.
 
 This is recommended for all build scripts and especially for scripts designed
 for task name completion. If a build script does anything significant before
-invoking tasks then this code should be either inside `if (!$WhatIf) {...}` or
-`function Enter-Build {...}`. Otherwise it is invoked on task name completion,
-getting task info (`Invoke-Build ?`), showing code (`Invoke-Build -WhatIf`),
-and other scenarios that should not actually invoke a build.
+invoking tasks then this code should be wrapped by `if (!$WhatIf) {...}` or
+`Enter-Build {...}`. Otherwise it is invoked on task name completion, getting
+task info (`Invoke-Build ?`), showing code (`Invoke-Build -WhatIf`), and other
+similar scenarios.
 
 ---

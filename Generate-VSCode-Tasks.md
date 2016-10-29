@@ -27,9 +27,9 @@ Build errors are shown in the VSCode output window with links to the problem
 and related task locations. Use `[Ctrl-Click]` to open the source.
 
 This output window feature can be used for something else. For example this
-function in a build script outputs the name and location of every invoked task.
+event block in a build script outputs the name and location of invoked tasks.
 
-    function Enter-BuildTask {
+    Enter-BuildTask {
         "INFO: Task $($Task.Name) - $($Task.InvocationInfo.ScriptName):$($Task.InvocationInfo.ScriptLineNumber)"
     }
 

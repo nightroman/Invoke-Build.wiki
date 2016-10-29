@@ -62,9 +62,9 @@ parameter *Task* of *Invoke-Build.ps1*. It can be used for reading only.
 ---
 ### $Task
 
-It is the current task being processed. It is available for the task script
-blocks defined by parameters `If`, `Inputs`, `Outputs`, `Jobs` and the event
-functions `Enter|Exit-BuildTask` and `Enter|Exit-BuildJob`.
+It is the current task being processed. It is available for script blocks
+defined by parameters `If`, `Inputs`, `Outputs`, `Jobs` and by events
+`Enter|Exit-BuildTask` and `Enter|Exit-BuildJob`.
 
 The following properties are available for reading:
 
