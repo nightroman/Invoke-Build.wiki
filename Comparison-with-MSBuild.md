@@ -1,8 +1,7 @@
 
-Invoke-Build is designed to be conceptionally similar to MSBuild. Of course,
-their scripts use different languages, PowerShell and XML, and different
-built-in and external tools. But build flows, script structure, and main
-concepts are almost the same.
+Invoke-Build is designed to be conceptually similar to MSBuild. Of course, they
+use different languages, PowerShell and XML, and different tools. But build
+concepts and script structure are almost the same.
 
     MSBuild                      Invoke-Build
     -------                      ------------
@@ -22,8 +21,8 @@ concepts are almost the same.
 
 MSBuild targets consist of calls to build-in or external tools. Invoke-Build
 tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
-not provide numerous tools for scripts, PowerShell has enough tools. Still,
-some helpers are provided, like `use`, `exec`, `assert`, `equals`, `property`.
+not provide numerous tools for scripts, PowerShell provides the tools. Still,
+there are some helpers like `use`, `exec`, `assert`, `equals`, `property`.
 
 Invoke-Build task jobs combine two MSBuild features: referenced targets and own
 target tasks. The parameter `Jobs` is a list of task references (analogue of
