@@ -29,8 +29,8 @@ specified by different tasks do not conflict:
         @{File='Project1.build.ps1'}
         @{File='Project2.build.ps1'; Task='MakeHelp'}
         @{File='Project2.build.ps1'; Task='Build', 'Test'}
-        @{File='Project3.build.ps1'; Log='C:\TEMP\Project3.log'}
-        @{File='Project4.build.ps1'; Parameters=@{Configuration='Release'}}
+        @{File='Project3.build.ps1'; Log='C:\TEMP\proj3.log'}
+        @{File='Project4.build.ps1'; Configuration='Release'}
     )
 ```
 
