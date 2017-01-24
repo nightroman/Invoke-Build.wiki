@@ -111,3 +111,8 @@ Some red-gate projects use Invoke-Build scripts:
 ### PowerShellEditorServices (common functionality across multiple editors)
 
 - [PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
+
+---
+### vscode-powershell (PowerShell language and debugging support for Visual Studio Code)
+
+- [vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/develop/vscode-powershell.build.ps1)
