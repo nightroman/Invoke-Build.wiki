@@ -1,7 +1,7 @@
 
-**NOTE** Consider to name build scripts like `<project-name>.build.ps1`, not
-`.build.ps1`. The latter is historically used in some mentioned projects and
-was fine for Windows. But PowerShell 6.0 is going to be cross-platform.
+**NOTE** Consider to name build scripts like `<some-project-name>.build.ps1`,
+not `.build.ps1`. The latter is historically used in some mentioned projects
+and was fine for Windows. But PowerShell 6.0 is going to be cross-platform.
 On `*nix` systems `.build.ps1` files are hidden from `ls` by default.
 
 ---
@@ -103,3 +103,11 @@ Some red-gate projects use Invoke-Build scripts:
 - [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
 
 ---
+### PSReadLine (PowerShell module)
+
+- [PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadline.build.ps1)
+
+---
+### PowerShellEditorServices (common functionality across multiple editors)
+
+- [PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
