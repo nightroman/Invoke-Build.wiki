@@ -15,9 +15,9 @@ concepts and script structure are almost the same.
     Inputs, Outputs              -Inputs -Outputs [-Partial]
     DependsOnTargets             -Jobs, referenced tasks
     Tasks                        -Jobs, script blocks
-    AfterTargets, BeforeTargets  -After, -Before
+    AfterTargets, BeforeTargets  -After, -Before (see notes)
 
-### Remarks
+----
 
 MSBuild targets consist of calls to build-in or external tools. Invoke-Build
 tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
@@ -45,4 +45,22 @@ parameters, not necessarily designed for build scenarios. E.g. `check` for
 check-lists, `repeat` for schedules, `test` for testing, and etc. MSBuild
 presumably does not directly support definition of new targets.
 
----
+### Notes
+
+`AfterTargets` and `BeforeTargets` of MSBuild targets with `Condition` are
+always invoked, even if a condition is evaluated to false. In contract, `After`
+and `Before` of Invoke-Build tasks with `If` are not invoked if the condition
+is false. In other words, these two Invoke-Build scripts are identical, unlike
+equivalent MSBuild scripts:
+
+````powershell
+    # script1
+    task Task1 {...}
+    task Task2 -If {...} Task1, {...}
+
+    # script2
+    task Task1 -Before Task2 {...}
+    task Task2 -If {...} {...}
+````
+
+See the task *Condition-and-related-targets* in [Acknowledged.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Tests/Acknowledged.build.ps1).
