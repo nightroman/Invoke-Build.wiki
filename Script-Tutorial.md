@@ -125,12 +125,12 @@ Examples of tasks with various jobs:
 ---
 ### Script parameters for tasks
 
-Build script parameters are standard PowerShell script parameters. They are
-available for the script code for reading and writing as `$var` and for all
-tasks for reading as `$var` and for writing as `$script:var`.
+Build script parameters are standard PowerShell script parameters.
+They are available to the script code for reading and writing as `$ParamName`,
+and to all tasks for reading as `$ParamName` and for writing as `$script:ParamName`.
 
 Note: script parameters are usual script variables (see later). The only
-difference is that their values can be specified on invoking a script.
+difference is that their values can be specified upon invoking a script.
 
 In the previous example the task *Build* builds the *Release* configuration.
 This slightly modified script makes this configurable:
@@ -148,15 +148,15 @@ This slightly modified script makes this configurable:
 ```
 
 The command `Invoke-Build Build` still builds the *Release* configuration due
-to the default script parameter value. But it is now possible to specify and
+to the script parameter's default value, but it is now possible to specify and
 build *Debug* as well:
 
 ```powershell
     Invoke-Build Build -Configuration Debug
 ```
 
-Yes, this is so simple. Script parameters are specified for `Invoke-Build`,
-thanks to its dynamic parameters propagated from a build script.
+Yes; it's really that simple. Script parameters are specified to `Invoke-Build`,
+thanks to its dynamic parameters propagated from the build script.
 
 Note that build scripts cannot use parameters reserved for the engine:
 `Task`, `File`, `Result`, `Safe`, `Summary`, `Checkpoint`, `Resume`, `WhatIf`.
@@ -165,11 +165,11 @@ Note that build scripts cannot use parameters reserved for the engine:
 ### Script variables for tasks
 
 Build script variables are standard PowerShell variables in the script scope.
-Variables are available for the script code for reading and writing as `$var`
-and for all tasks for reading as `$var` and for writing as `$script:var`.
+Variables are available to the script code for reading and writing as `$VarName`,
+and to all tasks for reading as `$VarName` and for writing as `$script:VarName`.
 
 **Example:** The variable `$Tests` is defined in the script scope and available
-for all tasks, including tasks defined before the variable because tasks are
+to all tasks, including tasks defined before the variable. This is because tasks are
 invoked after the whole script is evaluated:
 
 ```powershell
@@ -187,16 +187,16 @@ from roots of task trees. It is normally used on testing with tests defined as
 build tasks. Tests are often invoked all together, hence the special task `*`.
 
 Nested scripts invoked by Invoke-Build have their own script scopes with their
-own parameters and variables. Parent variables can be accessed, normally for
-reading. For example, the variable `$Tests` is available in the parent scope
+own parameters and variables. Parent scripts' variables can be accessed normally, for
+reading only. For example, the variable `$Tests` is available in the parent scope
 for the nested scripts *SmokeTests.build.ps1* and *MoreTests.build.ps1*.
 
-Tasks may use existing script variables or create new. New script variables are
-normally created for use in other tasks.
+Tasks may use existing script variables, or may create new ones.
+New script variables are typically created for use in other tasks.
 
-**Example:** The task *Version* gets the file version and stores it in the
-script variable as `$script:Version = ...`. Tasks *Zip* and *NuGet* reference
-this task before their own scripts. Thus, the scripts assume existence of the
+**Example:** The task *Version* gets the file version and stores it in a
+script variable with `$script:Version = ...`. Tasks *Zip* and *NuGet* require
+this task before their own scripts. Thus, these tasks can reference the
 script variable `$Version` and use it for package names:
 
 ```powershell
