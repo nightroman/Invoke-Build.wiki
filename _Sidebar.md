@@ -14,12 +14,13 @@
 
 **Helpers**
 
-* [[TabExpansion2]]
+* [[Resolve MSBuild]]
 * [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]
 * [[Generate VSCode Tasks]]
 * [[Show Build Trees]]
 * [[Show Build Graph]]
+* [[TabExpansion2]]
 
 **Appendix**
 

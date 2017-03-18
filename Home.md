@@ -19,12 +19,13 @@ Concepts are similar to psake and MSBuild.
 
 **Helpers**
 
-* [[TabExpansion2]]
+* [[Resolve MSBuild]]
 * [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]
 * [[Generate VSCode Tasks]]
 * [[Show Build Trees]]
 * [[Show Build Graph]]
+* [[TabExpansion2]]
 
 **Appendix**
 
