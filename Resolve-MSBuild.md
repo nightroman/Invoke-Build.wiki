@@ -5,7 +5,7 @@
 [Resolve-MSBuild]: https://www.powershellgallery.com/packages/Resolve-MSBuild
 
 For many years MSBuild could be discovered using registry keys, namely, for
-versions 4.0 - 14.0. Starting from 15.0 this is not the case. Build script
+versions 2.0 - 14.0. Starting from 15.0 this is not the case. Build script
 commands like `use 15.0 MSBuild` or `use * MSBuild` are not going to work.
 The first will fail and the second will not find 15.0+.
 
