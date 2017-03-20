@@ -4,10 +4,9 @@
 [#47]: https://github.com/Microsoft/vswhere/issues/47
 [Resolve-MSBuild]: https://www.powershellgallery.com/packages/Resolve-MSBuild
 
-For many years MSBuild could be discovered using registry keys, namely, for
-versions 2.0 - 14.0. Starting from 15.0 this is not the case. Build script
-commands like `use 15.0 MSBuild` or `use * MSBuild` are not going to work.
-The first will fail and the second will not find 15.0+.
+For many years MSBuild could be discovered using the registry, namely, for
+versions 2.0 - 14.0. With MSBuild 15.0 which comes with Visual Studio 2017
+this is not the case.
 
 For PowerShell scripts Microsoft recommends the module [VSSetup]. It is handy
 but it does not give the MSBuild path directly. And the proper code for this
@@ -15,11 +14,10 @@ is not obvious. Also, this code may not work with future versions, see [#47].
 
 The script *[Resolve-MSBuild.ps1]* is designed to find the specified or latest
 version of MSBuild. All known MSBuild versions are covered and the script is
-supposed to evolve and work with future versions, too. It is recommended for
-use in *Invoke-Build* scripts. And it may be used in other scripts.
+supposed to evolve and work with future versions, too.
 
-For the moment it is distributed as a separate PSGallery script [Resolve-MSBuild].
-More likely, it will be packaged with *Invoke-Build* and connected via an alias.
+Build scripts may use *Resolve-MSBuild.ps1* either directly by the provided
+alias `Resolve-MSBuild` or by the older command `use <version> MSBuild`.
 
 **Examples**
 
