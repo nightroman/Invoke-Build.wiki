@@ -24,7 +24,7 @@ alias `Resolve-MSBuild` or by the older command `use <version> MSBuild`.
 Get various MSBuild paths:
 
 ````powershell
-    # get the latest installed MSBuild, one of 4.0 - 15.0+
+    # get the latest version MSBuild, one of 2.0 - 15.0+
     Resolve-MSBuild *
 
     # get MSBuild with the specified version
