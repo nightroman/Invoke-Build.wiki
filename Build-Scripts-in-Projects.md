@@ -51,7 +51,19 @@ Both projects use Invoke-Build for testing, each test is represented by a task
 in a test build script.
 
 ---
-### OneBuild uses Invoke-Build
+### PSReadLine
+
+A bash inspired readline implementation for PowerShell.
+
+* [PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadline.build.ps1)
+
+Points of interest:
+
+- The script uses incremental tasks to avoid unnecessary build steps.
+- Splatting of `Inputs` and `Outputs` is used for better task readability.
+
+---
+### OneBuild
 
 * [OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
 
