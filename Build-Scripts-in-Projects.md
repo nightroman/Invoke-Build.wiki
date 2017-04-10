@@ -92,7 +92,7 @@ to child scripts, some of them dispatch these tasks further to their children.
 
 One of the scripts in this hierarchy is a build task library which is imported
 by other build scripts. Another point of interest is use of `property`. It gets
-parent script values in child scripts, parents do not have to to specify them
+parent script values in child scripts, parents do not have to specify them
 explicitly on task dispatching.
 
 * [.build.ps1 - root build script dispatches tasks to 2 child projects](https://github.com/nightroman/FarNet/blob/master/.build.ps1)

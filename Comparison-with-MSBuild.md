@@ -34,7 +34,7 @@ Invoke-Build "properties" are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
 that come from command lines (parameters). MSBuild also deals with environment
 variables using the same syntax. In contrast, Invoke-Build scripts should
-either use them explicitly as `$env:Name` or get by the helper `property`.
+either use them as `$env:Name` or get by the helper `property`.
 
 MSBuild lets to ignore some errors and perform actions on errors. Invoke-Build
 also lets to deal with errors: some tasks are allowed to fail without breaking

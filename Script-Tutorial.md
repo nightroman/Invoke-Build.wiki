@@ -234,16 +234,14 @@ come from command lines (parameters), or environment variables.
 
 MSBuild deals with environment variables using the same syntax. In contrast,
 Invoke-Build scripts do not use environment variables in the same way. They
-should be referenced explicitly as `$env:var` or obtained by `property`. The
-latter gets a value of session or environment variable or the default. Nulls
-are treated as not defined, so that `property` never gets nulls, it fails.
+should be referenced as `$env:var` or obtained using `property`. The latter
+gets the value of session or environment variable or the optional default.
 
 **Example:** `$DevModuleDir` or `$Configuration` may come to the script below
 in three ways: as script parameters, as variables defined in a parent scope,
-and as existing environment variables. If nothing is the case then `(property
-DevModuleDir)` throws an exception because there is no default value specified.
-But `(property Configuration Release)` does not fail, it uses the default value
-*Release*.
+and as environment variables. `(property DevModuleDir)` throws an error if the
+property is not found. But `(property Configuration Release)` does not fail, it
+uses the default value *Release*.
 
 ```powershell
     param(
