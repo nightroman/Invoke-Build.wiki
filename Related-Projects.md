@@ -1,5 +1,12 @@
 
 ---
+### [Pask](https://github.com/lsgroi/Pask)
+
+Task-oriented PowerShell build automation for .NET based on a set of conventions.
+It leverages Invoke-Build and it consists of a set of predefined tasks and the
+ability to create custom ones.
+
+---
 ### [OneBuild](https://github.com/lholman/OneBuild)
 
 *OneBuild* is a modular set of convention based .NET solution build scripts
