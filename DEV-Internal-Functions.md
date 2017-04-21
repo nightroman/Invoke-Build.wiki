@@ -173,7 +173,7 @@ When called from `*Task`:
     - True: log an error message with no source, inner source is useless
     - False: log a message and the useful external source
 
-When call from the main `catch` block:
+When called from the main `catch` block:
 
     - True: throw a new error, source will point to the caller
     - False: re-throw preserving the external source
@@ -195,9 +195,9 @@ hashtable where the only key is the job and the value is job data.
 The command throws "Invalid job" if `$J` is invalid.
 Valid jobs:
 
-    - `[string]` - task reference
-    - `[scriptblock]` - action
-    - `[hashtable]` with a single item
+- `[string]` - task reference
+- `[scriptblock]` - action
+- `[hashtable]` with a single item
 
 ***
 ### `*Unsafe` tells if a task is unsafe
@@ -292,7 +292,7 @@ unwanted order: `Name`, `Synopsis`, `Jobs`.
 `Jobs` is an array, not text (v2.9.7)
 
 - Pros
-    - With many jobs the column `Synopsis` is not dropped (see *Tests/.build.ps1*).
+    - With many jobs the column `Synopsis` is not dropped (try "?" with *Tests/.build.ps1*).
     - Jobs are easier to process or show differently by external tools.
 - Cons
     - Only a few jobs are shown by default (`$FormatEnumerationLimit = 4`).
@@ -352,7 +352,7 @@ It is enough to compare times because out-of-date is equivalent to missing.
 
 This function is the engine's heart, it invokes tasks.
 
-An task name may come as an IB parameter, its capitalization may differ from
+A task name may come as an IB parameter, its capitalization may differ from
 the original in a script. Thus, use it once to get the task object, then use
 the task name from the object.
 
