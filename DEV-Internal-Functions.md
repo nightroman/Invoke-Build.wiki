@@ -330,13 +330,12 @@ Plot, mind `*SL` before `*Path` and calling user code:
     }
 
 NB:
-Replaced `Get-Item -LiteralPath .. -Force -ErrorAction Stop` with
-`[System.IO.FileInfo]$PSCmdlet.GetUnresolvedProviderPathFromPSPath`.
+Replaced `Get-Item -LiteralPath .. -Force -ErrorAction Stop` with `[System.IO.FileInfo](*Path ..)`.
 The old does not work in paths with `[ ]`.
 
 NB:
-Replaced `Test-Path -LiteralPath` with `GetUnresolvedProviderPathFromPSPath` as well.
-Fixed same issues.
+At some point replaced `Test-Path -LiteralPath` with `*Path` as well due to paths with `[ ]`.
+Later on replaced with times compared with 1601-01-01, see below.
 
 NB:
 Removed redundant checks for `Exists` on output files.
@@ -382,14 +381,15 @@ Else log the error with source info and go to the next job.
 Input of incremental tasks can be empty, so check for null.
 Use case: a task works for some files but it is possible that they do not exist.
 
-    # flag, tells to do IO once
-    ${private:*i} = [int]($null -ne Inputs)
+    # *i[0] is a flag which tells how to deal with *IO
+    ${private:*i} = , [int]($null -ne $Task.Inputs)
+
+        # initial values:
         0: not incremental task
-        1: incremental, *IO is not yet called
-        $null: incremental, *IO is called, do incremental job
-        string: incremental, *IO is called, skip incremental job
+        1: incremental, *IO was not called, call it and print the result info *i[1]
 
-
-**CATCH** Keep error information but do not write an error yet?
+        # new values after called *IO
+        2: incremental, *IO was called, skip incremental job
+        $null: incremental, *IO was called, do incremental job
 
 ***
