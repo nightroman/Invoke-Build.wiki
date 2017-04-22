@@ -33,9 +33,9 @@ Without arguments it gets the current location.
             8  InvalidResult
             13 ObjectNotFound
 
-*Die* is used in the engine code called directly from user code.
-Unlike `throw`, it makes an error which points to the caller.
-It also lets to specify the error category.
+`*Die` is used in the engine code which is called from user code.
+Unlike `throw`, it throws an error which points to the caller.
+And it sets the specified error category.
 
 ***
 ### `*Run` runs a command with some extras
@@ -76,9 +76,7 @@ line separator `\n` instead of `\r\n`. This is fixed in v3. But for v2 we keep
     $M - error message
     $I - anything with the property InvocationInfo
 
-It joins a message and related invocation info. It is used to make error
-messages with positions pointing to known source which is not the caller
-at this point. Example: some task definition position.
+It joins an error message and its invocation info position message.
 
 **Why here-string**
 
