@@ -390,4 +390,11 @@ Use case: a task works for some files but it is possible that they do not exist.
         2: incremental, *IO was called, skip incremental job
         $null: incremental, *IO was called, do incremental job
 
+**Why `$Task` is constant**
+
+`*Task` creates the variable `$Task`. It is exposed for events and actions, it
+is used by `*Task` itself and other engine functions. Events are dot-sourced in
+`*Task`, so that `$Task` is in the same scope. Thus, user code may change
+`$Task` and break normal processing. That is why `$Task` is made constant.
+
 ***

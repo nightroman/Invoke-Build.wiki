@@ -1,17 +1,21 @@
 
-This page could be also called "Not so frequently asked questions".
+See also:
+
+- [[DEV Internal Functions]] - documentation of internal functions
+- [[DEV Public Functions]] - design notes on public functions
+- [RFC: Invoke-Build engine coding style](https://github.com/nightroman/Invoke-Build/issues/63)
 
 ---
-### Not just for building
+### General purpose task runner
 
 In spite of the name, Invoke-Build is not necessarily for building something.
-It rather introduces dependency based programming. Scripts with related tasks
-are often easier to compose and use than traditional scripts with functions,
-see [[Concepts]].
+It introduces programming based on tasks and their relations. Scripts with
+tasks are often easier to compose and use than traditional scripts with
+functions, see [[Concepts]].
 
-Invoke-Build is designed to be a general-purpose programming tool in the first
+Invoke-Build is designed to be a general purpose programming tool in the first
 place. It is also a build automation tool just because typical build workflows
-are easily automated with tasks.
+are easily described and automated with tasks.
 
 ---
 ### Why is it a script?
@@ -30,8 +34,8 @@ v3.0+ is not always applicable, e.g. it may be disabled or a module may be not
 is the module path or PowerShell v2.0 may have to be supported.
 
 There are minor disadvantages. One of them is not the best possible performance
-on multiple calls. But the cost is small, it may be even less than inevitable
-cost of build scripts.
+on multiple calls. But the cost is comparable with inevitable cost of parsing
+and running build scripts.
 
 Another issue is that some internal features are exposed to user code. The work
 around this is use of weird names so that chances of conflicts are small. Also,
@@ -123,8 +127,16 @@ not it is used uninitialised then the value of not removed parameter
 ---
 ### Source code is difficult
 
-This is probably true. The code is a workhorse. But the tool should be easy to
-use without learning the code. The documentation is provided. Help alone
-without wiki is larger than the source code.
+This is true only for the engine code, the script *Invoke-Build.ps1*. The
+engine is feature complete, mostly bugs free, well documented and covered by
+tests. The code was optimized for better performance when the time was right.
+
+Users do not have to look at the engine code in order to know how to use it.
+Invoke-Build is easy to use without learning its code. The documentation is
+provided. Help alone without wiki is larger than the source code.
+
+Contributors may have to understand the code. The developer design notes are
+provided to make this easier, set the top of the page. If something is not
+clear it will be explained.
 
 ---
