@@ -1,5 +1,68 @@
 
 ***
+### `Add-BuildTask` (alias `task`)
+
+Do not check for duplicates. MSBuild allows task redefinition. IB follows.
+
+TODO: Should we log some information when a task is redefined?
+
+Errors
+
+* Invalid job - if it not string, scriptblock, or hashtable @{name=1} (only 1 if OK, see tests).
+
+***
+### `Get-BuildFile`
+
+* `$Path`: full directory path
+* Output:` full file path or null
+
+It is used internally and designed for wrappers.
+Normally it is not used by tasks.
+
+Plot
+
+````powershell
+    # $f = get files like *.build.ps1, array of full paths
+    # if there is exactly one then return it
+    if (($f = [System.IO.Directory]::GetFiles($Path, '*.build.ps1')).Length -eq 1) {return $f}
+
+    # $_ = find .build.ps1 in $f, array of 1 or 0 items
+    # if it is found then return it (remember, array is unrolled)
+    if ($_ = $f -match '[\\/]\.build\.ps1$') {return $_}
+
+    # if $f has 2+ items then die
+    # do this check after normal cases
+    if ($f.Length -ge 2) {throw "Ambiguous default script in '$Path'."}
+
+    # at this point $f is empty, i.e. we did not find a build script
+    # try to get it by the hook, if any, then move to the parent folder
+
+    # $_ = get $env:InvokeBuildGetFile ($null or some)
+    # if the file $_ exists then it is the hook script, invoke it, return not empty result
+    if ([System.IO.File]::Exists(($_ = $env:InvokeBuildGetFile)) -and ($_ = & $_ $Path)) {return $_}
+
+    # $Path = get the parent directory
+    # if it is not empty then repeat all, otherwise the function returns nothing
+    $Path = Split-Path $Path
+````
+
+***
+### `Get-BuildProperty` (alias `property`)
+
+**2017-04-10 v3.3.4**
+
+See [#60](https://github.com/nightroman/Invoke-Build/issues/60)
+
+Interestingly, `[Environment]::GetEnvironmentVariable` gets null for an existing but empty env var.
+Anyway, it is fine to check as we do: `!($_ = [Environment]::GetEnvironmentVariable($Name))`.
+Null and empty are both treated as undefined.
+
+**NB**
+
+Replaced `$ExecutionContext.SessionState.PSVariable.GetValue($Name)`
+with faster `$PSCmdlet.GetVariableValue($Name)`.
+
+***
 ### `Resolve-MSBuild` (*Resolve-MSBuild.ps1*)
 
 - [#55 Cannot resolve '15.0' with MSBuild version 15](https://github.com/nightroman/Invoke-Build/issues/55)
@@ -26,6 +89,54 @@ We are more likely correct giving *BuildTools* and *Community* less precedence.
 
 If *Enterprise* and *Professional* both exist we chose the less suitable, perhaps.
 But this is unlikely an issue. Besides this case is probably rare.
+
+***
+### `Use-BuildAlias` (alias `use`)
+
+`Get-Item <path>\*` is useful but very slow. `Get-ChildItem <path>` is faster.
+
+Replaced `Convert-Path (Resolve-Path -LiteralPath $Path -ErrorAction Stop)`
+with `*Path` + `[System.IO.Directory]::Exists`. The old does not work in paths with `[ ]`.
+
+***
+### `Write-Build`
+
+There are two functions with the same name. The first uses `$Host.UI` to set
+colors. If it has problems on the trial call then the second is defined to
+override the first. The second does not use `$Host.UI`.
+
+NB: The dummy function does not define `[ConsoleColor]` for `$Color` because it
+is not used. It is possible to pass some garbage but without colors it does not
+matter anyway.
+
+**Why try..finally**
+
+It is used in order to restore the color on `Ctrl-C`.
+
+**v2.14.3 #21**
+
+One function with a helper class `[InvokeBuild]`. A C# code is used in order
+quietly catch an exception on setting `ForegroundColor` and ignore colors on
+next calls.
+
+**Known bad hosts**
+
+The *Default Host* (created by `[PowerShell]::Create()`) or *ServerRemoteHost*
+(background jobs) have UI and RawUI defined. At the same time RawUI throws on
+setting colors ("not supported"). Weird design. Anyway, the work around is to
+check for known bad names and use the primitive function for such hosts.
+
+NB: *ServerRemoteHost* was removed later, not sure about it.
+
+**Write-Host (1.2.2) and Write-Warning (1.4.1)**
+
+v1.2.2 With 'Default Host' `Write-Host` is defined as empty, disabled. Do not
+turn it to a text writer, i.e. do not redefine, this breaks code that returns
+data and writes some extra info using `Write-Host`.
+
+**NOTE** `Write-Host` dropped.
+
+1.4.1 Ditto about `Write-Warning`
 
 ***
 ### `Write-Warning` wraps and extends warnings

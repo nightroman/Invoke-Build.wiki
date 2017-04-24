@@ -104,6 +104,6 @@ guidelines for manual conversion or adjustments after automatic.
   It is easier to compose and read and avoids data irrelevant for builds. Help
   task *?* returns objects, not text. Output can be formatted as required.
 
-- `Alias` is not used. It is possible as another task: `task Alias TaskName`.
+- `Alias` is not used but you can use alias tasks: `task MyAlias MyTaskName`.
 
 ---

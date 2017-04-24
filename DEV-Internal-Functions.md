@@ -307,6 +307,14 @@ incremental task and returns a reason to skip, if all is up-to-date.
 It is always called from `*Task`, so that it does not have any parameters,
 it just uses `$Task`, the parent variable of the current task.
 
+The function returns an array of two values:
+
+    - `[0]`: result code: `2`: output is up-to-date; `$null`: output is out-of-date
+    - `[1]`: information message
+
+In the out-of-date case, the function stores processed input and outputs
+as `$Task.Inputs` and `$Task.Outputs`. They are used in `*Task` later.
+
 Plot, mind `*SL` before `*Path` and calling user code:
 
     ${*i} = $Task.Inputs ~ invoke if a scriptblock. NB for PS v2 use @(& ..)

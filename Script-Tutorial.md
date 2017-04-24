@@ -155,7 +155,7 @@ build *Debug* as well:
     Invoke-Build Build -Configuration Debug
 ```
 
-Yes; it's really that simple. Script parameters are specified to `Invoke-Build`,
+Yes, it's really that simple. Script parameters are specified to `Invoke-Build`,
 thanks to its dynamic parameters propagated from the build script.
 
 Note that build scripts cannot use parameters reserved for the engine:
