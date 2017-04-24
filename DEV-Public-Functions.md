@@ -14,7 +14,7 @@ Errors
 ### `Get-BuildFile`
 
 * `$Path`: full directory path
-* Output:` full file path or null
+* Output: full file path or null
 
 It is used internally and designed for wrappers.
 Normally it is not used by tasks.

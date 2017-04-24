@@ -136,7 +136,7 @@ Invoke-Build is easy to use without learning its code. The documentation is
 provided. Help alone without wiki is larger than the source code.
 
 Contributors may have to understand the code. The developer design notes are
-provided to make this easier, set the top of the page. If something is not
+provided to make this easier, see the top of this page. If something is not
 clear it will be explained.
 
 ---
