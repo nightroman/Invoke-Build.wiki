@@ -25,6 +25,6 @@ calls to *Invoke-Build.ps1*, i.e. with the extension, may fail because either
 *Invoke-Build.ps1* is not in the path on the machine or it is incompatible.
 
 Only top level commands should invoke builds as *Invoke-Build.ps1* (assuming it
-is in the path) or *~some path~\Invoke-Build.ps1* (assuming it is there).
+is in the path) or *FullOrRelativePath\Invoke-Build.ps1* (assuming it is there).
 
 ---
