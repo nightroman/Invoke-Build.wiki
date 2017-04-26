@@ -9,9 +9,9 @@ See also:
 ### General purpose task runner
 
 In spite of the name, Invoke-Build is not necessarily for building something.
-It introduces programming based on tasks and their relations. Scripts with
-tasks are often easier to compose and use than traditional scripts with
-functions, see [[Concepts]].
+It offers programming with tasks and their relations. Scripts with tasks are
+often easier to compose and use than traditional scripts with functions, see
+[[Concepts]].
 
 Invoke-Build is designed to be a general purpose programming tool in the first
 place. It is also a build automation tool just because typical build workflows
@@ -37,14 +37,14 @@ There are minor disadvantages. One of them is not the best possible performance
 on multiple calls. But the cost is comparable with inevitable cost of parsing
 and running build scripts.
 
-Another issue is that some internal features are exposed to user code. The work
-around this is use of weird names so that chances of conflicts are small. Also,
-internal features do not pollute the calling scope, they are gone when a build
-completes. So this is not a problem.
+Another issue is that some internals are exposed to user code. The work around
+this is use of weird names so that chances of conflicts are small. Also,
+internals do not pollute the calling scope, they are gone when a build
+completes.
 
-In PowerShell 5.0 or with PowerShellGet the scripts may be easily installed as
-a module by the command `Install-Module InvokeBuild`. The module is still based
-on scripts, it just provides aliases for invoking them.
+In PowerShell 5.0 or with PowerShellGet Invoke-Build is available as a module
+(`Install-Module InvokeBuild`). The module is still based on scripts, it just
+provides aliases for invoking them.
 
 ---
 ### Jobs instead of Depends and Action
@@ -52,19 +52,10 @@ on scripts, it just provides aliases for invoking them.
 Unlike other tasks runners, Invoke-Build does not have an explicit parameter
 for task dependencies. Instead, it uses the parameter `Jobs`, where jobs are
 task references and actions in any required number and order. This covers the
-classic "task dependency" scenarios and more complex with continuation tasks
-and multiple actions.
+classic task dependency scenarios and more complex with continuation tasks and
+multiple actions.
 
 See [Task dependency syntax clarity](https://github.com/nightroman/Invoke-Build/issues/26)
-
----
-### Weird internal names
-
-Invoke-Build uses internal functions and variables. Even being declared private
-some of them are exposed to various code defined in build scripts because such
-a code is sometimes invoked in the current scope, the same scope where internal
-names are used. In order to minimize chances of conflicts weird internal names
-starting with `*` are used.
 
 ---
 ### Aliases as DSL commands
@@ -123,6 +114,17 @@ For example the parameter *Checkpoint* would hide a parent scope variable
 Or a user task may use its own local variable *Checkpoint*. If by mistake or
 not it is used uninitialised then the value of not removed parameter
 *Checkpoint* would be used unintentionally.
+
+---
+### Weird internal names
+
+Invoke-Build uses internal functions and variables. Even being declared private
+some of them are exposed to various code defined in build scripts. In order to
+minimize chances of conflicts weird internal names starting with `*` are used.
+
+Invoke-Build tries to minimize the number of variables exposed to user code in
+order to reduce noise on tasks debugging. Variables are often reused, so that
+their names become meaningless, so that just one letter names are used.
 
 ---
 ### Source code is difficult
