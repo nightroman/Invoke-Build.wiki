@@ -1,8 +1,8 @@
 
 Invoke-Build invokes a build script, the default or specified by the parameter
-`File`, with optional script parameters. The current location set to the build
-script directory. The script is supposed to declare its parameters, set script
-variables, and have at least one `task`.
+`File`, with specified tasks and script parameters. The current location is set
+to the build script directory. The script declares its parameters, sets script
+variables, and defines at least one `task`.
 
 Then Invoke-Build invokes tasks as follows:
 
