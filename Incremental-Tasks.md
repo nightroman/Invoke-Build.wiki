@@ -24,6 +24,25 @@ Here is an incremental task template:
 It normally defines at least these three pieces: the inputs and outputs
 expressions and the script that produces the output files from the input.
 
+Inputs and outputs are often not really short expressions or even one-liners.
+If this is the case then use an intermediate hashtable which defines task
+parameters and the parameter splatting technique on the task definition:
+
+```powershell
+    $param = @{
+        Inputs = {
+            ...
+        }
+        Outputs = {
+            ...
+        }
+    }
+
+    task Name @param {
+        ...
+    }
+```
+
 ---
 ### The inputs
 
