@@ -1,6 +1,6 @@
 
-Invoke-Build was inspired by the great work of the [psake](https://github.com/psake/psake) team.
-Unfortunately psake was not designed to work in all required scenarios and it was not easy to adjust.
+Invoke-Build was inspired by [psake](https://github.com/psake/psake).
+psake did not work for all required scenarios and it was not easy to adjust.
 
 As far as another tool was needed anyway, a new tool was born with some new
 features, similar features implemented differently, and some features dropped.
@@ -69,7 +69,7 @@ guidelines for manual conversion or adjustments after automatic.
 
 - Invoke-Build allows definition of new tasks with specific features and new
   parameters. E.g. `check` for check-lists, `repeat` for periodically invoked,
-  `test` for tests which allowed to fail without breaking the build, and etc.
+  `retry` for retrying failed tasks, `test` for tasks allowed to fail, and etc.
 
 ---
 ### Task differences
@@ -77,7 +77,7 @@ guidelines for manual conversion or adjustments after automatic.
 - New parameters
     - `Inputs`, `Outputs`, and `Partial` are for incremental tasks.
     - `Before` and `After` allow alteration of other tasks.
-    - `Data`, `Done`, and `Source` are for extensions.
+    - `Data`, `Done`, and `Source` for custom tasks.
 
 - Parameters `Depends`, `PreAction`, `Action`, and `PostAction` are replaced
   with `Jobs`, the name is normally omitted, the list of referenced tasks and
@@ -92,18 +92,16 @@ guidelines for manual conversion or adjustments after automatic.
   of a task. It can be added as a separate job, too: `task ... {main code},
   {assert (...)}`.
 
-- `ContinueOnError` is not used. A task cannot decide whether or not its
-  failure is fatal. It is a caller of the task decides, that is another task,
-  and such an option is provided: `task ... (job MayFail -Safe), ...`
+- `ContinueOnError` is not used. A caller of a faulty task decides if its
+  failure is safe: `task DependsOnFaulty (job FaultyTask -Safe), ...`
 
-- `RequiredVariables` is not used. The command `property` called for each
-  variable can be used instead in the beginning of a task code, in a separate
-  job if it has to be called before referenced tasks.
+- `RequiredVariables` is not used. Instead, `property` can be used for each
+  variable, in a separate job if it has to be called before referenced tasks.
 
 - The documentation comment `# Synopsis: ...` is used instead of `Description`.
   It is easier to compose and read and avoids data irrelevant for builds. Help
-  task *?* returns objects, not text. Output can be formatted as required.
+  task `?` returns objects, not text. Output can be formatted as required.
 
-- `Alias` is not used but you can use alias tasks: `task MyAlias MyTaskName`.
+- `Alias` is not used but alias tasks are possible: `task MyAlias MyTaskName`.
 
 ---
