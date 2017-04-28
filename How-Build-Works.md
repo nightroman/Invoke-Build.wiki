@@ -1,8 +1,8 @@
 
 Invoke-Build invokes a build script, the default or specified by the parameter
-`File`, with parameters specified directly for Invoke-Build or by `Parameters`,
-and the current location set to the script directory. The script is assumed to
-declare its parameters, set script variables, and have at least one `task`.
+`File`, with optional script parameters. The current location set to the build
+script directory. The script is supposed to declare its parameters, set script
+variables, and have at least one `task`.
 
 Then Invoke-Build invokes tasks as follows:
 
@@ -17,8 +17,8 @@ again and `If` is defined as a script block which gets true that time.
 3) The task jobs are invoked, that is referenced tasks and own scripts in the
 specified order. The jobs are the original jobs defined by the parameter `Jobs`
 and task references added by other tasks using `Before` and `After`. `Before`
-jobs are inserted before the first script job or to the end. `After` jobs are
-added to the end.
+jobs are inserted before the first script job. `After` jobs are added to the
+end.
 
 4) Before the first script block is invoked, the inputs and outputs from the
 parameters `Inputs` and `Outputs` are evaluated and compared. If they are not
@@ -27,7 +27,7 @@ Otherwise script blocks are skipped, only referenced tasks are invoked.
 
 The `$ErrorActionPreference` for each build script is set to *Stop*, otherwise
 it is too easy to miss errors that should normally stop the build. Scripts may
-change it at the script level once for all their tasks. But is is safer to keep
+change it at the script level once for all their tasks. But it is safer to keep
 it and specify relaxed error actions for some commands.
 
 Before any script code is invoked, i.e. a script itself, task jobs, conditions,
