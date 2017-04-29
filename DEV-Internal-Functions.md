@@ -41,12 +41,12 @@ And it sets the specified error category.
 ### `*Run` runs a command with some extras
 
     function *Run($_)
-    $_ - command to run, [string] or [scriptblock]
+    $_ - command to run
     $args - remaining arguments are command arguments
 
 It invokes commands with the current location set to the build root.
 Commands are normally some user code called on various build events.
-On `$WhatIf` the command does nothing.
+If `$_` is null or `$WhatIf` the command is ignored.
 
 The parameter `$_` is the only extra variable exposed to user code.
 As documented, we do not hide `$_`.
