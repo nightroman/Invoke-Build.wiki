@@ -43,22 +43,21 @@ that it can be eventually used for resuming unintentionally.
 
 Scripts which do not set data shared between tasks, like script variables,
 global variables, etc. are ready for persistent builds unless they deal with
-something that may change between stopping and resuming in a way not suitable
-for resuming.
+something changing between stopping and resuming.
 
 Scripts which deal only with script scope variables set by tasks and used by
-other tasks may make these variables persistent simply by declaring them as
+other tasks can make these variables persistent simply by declaring them as
 script parameters, even if they are not actually used as parameters. Script
-parameters are persistent because the engine takes care of this.
+parameters are saved and restored by the engine.
 
-If nothing of the above is applicable then a script should define the functions
-`Export-Build` and `Import-Build` which maintain persistence of required states.
+If the above is not enough then a script should define blocks `Export-Build`
+and `Import-Build` for maintaining persistence of build states between tasks.
 
-`Export-Build` is called after each task of a persistent build. It outputs data
-to be exported to a checkpoint file. `Import-Build` is called once on resuming.
-Its single argument contains the original data imported from a checkpoint file.
-It is called in the script scope, so that for restoring script scope variables
-it does not have to use the prefix `script`.
+The block defined by `Export-Build` is called before each task. It outputs data
+exported to a checkpoint file. The block defined by `Import-Build` is called
+once on resuming. Its single argument is the data imported from a checkpoint
+file. It is called in the script scope, so that for restoring script scope
+variables it does not have to use the prefix `script`.
 
 For example, a script uses two variables `$Version` and `$Archive` which are
 calculated by the task *SetVariables*:
@@ -97,7 +96,7 @@ to make `$Version` and `$Archive` persistent by declaring them as parameters:
 
 ```powershell
     param(
-        # really used parameters
+        # true used parameters
         $Platform,
         ...
         # just for persistence
@@ -107,7 +106,7 @@ to make `$Version` and `$Archive` persistent by declaring them as parameters:
 ```
 
 This is it, if there is nothing else to persist then custom export and import
-functions are not needed, persistence of parameters is performed by the engine.
+are not needed, persistence of parameters is performed by the engine.
 
 ---
 ### Caution
