@@ -76,11 +76,11 @@ hidden by the alias of `Add-BuildTask`.
 ---
 ### Continue on error
 
-Tasks do not have an option like "continue on error". This is by design, a task
-does not know whether or not its failure is fatal for a build. It is a caller
-of a task decides, i.e. another task, and such an option is provided.
+Tasks do not have an option like "continue on error". A task does not know
+whether or not its failure is fatal for a build. It is a caller of a task
+decides, i.e. another task, and such an option is provided.
 
-Example. A task *Help* which makes help files is referenced by two other tasks:
+Example. The task *Help* makes help files. It is referenced by two other tasks:
 
 ```powershell
     task Help {<# make help files #>}
@@ -123,15 +123,15 @@ some of them are exposed to various code defined in build scripts. In order to
 minimize chances of conflicts weird internal names starting with `*` are used.
 
 Invoke-Build tries to minimize the number of variables exposed to user code in
-order to reduce noise on tasks debugging. Variables are often reused, so that
-their names become meaningless, so that just one letter names are used.
+order to reduce noise on tasks debugging. Variables are often reused and their
+names become meaningless, so that just some short names are used.
 
 ---
 ### Source code is difficult
 
-This is true only for the engine code, the script *Invoke-Build.ps1*. The
-engine is feature complete, mostly bugs free, well documented and covered by
-tests. The code was optimized for better performance when the time was right.
+This is true for the engine code, the script *Invoke-Build.ps1*. The engine is
+feature complete, mostly bugs free, well documented and covered by tests. The
+code was optimized for better performance when the time was right.
 
 Users do not have to look at the engine code in order to know how to use it.
 Invoke-Build is easy to use without learning its code. The documentation is
