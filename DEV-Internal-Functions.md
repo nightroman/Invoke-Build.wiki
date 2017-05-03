@@ -244,9 +244,9 @@ But it is compact and this is better for scenarios without failures.
 ***
 ### `*Amend` amends task jobs on preprocessing
 
-    filter *Amend($N, $B)
-    $_ - task to amend, argument of Before or After
-    $N - name of a task which adds itself to $_
+    filter *Amend($X, $B)
+    $_ (input) - name of the task to be amended, i.e. parameter Before or After of $X
+    $X - an extra task to be added to jobs of the input task $_
     $B - tells to insert 1: Before, 0: After
 
 It is called on preprocessing for tasks with parameters `Before` and `After`.
