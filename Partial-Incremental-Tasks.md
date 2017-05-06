@@ -16,8 +16,8 @@ Here is a partial incremental task template:
     }}
 ```
 
-It normally defines at least these three pieces: the inputs and outputs
-expressions and the script, often with the `process` block in it.
+It uses the switch `Partial`, defines the inputs and outputs expressions and
+the script, normally with the `process` block in it.
 
 ---
 ### The inputs
@@ -26,20 +26,20 @@ It is a list of input file items or paths or a script block which gets them.
 For example, for all markdown files in the build directory it can be:
 
 ```powershell
-    task ... -Partial -Inputs (Get-Item *.md, *.markdown) -Outputs ...
+    task ... -Inputs (Get-Item *.md, *.markdown)
 ```
 
 Or with invocation performed when the task is invoked, e.g. if some of markdown
-files may be updated during the build:
+files may be updated during the build (note `{...}` instead of `(...)`):
 
 ```powershell
-    task ... -Partial -Inputs {Get-Item *.md, *.markdown} -Outputs ...
+    task ... -Inputs {Get-Item *.md, *.markdown}
 ```
 
 A fixed list of known absolute or relative file paths will do as well:
 
 ```powershell
-    task ... -Partial -Inputs README.md, Release-Notes.md -Outputs ...
+    task ... -Inputs README.md, Release-Notes.md
 ```
 
 The inputs are finally resolved by the engine into the full paths piped to the
@@ -58,7 +58,7 @@ it. Its goal is to transform each input path into its output pair. For example,
 on converting markdown files to HTML files it might be:
 
 ```powershell
-    task ... -Partial -Inputs ... -Outputs {process{[System.IO.Path]::ChangeExtension($_, 'htm')}}
+    task ... -Outputs {process{[System.IO.Path]::ChangeExtension($_, 'htm')}}
 ```
 
 Note use of the `process` block. It is called for every input path represented
@@ -68,7 +68,7 @@ outputs the corresponding output path.
 A list of known file names will do as well:
 
 ```powershell
-    task ... -Partial -Inputs ... -Outputs README.htm, Release-Notes.htm
+    task ... -Outputs README.htm, Release-Notes.htm
 ```
 
 ---
@@ -86,7 +86,6 @@ updates the output file `$2`:
 ```powershell
     {process{
         # process the file $_ and output results to the file $2
-        ...
     }}
 ```
 
@@ -99,15 +98,12 @@ or returned by a script block):
     {
         begin {
             # load assemblies, import modules, dot-source scripts, etc.
-            ...
         }
         process {
             # process the file $_ and output results to the file $2
-            ...
         }
         end {
             # clean-up
-            ...
         }
     }
 ```
@@ -120,31 +116,31 @@ and `$Outputs` instead of `$_` and `$2`.
 ```powershell
     {
         # convert all $Inputs files into $Outputs files
-        ...
     }
 ```
 
 ---
-### Examples
+### Full example of converting changed markdown files
 
-The build script
-[*.build.ps1*](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
-of this project uses the task `ConvertMarkdown` which converts markdown files
-in the current location to HTML files (for example, in order to be included
-into the released package instead of the original markdown files).
+```powershell
+    # Task IO parameters
+    $ConvertMarkdown = @{
+        Inputs = {
+            Get-Item *.md, *.markdown
+        }
+        Outputs = {process{
+            [System.IO.Path]::ChangeExtension($_, 'htm')
+        }}
+    }
 
-The task script *Markdown.tasks.ps1* is not included into the project. There
-are choices:
+    # Synopsis: Converts *.md and *.markdown files to *.htm
+    task ConvertMarkdown @ConvertMarkdown -Partial {process{
+        exec { pandoc.exe $_ --standalone --from=markdown_strict "--output=$2" }
+    }}
+```
 
-* [Task script using *MarkdownDeep*](https://gist.github.com/1303971)
-* [Task script using *MarkdownSharp*](https://gist.github.com/1223828)
-* [Task script using *Markdown.pl*](https://gist.github.com/1225405)
-
-*MarkdownDeep* and *MarkdownSharp* versions work fine with UTF8 and Unicode but
-one has to obtain the assembly (see links for details).
-
-*Markdown.pl* ([here](http://daringfireball.net/projects/markdown/))
-requires *perl*. Note: *msysgit* includes *perl* but an alias `perl` has to be
-defined if it is not in the path.
+The parameter splatting `@ConvertMarkdown` is used in order to make the code
+easier to compose and read. It is possible to specify `-Inputs {...} -Outputs
+{...}` directly on the task definition, it is up to a developer.
 
 ---
