@@ -19,10 +19,9 @@ concepts and script structure are almost the same.
 
 ----
 
-MSBuild targets consist of calls to build-in or external tools. Invoke-Build
+MSBuild targets consist of calls to built-in or external tools. Invoke-Build
 tasks consist of PowerShell script blocks. Unlike MSBuild, Invoke-Build does
-not provide numerous tools for scripts, PowerShell provides the tools. Still,
-there are some helpers like `use`, `exec`, `assert`, `equals`, `property`.
+not provide numerous tools for scripts, PowerShell does this.
 
 Invoke-Build task jobs combine two MSBuild features: referenced targets and own
 target tasks. The parameter `Jobs` is a list of task references (analogue of
@@ -33,8 +32,8 @@ and new scenarios with referenced tasks after or even between script jobs.
 Invoke-Build "properties" are usual PowerShell script variables and parameters,
 just like MSBuild properties defined in XML scripts (variables) and properties
 that come from command lines (parameters). MSBuild also deals with environment
-variables using the same syntax. In contrast, Invoke-Build scripts should
-either use them as `$env:Name` or get by the helper `property`.
+variables using the same syntax. In contrast, Invoke-Build scripts either use
+them as `$env:Name` or get by the helper `property`.
 
 MSBuild lets to ignore some errors and perform actions on errors. Invoke-Build
 also lets to deal with errors: some tasks are allowed to fail without breaking
@@ -48,9 +47,9 @@ presumably does not directly support definition of new targets.
 ### Notes
 
 `AfterTargets` and `BeforeTargets` of MSBuild targets with `Condition` are
-always invoked, even if a condition is evaluated to false. In contract, `After`
-and `Before` of Invoke-Build tasks with `If` are not invoked if the condition
-is false. In other words, these two Invoke-Build scripts are identical, unlike
+always invoked, even if the condition is false. In contract, `After` and
+`Before` of Invoke-Build tasks with `If` are not invoked if the condition is
+false. In other words, these two Invoke-Build scripts are identical, unlike
 equivalent MSBuild scripts:
 
 ````powershell
