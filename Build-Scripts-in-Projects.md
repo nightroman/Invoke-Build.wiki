@@ -1,5 +1,5 @@
 
-**NOTE** Consider to name build scripts like `<some-project-name>.build.ps1`,
+**NOTE** Consider to name build scripts like `some-project-name.build.ps1`,
 not `.build.ps1`. The latter is historically used in some mentioned projects
 and was fine for Windows. But PowerShell 6.0 is going to be cross-platform.
 On `*nix` systems `.build.ps1` files are hidden from `ls` by default.
@@ -51,13 +51,20 @@ Both projects use Invoke-Build for testing, each test is represented by a task
 in a test build script.
 
 ---
+### Format PowerShell Code Module
+
+[zloeber/FormatPowershellCode/.build.ps1](https://github.com/zloeber/FormatPowershellCode/blob/master/.build.ps1)
+
+It is one of the most evolved Invoke-Build scripts.
+It puts together a lot of typical project tasks with complex relations.
+Here is its impressive [task graph](https://i1.wp.com/www.the-little-things.net/wp-content/uploads/2016/07/buildgraph.gif).
+
+---
 ### PSReadLine
 
 A bash inspired readline implementation for PowerShell.
 
-* [PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadline.build.ps1)
-
-Points of interest:
+[lzybkr/PSReadLine/PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadline.build.ps1)
 
 - The script uses incremental tasks to avoid unnecessary build steps.
 - Splatting of `Inputs` and `Outputs` is used for better task readability.
@@ -65,7 +72,7 @@ Points of interest:
 ---
 ### OneBuild
 
-* [OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
+[lholman/OneBuild/OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
 
 *OneBuild* is a modular set of convention based .NET solution build scripts
 written in PowerShell, relying on *Invoke-Build* for task automation. See
@@ -74,7 +81,7 @@ written in PowerShell, relying on *Invoke-Build* for task automation. See
 ---
 ### PowerShellTraps does not build
 
-* [PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
+[PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
 
 This project is a collection of PowerShell issues described by markdown files,
 demo scripts, and test scripts. There is nothing to build here. The build
@@ -115,16 +122,21 @@ Some red-gate projects use Invoke-Build scripts:
 - [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
 
 ---
-### PSReadLine (PowerShell module)
-
-- [PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadline.build.ps1)
-
----
 ### PowerShellEditorServices (common functionality across multiple editors)
 
-- [PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
+[PowerShell/PowerShellEditorServices/PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
 
 ---
 ### vscode-powershell (PowerShell for Visual Studio Code)
 
-- [vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/develop/vscode-powershell.build.ps1)
+[PowerShell/vscode-powershell/vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/develop/vscode-powershell.build.ps1)
+
+---
+### Project Phosphor
+
+[PowerShell/Phosphor/Phosphor.build.ps1](https://github.com/PowerShell/Phosphor/blob/master/Phosphor.build.ps1)
+
+- It is cross-platform.
+- It uses `dotnet` and `npm`.
+
+---
