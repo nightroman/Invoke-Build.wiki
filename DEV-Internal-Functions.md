@@ -33,9 +33,24 @@ Without arguments it gets the current location.
             8  InvalidResult
             13 ObjectNotFound
 
-`*Die` is used in the engine code which is called from user code.
+(1) `*Die` is used in the engine code which is called from user code.
 Unlike `throw`, it throws an error which points to the caller.
 And it sets the specified error category.
+
+(2) It looks like `throw` includes the message in `CategoryInfo` and `FullyQualifiedErrorId`.
+In category `CategoryInfo` it may be truncated. In v5 this may be done with ellipses in the middle (why?).
+This is relatively fine for short one-liner messages. Still, why repeat the message almost 3 times?
+But long and especially multi-line messages result in ugly formatting, especially when truncated.
+
+So, `*Die` is useful not just in public functions called by user code (1).
+Use it in order to make errors neat (2), e.g. errors created by `*Error` or with `*At`.
+
+NB: [#67]
+
+NB:
+Functions with `*Die` must be advanced.
+But `*Die` itself must be simple.
+
 
 ***
 ### `*Run` runs a command with some extras
@@ -85,7 +100,7 @@ To avoid using x-plat dependent line separator.
 ***
 ### `*Check` checks jobs for missing references and cycles
 
-    function *Check($J, $T, $P=@())
+    function *Check([Parameter()]$J, $T, $P=@())
     $J - jobs to check
     $T - parent task, omitted for root jobs
     $P - parent tasks for cycle checks, omitted for root jobs
@@ -95,10 +110,12 @@ Plot
     for each string job $_
         try to find the task by name $_
         if it is missing
-            throw "Missing task", mind messages depending on $T
+            *Die "Missing task", mind messages depending on $T
         if parent array contains the task
-            throw "Cyclic reference"
+            *Die "Cyclic reference"
         call *Check with the task jobs, the task, parents with this task added
+
+NB: It is advanced for `*Die`.
 
 ***
 ### `*AddError` adds an error to the result
@@ -244,12 +261,14 @@ But it is compact and this is better for scenarios without failures.
 ***
 ### `*Amend` amends task jobs on preprocessing
 
-    filter *Amend($X, $B)
-    $_ (input) - name of the task to be amended, i.e. parameter Before or After of $X
-    $X - an extra task to be added to jobs of the input task $_
-    $B - tells to insert 1: Before, 0: After
+    function *Amend([Parameter()]$X, $J, $B)
+    $X - an extra task to be added to tasks specified by $J
+    $J - $X.Before or $X.After tasks
+    $B - case: 1: Before, 0: After
 
 It is called on preprocessing for tasks with parameters `Before` and `After`.
+
+NB: It is advanced for `*Die`.
 
 ***
 ### `*Save` saves the persistent build checkpoint
@@ -406,3 +425,5 @@ is used by `*Task` itself and other engine functions. Events are dot-sourced in
 `$Task` and break normal processing. That is why `$Task` is made constant.
 
 ***
+
+[#67]: https://github.com/nightroman/Invoke-Build/issues/67
