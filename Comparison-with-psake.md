@@ -1,8 +1,8 @@
 
 Invoke-Build was inspired by [psake](https://github.com/psake/psake).
-psake did not work for all required scenarios and it was not easy to adjust.
+psake did not work in all required scenarios and it was not easy to adjust.
 
-As far as another tool was needed anyway, a new tool was born with some new
+As far as another tool was needed anyway, Invoke-Build was born with some new
 features, similar features implemented differently, and some features dropped.
 
 [Convert-psake.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Convert-psake.ps1)
@@ -13,14 +13,13 @@ guidelines for manual conversion or adjustments after automatic.
 ### Engine differences
 
 - Invoke-Build is implemented as a script, not a module function. As a result,
-  it is invoked directly and each build script is invoked in a separate script
-  scope. Tasks naturally share build script parameters, variables, functions,
-  and aliases and can explicitly specify the common build scope using the
-  prefix *script*.
+  each build is invoked in its script scope. Tasks naturally share build script
+  parameters, variables, functions, and aliases and can explicitly specify the
+  build scope using the prefix *script*.
 
-- Build script parameters are defined using the usual `param()` syntax and they
-  are specified directly for Invoke-Build, thanks to its dynamic parameters
-  propagated from a script. Code completion supports such parameters, too.
+- Build script parameters are defined using the usual `param` syntax. They are
+  passed directly in Invoke-Build, thanks to its dynamic parameters propagated
+  from a script. Code completion supports such parameters, too.
 
 - Invoke-Build maintains its state in its script scope. When a build completes
   all data and service functions are gone. Environment variables like *Path*
@@ -41,8 +40,8 @@ guidelines for manual conversion or adjustments after automatic.
 - Invoke-Build can invoke all tasks (`*`) and all tasks in all `*.test.ps1`
   files (`**`). This is normally used for invoking tests defined as tasks.
 
-- Invoke-Build can return information about defined tasks (e.g. for tasks
-  visualization, TabExpansion) and build details for post-build analysis.
+- For build analysis Invoke-Build can optionally return result tasks, errors,
+  warnings, and other details about the current and nested builds.
 
 - Invoke-Build resolves default tasks and scripts differently. The default task
   is a normal task, either called '.' or the first added. The default script is
