@@ -2,9 +2,9 @@
 ***
 ### `Add-BuildTask` (alias `task`)
 
-Do not check for duplicates. MSBuild allows task redefinition. IB follows.
-
-TODO: Should we log some information when a task is redefined?
+v3.3.8
+Before adding the task to the list, check for the existing and move such a task to `Redefined` in build results.
+When the build starts, write gray messages about each task in `Redefined`.
 
 Errors
 

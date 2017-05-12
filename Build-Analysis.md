@@ -10,6 +10,11 @@ The command for getting results looks like
 ```
 
 It tells to create the variable `$Result` populated with build data.
+See help:
+
+```powershell
+    Get-Help Invoke-Build -Parameter Result
+```
 
 ---
 ### Errors and warnings analysis
