@@ -47,7 +47,8 @@ Use it in order to make errors neat (2), e.g. errors created by `*Error` or with
 
 NB:
 Do not use `*Die` in the main try-block, use just `throw` (or `Write-Error` perhaps?).
-It does not trigger the main `catch`, see [PowerShellTraps/ThrowTerminatingError](https://github.com/nightroman/PowerShellTraps/tree/master/Basic/ThrowTerminatingError).
+It does not trigger the main `catch`, see
+[PowerShellTraps/ThrowTerminatingError](https://github.com/nightroman/PowerShellTraps/tree/master/Basic/ThrowTerminatingError/Catch-is-not-called).
 Note, it is fine to use `*Die` in advanced functions called from the main try-block, e.g. [#67].
 
 NB: [#67]

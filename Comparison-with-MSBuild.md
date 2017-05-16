@@ -6,8 +6,8 @@ concepts and script structure are almost the same.
     MSBuild                      Invoke-Build
     -------                      ------------
     Default project *proj        Default script *.build.ps1
-    InitialTargets               The top level script code
     DefaultTargets               The . or the first task
+    InitialTargets               Script code or Enter-Build
     Properties                   Script/environment variables
     Import                       Dot-source or invoke
     Target                       Task
@@ -15,7 +15,7 @@ concepts and script structure are almost the same.
     Inputs, Outputs              -Inputs -Outputs [-Partial]
     DependsOnTargets             -Jobs, referenced tasks
     Tasks                        -Jobs, script blocks
-    AfterTargets, BeforeTargets  -After, -Before (see notes)
+    AfterTargets, BeforeTargets  -After, -Before
 
 ----
 
@@ -44,7 +44,20 @@ parameters, not necessarily designed for build scenarios. E.g. `check` for
 check-lists, `repeat` for schedules, `test` for testing, and etc. MSBuild
 presumably does not directly support definition of new targets.
 
-### Notes
+### DefaultTargets and InitialTargets
+
+The exact equivalent of MSBuild's `DefaultTargets` in Invoke-Build is the
+special task period ("."). Its referenced task list represents default tasks.
+It may have its own actions, too, but it normally just references other tasks.
+
+The partial equivalent of MSBuild's `InitialTargets` in Invoke-Build is the top
+level script code and/or the `Enter-Build` block. Prefer the latter if the code
+does anything significant.
+
+The exact equivalent of MSBuild's `InitialTargets` would be yet another task
+with a special name. The practice so far shows that this is not really needed.
+
+### AfterTargets and BeforeTargets with Condition
 
 `AfterTargets` and `BeforeTargets` of MSBuild targets with `Condition` are
 always invoked, even if the condition is false. In contract, `After` and
