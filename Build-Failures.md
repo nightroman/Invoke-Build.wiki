@@ -30,9 +30,9 @@ the default or a custom message if a condition is not evaluated to true.
     }
 ```
 
-Error messages from `assert` are distinctive, they emphasize failures caused by
-unexpected conditions. Error information points to the line of code where
-`assert` fails.
+Error messages from `assert` and `equals` are distinctive, they emphasize
+failures caused by unexpected conditions. Error information points to the line
+of code where `assert` or `equals` fails.
 
 Consider to use `equals X Y` instead of `assert (X -eq Y)`. It is easier to
 type, it avoids subtle PowerShell conversions, and its error message shows
@@ -41,8 +41,7 @@ object values and types.
 ----
 #### throw
 
-Use standard PowerShell `throw` in order to throw an exception from task code
-(it is often just an error message).
+Use standard PowerShell `throw` in order to throw an error from task code
 
 ```powershell
     task Example {
@@ -60,21 +59,7 @@ useful, it points to some engine code that calls a task, not the error source.
 
 On the other hand, `Write-Error` can be useful in a function shared between
 tasks if such errors should point to a task which calls a function and causes
-its failure. For example, in case of invalid arguments it is important to know
-where a function is called from. In this case `Write-Error` errors are more
-useful than errors produced by `throw` or `assert`.
-
-```powershell
-    task Example {
-        Test "invalid name"
-    }
-
-    function Test($Name) {
-        if ($Name -NotMatch '^\w+$') {
-            Write-Error "Invalid name." -ErrorAction Stop
-        }
-    }
-```
+its failure.
 
 ---
 ### Build Failure Detection
@@ -106,6 +91,15 @@ and then check the result property `Error`.
         # build succeeded
     }
 ```
+
+If none of the above is used then at least consider to set
+
+```powershell
+    $ErrorActionPreference = 'Stop'
+```
+
+before calling Invoke-Build from a script with some other commands after it.
+Otherwise, on some build failures script may just write errors and continue.
 
 ----
 #### Batch script
