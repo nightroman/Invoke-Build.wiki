@@ -45,7 +45,13 @@ But long and especially multi-line messages result in ugly formatting, especiall
 So, `*Die` is useful not just in public functions called by user code (1).
 Use it in order to make errors neat (2), e.g. errors created by `*Error` or with `*At`.
 
+NB:
+Do not use `*Die` in the main try-block, use just `throw` (or `Write-Error` perhaps?).
+It does not trigger the main `catch`, see [PowerShellTraps/ThrowTerminatingError](https://github.com/nightroman/PowerShellTraps/tree/master/Basic/ThrowTerminatingError).
+Note, it is fine to use `*Die` in advanced functions called from the main try-block, e.g. [#67].
+
 NB: [#67]
+`*Check` and `*Amend` use `*Die` in order to produce cleaner errors.
 
 NB:
 Functions with `*Die` must be advanced.
