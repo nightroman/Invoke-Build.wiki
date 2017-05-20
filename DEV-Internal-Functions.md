@@ -369,10 +369,11 @@ NB:
 At some point replaced `Test-Path -LiteralPath` with `*Path` as well due to paths with `[ ]`.
 Later on replaced with times compared with 1601-01-01, see below.
 
-NB:
-Removed redundant checks for `Exists` on output files.
-It is documented that time of a missing file is 1601-01-01.
-It is enough to compare times because out-of-date is equivalent to missing.
+NB: checks for `Exists` [#69](https://github.com/nightroman/Invoke-Build/issues/69)
+
+    At some point redundant checks for `Exists` on output files were removed.
+    It is documented that time of a missing file is 1601-01-01.
+    v3.3.9 restores checks because Mono/Xamarin is different.
 
 ***
 ### `*Task` processes a task
