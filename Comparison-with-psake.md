@@ -56,8 +56,8 @@ guidelines for manual conversion or adjustments after automatic.
   the build, each task, and each job. Unlike `TaskTearDown`, each `Exit-*` is
   called if its pair `Enter-*` is called, even on failures.
 
-- Invoke-Build allows duplicated tasks, the last added wins. This is debatable
-  but MSBuild allows this and PowerShell allows function redefinition as well.
+- Invoke-Build allows task redefinitions with messages about each case. MSBuild
+  allows target redefinitions and PowerShell allows function redefinitions.
 
 - Configuration files are not used. Custom output of task headers and footers
   is not used, `Enter-Task` and `Exit-Task` may output some data in addition.
@@ -102,5 +102,3 @@ guidelines for manual conversion or adjustments after automatic.
   task `?` returns objects, not text. Output can be formatted as required.
 
 - `Alias` is not used but alias tasks are possible: `task MyAlias MyTaskName`.
-
----
