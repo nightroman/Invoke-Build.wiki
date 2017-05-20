@@ -16,7 +16,7 @@ debug a build script directly. This fails with an error like "The term 'task'
 is not recognized..." but makes breakpoints ready.
 
 Invoke your build scenario in VS Code normally, i.e. type a build command in
-the integrated PowerShell console or use [Invoke-Task-from-VSCode] to invoke
+the integrated PowerShell console or use [[Invoke-Task-from-VSCode]] to invoke
 the current task from the build script in the editor. Make sure you save the
 changes before invoking ([#258]).
 
