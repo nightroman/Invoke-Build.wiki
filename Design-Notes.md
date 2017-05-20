@@ -133,12 +133,10 @@ This is true for the engine code, the script *Invoke-Build.ps1*. The engine is
 feature complete, mostly bugs free, well documented and covered by tests. The
 code was optimized for better performance when the time was right.
 
-Users do not have to look at the engine code in order to know how to use it.
-Invoke-Build is easy to use without learning its code. The documentation is
-provided. Help alone without wiki is larger than the source code.
+Users do not have to look at the engine code in order to learn how to use it.
+The documentation is provided. Help alone is larger than the source code. And
+the wiki makes the documentation almost exhaustive.
 
 Contributors may have to understand the code. The developer design notes are
 provided to make this easier, see the top of this page. If something is not
 clear it will be explained.
-
----
