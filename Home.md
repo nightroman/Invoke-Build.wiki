@@ -26,7 +26,7 @@ Concepts are similar to psake and MSBuild.
 * [[Generate VSCode Tasks]]
 * [[Show Build Trees]]
 * [[Show Build Graph]]
-* [[TabExpansion2]]
+* [[Argument Completers]]
 
 **Appendix**
 
