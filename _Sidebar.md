@@ -15,6 +15,7 @@
 
 **Helpers**
 
+* [[VS Code Tips]]
 * [[Resolve MSBuild]]
 * [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]
