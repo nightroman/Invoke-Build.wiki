@@ -15,8 +15,8 @@ position.
 
 This script may be called directly from the console pane. But it is easier to
 use associated with key shortcuts. For example, in order to invoke it in ISE by
-`[Ctrl+Shift+T]` and in console by `[Ctrl+Shift+B]` add the following lines to
-the ISE profile:
+<kbd>Ctrl+Shift+T</kbd> and in console by <kbd>Ctrl+Shift+B</kbd> add the
+following lines to the ISE profile:
 
 ```powershell
     # Invoke task in ISE by Invoke-Build.ps1

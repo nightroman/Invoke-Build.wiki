@@ -32,11 +32,11 @@ See [[Invoke Task from VSCode]].
 
 Debugging and troubleshooting of build scripts seems to be very easy, even with
 occasional hiccups (development of VS Code and the PowerShell extension is in
-progress). See [[Debugging-Tips]].
+progress). See [[Debugging Tips]].
 
 When the build completes with errors, use the printed task or error information
 in the terminal in order to jump to the point of problems in the editor. Namely,
-point the mouse to a printed file path and <kbd>Ctrl + click</kbd> in order to
+point the mouse to a printed file path and <kbd>Ctrl+Click</kbd> in order to
 follow the link.
 
 You can invoke Invoke-Build in the current session as many times as you need.

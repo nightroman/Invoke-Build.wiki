@@ -8,12 +8,12 @@ environment. But VS Code is quite powerful and easily available.
 
 ### Breakpoints in build scripts
 
-Open your build script in the editor and set the required breakpoints by `F9`.
+Open your build script in the editor and set the required breakpoints by <kbd>F9</kbd>.
 
 Currently, VS Code editor breakpoints are not always synchronised with the
-PowerShell breakpoints. To work around this, hit `F5` as if you are about to
-debug a build script directly. This fails with an error like "The term 'task'
-is not recognized..." but makes breakpoints ready.
+PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
+about to debug a build script directly. This fails with an error like "The term
+'task' is not recognized..." but makes breakpoints ready.
 
 Invoke your build scenario in VS Code normally, i.e. type a build command in
 the integrated PowerShell console or use [[Invoke-Task-from-VSCode]] to invoke
@@ -57,5 +57,3 @@ To break when a variable is read or written
 ```powershell
     Set-PSBreakpoint -Variable MyBuildVariable [-Mode Read | Write | ReadWrite]
 ```
-
-***
