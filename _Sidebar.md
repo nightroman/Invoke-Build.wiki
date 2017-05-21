@@ -1,3 +1,4 @@
+
 * [[Concepts]]
 * [[Script Tutorial]]
 * [[Incremental Tasks]]
@@ -15,7 +16,7 @@
 
 **Helpers**
 
-* [[VS Code Tips]]
+* [[VSCode Tips]]
 * [[Resolve MSBuild]]
 * [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]

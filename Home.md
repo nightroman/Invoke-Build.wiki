@@ -20,7 +20,7 @@ Concepts are similar to psake and MSBuild.
 
 **Helpers**
 
-* [[VS Code Tips]]
+* [[VSCode Tips]]
 * [[Resolve MSBuild]]
 * [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]

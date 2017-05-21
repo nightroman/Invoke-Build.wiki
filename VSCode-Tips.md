@@ -1,5 +1,5 @@
 
-VS Code with the PowerShell extension and Invoke-Build play very well together,
+VSCode with the PowerShell extension and Invoke-Build play very well together,
 especially since the integrated PowerShell console (terminal) was introduced.
 Here are some tips on how to integrate and use the tools.
 
@@ -31,7 +31,7 @@ caret is (or the default if the caret is before all tasks).
 See [[Invoke Task from VSCode]].
 
 Debugging and troubleshooting of build scripts seems to be very easy, even with
-occasional hiccups (development of VS Code and the PowerShell extension is in
+occasional hiccups (development of VSCode and the PowerShell extension is in
 progress). See [[Debugging Tips]].
 
 When the build completes with errors, use the printed task or error information
@@ -44,7 +44,7 @@ Invoke-Build does not change anything in the session itself. When a build
 finishes all used data and functions are gone. Keep in mind though that
 invoked build scripts may change the session.
 
-Finally, it is possible to bind your build script tasks to generated VS Code
+Finally, it is possible to bind your build script tasks to generated VSCode
 tasks. See [[Generate VSCode Tasks]]. It looks like this feature is somewhat
 obsolete and not that useful since the introduction of the integrated
 PowerShell console.

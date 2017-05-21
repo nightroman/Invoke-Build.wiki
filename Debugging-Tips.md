@@ -2,26 +2,26 @@
 [Debug-Error.ps1]: https://www.powershellgallery.com/packages/Debug-Error
 [#258]: https://github.com/PowerShell/PowerShellEditorServices/issues/258
 
-The tips are focused on debugging and troubleshooting in VS Code with the
+The tips are focused on debugging and troubleshooting in VSCode with the
 PowerShell extension. They are not limited to this PowerShell host and
-environment. But VS Code is quite powerful and easily available.
+environment. But VSCode is quite powerful and easily available.
 
 ### Breakpoints in build scripts
 
 Open your build script in the editor and set the required breakpoints by <kbd>F9</kbd>.
 
-Currently, VS Code editor breakpoints are not always synchronised with the
+Currently, VSCode editor breakpoints are not always synchronised with the
 PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
 about to debug a build script directly. This fails with an error like "The term
 'task' is not recognized..." but makes breakpoints ready.
 
-Invoke your build scenario in VS Code normally, i.e. type a build command in
+Invoke your build scenario in VSCode normally, i.e. type a build command in
 the integrated PowerShell console or use [[Invoke-Task-from-VSCode]] to invoke
 the current task from the build script in the editor. Make sure you save the
 changes before invoking ([#258]).
 
 As a result, you break into the debugger when breakpoints are hit during the
-build. Use VS Code debugger as usual, i.e. explore the stack, variables, type
+build. Use VSCode debugger as usual, i.e. explore the stack, variables, type
 commands in the integrated console, and etc.
 
 ### Break on terminating errors
