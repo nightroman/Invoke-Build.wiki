@@ -1,5 +1,5 @@
 
-[Invoke-TaskFromVSCode.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Invoke-TaskFromVSCode.ps1
+[Invoke-TaskFromVSCode.ps1]: https://www.powershellgallery.com/packages/Invoke-TaskFromVSCode
 
 The script [Invoke-TaskFromVSCode.ps1] invokes the current task from the build
 script being edited in VSCode. It is invoked either in the VSCode session or in

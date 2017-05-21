@@ -15,14 +15,13 @@ PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
 about to debug a build script directly. This fails with an error like "The term
 'task' is not recognized..." but makes breakpoints ready.
 
-Invoke your build scenario in VSCode normally, i.e. type a build command in
-the integrated PowerShell console or use [[Invoke-Task-from-VSCode]] to invoke
-the current task from the build script in the editor. Make sure you save the
-changes before invoking ([#258]).
+Invoke your build scenario in VSCode normally, i.e. type a build command in the
+integrated PowerShell console or simply invoke the current task from the build
+script in the editor, see [[Invoke Task from VSCode]].
 
 As a result, you break into the debugger when breakpoints are hit during the
-build. Use VSCode debugger as usual, i.e. explore the stack, variables, type
-commands in the integrated console, and etc.
+build. Use the VSCode debugger as usual, i.e. explore the variables and call
+stack or type commands in the integrated console.
 
 ### Break on terminating errors
 

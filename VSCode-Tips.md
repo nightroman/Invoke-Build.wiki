@@ -17,7 +17,7 @@ more. Namely, in your *Microsoft.VSCode_profile.ps1* set
 To get the path of *Microsoft.VSCode_profile.ps1*, type `$profile` in the terminal.
 
 Thus, normally only `ib` is typed and the task names. Note that task names may
-be completed by <kbd>Tab</kbd> in the terminal. See [[Argument-Completers]].
+be completed by <kbd>Tab</kbd> in the terminal. See [[Argument Completers]].
 
 In order to get information about the available tasks, type
 

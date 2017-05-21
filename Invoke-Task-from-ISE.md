@@ -1,7 +1,7 @@
 
-[Invoke-TaskFromISE.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Invoke-TaskFromISE.ps1
+[Invoke-TaskFromISE.ps1]: https://www.powershellgallery.com/packages/Invoke-TaskFromISE
 
-The script *[Invoke-TaskFromISE.ps1]* invokes the current task from the build
+The script [Invoke-TaskFromISE.ps1] invokes the current task from the build
 script being edited in PowerShell ISE. It is invoked either in ISE or in
 PowerShell console.
 
@@ -35,5 +35,3 @@ To get the ISE profile path, type `$profile` in the console pane:
 
     PS> $profile
     C:\Users\...\Documents\WindowsPowerShell\Microsoft.PowerShellISE_profile.ps1
-
----
