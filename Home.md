@@ -31,6 +31,7 @@ Concepts are similar to psake and MSBuild.
 
 **Appendix**
 
+* [[Build Scripts Guidelines]]
 * [[Comparison with MSBuild]]
 * [[Comparison with psake]]
 * [[Build Scripts in Projects]]
