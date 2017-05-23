@@ -64,7 +64,7 @@ DO
 
 ```powershell
     task MyTask {
-        Set-Location $BuildRoot\packages
+        Set-Location ...
         ...
     }
 ```
@@ -73,7 +73,7 @@ DO NOT
 
 ```powershell
     task MyTask {
-        Push-Location $BuildRoot\packages
+        Push-Location ...
         ...
         Pop-Location
     }
@@ -85,7 +85,7 @@ code should be even more complex then the recommended *DO* version:
 
 ```powershell
     task MyTask {
-        Push-Location $BuildRoot\packages
+        Push-Location ...
         try {
             ...
         }
