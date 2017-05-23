@@ -1,6 +1,6 @@
 
 Here are some guidelines based on exploring public Invoke-Build scripts.
-They are not rules, scripts may work fine even they do not follow them.
+They are not rules, scripts may work fine even if they do not follow.
 But sometimes scripts may be simpler, more effective and flexible.
 
 ***
@@ -81,7 +81,7 @@ DO NOT
 
 Besides, the above code is simplified and not safe. If an error breaks the task
 before `Pop-Location` then the location stack remains not clean. The proper
-code should be even more complex then the recommended *DO* version:
+code should be even more complex than the recommended *DO* version:
 
 ```powershell
     task MyTask {
@@ -100,8 +100,9 @@ code should be even more complex then the recommended *DO* version:
 
 Consider using `throw` instead of `Write-Error` in task code. `throw` results
 in error information pointing to the line with it which is useful for analysis
-and jumping to the source, e.g. from VSCode output. In contrast, `Write-Error`
-errors point to the calling engine code which is useless for troubleshooting.
+and jumping to the source, e.g. from VSCode output with <kbd>Ctrl+Click</kbd>.
+In contrast, `Write-Error` errors point to the calling engine code which is
+useless for troubleshooting.
 
 DO
 
@@ -125,7 +126,7 @@ DO NOT
 
 CAVEAT
 
-In functions called from tasks, `Write-Error` is fine and even preferable if
+In functions called from tasks `Write-Error` is fine and even preferable if
 errors should point to the calling task. Consider using `-ErrorAction Stop`
 to make sure errors are terminating.
 
@@ -134,6 +135,10 @@ to make sure errors are terminating.
 
 Avoid `Write-Host` unless you deliberately target some messages for console
 only and do not need them in the redirected output, e.g. in build log files.
+
+Use `Write-Build` for colored console output which is not lost on redirection.
+For not colored messages from tasks just output text directly or write by
+`Write-Output`.
 
 DO
 
@@ -155,9 +160,11 @@ DO NOT
     }
 ```
 
-If you need colored console output which is not lost when output is redirected
-then use `Write-Build`. For not colored messages from tasks just output text
-directly or write by `Write-Output`.
+CAVEAT
+
+Remember that only tasks and `Enter/Exit-*` blocks may output freely, with or
+without `Write-Build`. Functions with their own returned data cannot. This is
+not about Invoke-Build, this is PowerShell.
 
 ***
 ### Do not overuse -Before and -After
