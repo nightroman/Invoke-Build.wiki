@@ -197,3 +197,86 @@ DO NOT
         ...
     }
 ```
+
+***
+### Redundant hooks in template scripts
+
+A pattern recently emerged in build script templates: predefined extensions
+tasks (hooks). They are defined as empty tasks and a user is supposed to
+add some code to them when needed.
+
+**Template with redundant hooks**
+
+The main task is *Bar*. A user may add code to empty tasks *BeforeBar* and
+*AfterBar*. When *Bar* is invoked user hooks are invoked before and after
+predefined *CoreBar*.
+
+Note that four tasks are defined in order to make *Bar*.
+
+```powershell
+    ### main part, normally not modified by a user
+
+        task Bar BeforeBar, CoreBar, AfterBar
+
+        task CoreBar {
+            # making Bar...
+        }
+
+    ### user part with predefined dummy hooks
+
+        task BeforeBar {}
+        task AfterBar {}
+```
+
+**Template with commented out hooks**
+
+There is a simpler pattern. Instead of dummy *BeforeBar* and *AfterBar* a
+script may provide commented out hooks with parameters `-Before Bar` and
+`-After Bar`.
+
+Note that one task is originally defined instead of four, *Bar*. At the same
+time a user is able to inject hooks, i.e. uncomment and implement provided
+hints.
+
+```powershell
+
+    ### main part, normally not modified by a user
+
+        task Bar {
+            # making Bar...
+        }
+
+    ### user part with commented out hooks
+
+        #task BeforeBar -Before Bar {}
+        #task AfterBar -After Bar {}
+```
+
+**Remarks**
+
+The first example with four tasks still makes some sense if *CoreBar* is
+supposed to be invoked alone in some cases, i.e. as *Bar* without hooks.
+
+The second example with one original task may support this scenario, e.g. a
+hook task may have a condition depending on a build property, so that it is
+invoked or skipped optionally:
+
+```powershell
+    ### main script
+
+        task Bar {
+            # making Bar...
+        }
+
+    ### extensions
+
+        task AfterBar -After Bar -If (...) {
+            # completing Bar...
+        }
+```
+
+Which way is better in such special cases? It is up to an author to choose.
+The second approach looks cleaner. We add extensions only when they are
+needed. If they are not always needed then we add them with conditions.
+And there is no need to provide commented out hints for each task, one
+example is enough. In contrast, the first approach must have dummies.
