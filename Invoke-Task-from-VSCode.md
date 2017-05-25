@@ -2,39 +2,34 @@
 [Invoke-TaskFromVSCode.ps1]: https://www.powershellgallery.com/packages/Invoke-TaskFromVSCode
 
 The script [Invoke-TaskFromVSCode.ps1] invokes the current task from the build
-script being edited in VSCode. It is invoked either in the VSCode session or in
-an external PowerShell console.
+script edited in VSCode. It is invoked either in the session or in an external
+PowerShell console.
 
-The script requires the VSCode PowerShell extension installed.
+The script requires the VSCode PowerShell extension.
 
-The current task is the task at the caret line or above. If none is found
+The current task is the task at the caret or above. If none is found
 then the default task is invoked. Currently the script should be saved
-manually before invoking ([#258](https://github.com/PowerShell/PowerShellEditorServices/issues/258)).
+manually ([#258](https://github.com/PowerShell/PowerShellEditorServices/issues/258)).
 
-In order to register editor commands create or open the VSCode profile:
+Invoke the script directly from the integrated console or register it for
+*PowerShell.ShowAdditionalCommands*. Create or open the VSCode profile:
 
 ```
     C:\Users\...\Documents\WindowsPowerShell\Microsoft.VSCode_profile.ps1
 ```
 
-and add two commands:
+and add commands:
 
 ```powershell
-    Register-EditorCommand -Name IB -DisplayName 'Invoke task' -ScriptBlock {
-        param($Context)
+    Register-EditorCommand -Name IB1 -DisplayName 'Invoke task' -ScriptBlock {
         Invoke-TaskFromVSCode.ps1
     }
 
-    Register-EditorCommand -Name IBConsole -DisplayName 'Invoke task in console' -SuppressOutput -ScriptBlock {
-        param($Context)
+    Register-EditorCommand -Name IB2 -DisplayName 'Invoke task in console' -SuppressOutput -ScriptBlock {
         Invoke-TaskFromVSCode.ps1 -Console
     }
 ```
 
-These commands assume that *Invoke-TaskFromVSCode.ps1* is in the path.
-If this is not the case then specify the full script path.
+Specify the full path if *Invoke-TaskFromVSCode.ps1* is not in the path.
 
-In order to invoke these commands in VSCode, press <kbd>F1</kbd> or
-<kbd>Ctrl+Shift+P</kbd> to open the command palette. Type the characters *addi*
-until you see the item *PowerShell: Show Additional Commands*. Choose the
-command and press <kbd>Enter</kbd>.
+You can add a keyboard shortcut for *PowerShell.ShowAdditionalCommands*.
