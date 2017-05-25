@@ -30,6 +30,10 @@ the helper script *Invoke-TaskFromVSCode.ps1*. The current task is where the
 caret is (or the default if the caret is before all tasks).
 See [[Invoke Task from VSCode]].
 
+In the build script editor, when the caret is at `task` use <kbd>Shift+F12</kbd>
+in order to show the task list, i.e. references to `task` in the code. Navigate
+through tasks by clicks in the list.
+
 Debugging and troubleshooting of build scripts seems to be very easy, even with
 occasional hiccups (development of VSCode and the PowerShell extension is in
 progress). See [[Debugging Tips]].
