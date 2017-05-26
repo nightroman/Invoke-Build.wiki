@@ -49,6 +49,5 @@ finishes all used data and functions are gone. Keep in mind though that
 invoked build scripts may change the session.
 
 Finally, it is possible to bind your build script tasks to generated VSCode
-tasks. See [[Generate VSCode Tasks]]. It looks like this feature is somewhat
-obsolete and not that useful since the introduction of the integrated
-PowerShell console.
+tasks. See [[Generate VSCode Tasks]]. But it looks like this feature is not
+so useful and flexible as running build commands in the integrated console.
