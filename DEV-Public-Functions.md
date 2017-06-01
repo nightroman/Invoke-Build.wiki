@@ -1,5 +1,170 @@
 
 ***
+### The engine state `${*}`
+
+**Build result data**
+
+```
+    All = [System.Collections.Specialized.OrderedDictionary]([System.StringComparer]::OrdinalIgnoreCase)
+```
+
+All tasks provided by the build script.
+
+```
+    Tasks = [System.Collections.Generic.List[object]]@()
+```
+
+Tasks invoked in the build.
+
+```
+    Errors = [System.Collections.Generic.List[object]]@()
+```
+
+Errors collected in the build.
+
+```
+    Warnings = [System.Collections.Generic.List[object]]@()
+```
+
+Warnings collected in the build.
+
+```
+    Redefined = [System.Collections.Generic.List[object]]@()
+```
+
+Redefined and removed from `All` task objects.
+
+```
+    Started = [DateTime]::Now
+```
+
+Build start time.
+
+```
+    Elapsed = $null
+```
+
+Build duration, `[timespan]`.
+
+```
+    Error = $null
+```
+
+Null or the build failure error.
+
+**Private engine state**
+
+```
+    Task = $null
+```
+
+Null or the current task.
+
+```
+    Checkpoint = $PSBoundParameters['Checkpoint']
+    Safe = $PSBoundParameters['Safe']
+    Summary = $PSBoundParameters['Summary']
+```
+
+Build parameters stored for later.
+We remove variables, including parameters, to reduce noise.
+
+```
+    CD = *Path
+```
+
+The original current location to be restored in `finally`.
+
+```
+    DP = New-Object System.Management.Automation.RuntimeDefinedParameterDictionary
+```
+
+Dynamic parameters, i.e. all build script parameters.
+
+```
+    SP = $null
+```
+
+Script parameters, [hashtable].
+These parameters are sent to the dot-sourced build script.
+They are either IB dynamic parameters or restored by `Import-Build` on `-Resume`.
+
+```
+    CP = $null
+```
+
+Checkpoint data imported by `Import-Build`.
+They are used for restoring the build state before task processing.
+
+```
+    P = ...
+```
+
+Null or the parent engine state object.
+Tasks, errors, and warnings from the current state are appended to the parent in `finally`.
+
+```
+    Q = 0
+```
+
+Query mode.
+0: normal build mode.
+True: IB is called with `?` or `??`.
+
+```
+    A = 1
+```
+
+Abort state.
+1: build is aborted.
+0: build has started.
+
+If `B` is 1 in `finally` then the build is aborted before starting tasks.
+`B` is used for just this purpose, to print a distinctive message.
+Why not just `B`? Because we set `B = 2` in `catch` and this info not enough to tell ABORTED or FAILED.
+
+```
+    B = 0
+```
+
+Build state.
+0: build not finished.
+1: build completed.
+2: build failed.
+
+If `B` is 0 we do not print the header and footer.
+
+```
+    EnterBuild = $null
+    ExitBuild = $null
+    EnterTask = $null
+    ExitTask = $null
+    EnterJob = $null
+    ExitJob = $null
+    Export = $null
+    Import = $null
+```
+
+Build event blocks.
+
+***
+### `$BuildRoot`, the special variable
+
+Unlike other build variables, this one is supposed to be set in special cases.
+A user may assign a custom full path and it will be maintained current by the engine.
+
+Why do not we have a special function `Set-BuildRoot`?
+It looks nice: it might resolve the path to full, check for existence, set it current at once.
+
+Yet we think that the current way is simple, flexible, and good enough.
+Changing `$BuildRoot` is a rare and unusual case.
+Users should know what they are doing, so they should do this right,
+i.e. use a valid full path and decide whether to set it current at once or not.
+
+Besides, the function might look confusing like something designed for several calls.
+This is not the case. The build root is either not changed or changed once and for all.
+
+***
 ### `Add-BuildTask` (alias `task`)
 
 v3.3.8

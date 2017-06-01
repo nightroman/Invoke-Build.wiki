@@ -3,25 +3,55 @@
 [#258]: https://github.com/PowerShell/PowerShellEditorServices/issues/258
 
 The tips are focused on debugging and troubleshooting in VSCode with the
-PowerShell extension. They are not limited to this PowerShell host and
-environment. But VSCode is quite powerful and easily available.
+PowerShell extension. VSCode is powerful and easily available. Some tips
+are not VSCode specific.
 
-### Breakpoints in build scripts
+### Build script debugging without launch.json
 
-Open your build script in the editor and set the required breakpoints by <kbd>F9</kbd>.
+Open your build script and set the required breakpoints by <kbd>F9</kbd>.
 
 Currently, VSCode editor breakpoints are not always synchronised with the
 PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
-about to debug a build script directly. This fails with an error like "The term
-'task' is not recognized..." but makes breakpoints ready.
+about to debug the script directly. This fails with an error like *"The term
+'task' is not recognized..."* but makes breakpoints ready.
 
 Invoke your build scenario in VSCode normally, i.e. type a build command in the
-integrated PowerShell console or simply invoke the current task from the build
-script in the editor, see [[Invoke Task from VSCode]].
+integrated PowerShell console or invoke the current task from the build script
+in the editor, see [[Invoke Task from VSCode]].
 
 As a result, you break into the debugger when breakpoints are hit during the
 build. Use the VSCode debugger as usual, i.e. explore the variables and call
 stack or type commands in the integrated console.
+
+### Build script debugging with launch.json
+
+In the DEBUG panel click *Configure / Fix / Open launch.json* and add two entries
+
+```json
+    {
+        "type": "PowerShell",
+        "request": "launch",
+        "name": "Invoke-Build Default Task",
+        "script": "Invoke-Build",
+        "args": [".", "${file}"],
+        "cwd": "${workspaceRoot}"
+    },
+    {
+        "type": "PowerShell",
+        "request": "launch",
+        "name": "Invoke-Build Current Task",
+        "script": "Invoke-TaskFromVSCode",
+        "args": [],
+        "cwd": "${workspaceRoot}"
+    },
+```
+
+The first starts debugging of the current build script with the default task.
+The second starts debugging of the current build script with the current task by [[Invoke Task from VSCode]].
+
+In the DEBUG panel, ensure the current configuration is *"Invoke-Build Default Task"* or *"Invoke-Build Current Task"*.
+Open your build script and set the required breakpoints by <kbd>F9</kbd>.
+Start debugging by <kbd>F5</kbd>.
 
 ### Break on terminating errors
 
