@@ -85,7 +85,7 @@ Dynamic parameters, i.e. all build script parameters.
     SP = $null
 ```
 
-Script parameters, [hashtable].
+Script parameters, `[hashtable]`.
 These parameters are sent to the dot-sourced build script.
 They are either IB dynamic parameters or restored by `Import-Build` on `-Resume`.
 
@@ -117,11 +117,11 @@ True: IB is called with `?` or `??`.
 
 Abort state.
 1: build is aborted.
-0: build has started.
+0: build is started normally.
 
-If `B` is 1 in `finally` then the build is aborted before starting tasks.
-`B` is used for just this purpose, to print a distinctive message.
-Why not just `B`? Because we set `B = 2` in `catch` and this info not enough to tell ABORTED or FAILED.
+If `A` is 1 in `finally` then the build is aborted before tasks.
+It is used just in order to print a distinctive ABORTED message.
+Why not just `B`? Because `B = 2` in `catch` and this alone is not enough to tell ABORTED or FAILED.
 
 ```
     B = 0
@@ -145,7 +145,7 @@ If `B` is 0 we do not print the header and footer.
     Import = $null
 ```
 
-Build event blocks.
+Build user event blocks.
 
 ***
 ### `$BuildRoot`, the special variable
