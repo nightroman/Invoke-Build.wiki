@@ -6,23 +6,6 @@ The tips are focused on debugging and troubleshooting in VSCode with the
 PowerShell extension. VSCode is powerful and easily available. Some tips
 are not VSCode specific.
 
-### Build script debugging without launch.json
-
-Open your build script and set the required breakpoints by <kbd>F9</kbd>.
-
-Currently, VSCode editor breakpoints are not always synchronised with the
-PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
-about to debug the script directly. This fails with an error like *"The term
-'task' is not recognized..."* but makes breakpoints ready.
-
-Invoke your build scenario in VSCode normally, i.e. type a build command in the
-integrated PowerShell console or invoke the current task from the build script
-in the editor, see [[Invoke Task from VSCode]].
-
-As a result, you break into the debugger when breakpoints are hit during the
-build. Use the VSCode debugger as usual, i.e. explore the variables and call
-stack or type commands in the integrated console.
-
 ### Build script debugging with launch.json
 
 In the DEBUG panel click *Configure / Fix / Open launch.json* and add two entries
@@ -52,6 +35,26 @@ The second starts debugging of the current build script with the current task by
 In the DEBUG panel, ensure the current configuration is *"Invoke-Build Default Task"* or *"Invoke-Build Current Task"*.
 Open your build script and set the required breakpoints by <kbd>F9</kbd>.
 Start debugging by <kbd>F5</kbd>.
+
+### Build script debugging without launch.json
+
+Debugging of tasks without *launch.json* is possible as well but with some
+minor hiccups that will be eventually resolved. You should manually save
+changes before debugging and keep breakpoints "in sync".
+
+Open your build script and set the required breakpoints by <kbd>F9</kbd>.
+
+Currently, VSCode editor breakpoints are not always synchronised with the
+PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
+about to debug the script directly. This fails with an error like *"The term
+'task' is not recognized..."* but makes breakpoints ready.
+
+Save changes and then invoke your build scenario in VSCode normally, i.e. type
+a build command in the integrated PowerShell console or invoke the current task
+from the build script in the editor, see [[Invoke Task from VSCode]].
+
+As a result, you break into the debugger when breakpoints are hit during the
+build and the debugger works as usual in this scenario.
 
 ### Break on terminating errors
 

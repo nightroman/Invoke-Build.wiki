@@ -17,14 +17,14 @@ Concepts are similar to psake and MSBuild.
 * [[Using for Test Automation]]
 * [[Dot Sourcing Build Features]]
 * [[Debugging Tips]]
+* [[VSCode Tips]]
 
 **Helpers**
 
-* [[VSCode Tips]]
-* [[Resolve MSBuild]]
-* [[Invoke Task from ISE]]
 * [[Invoke Task from VSCode]]
 * [[Generate VSCode Tasks]]
+* [[Invoke Task from ISE]]
+* [[Resolve MSBuild]]
 * [[Show Build Trees]]
 * [[Show Build Graph]]
 * [[Argument Completers]]
