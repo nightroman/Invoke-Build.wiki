@@ -26,6 +26,7 @@ dot-sourced in a script it makes a task-like environment. Namely, it
     - `equals`
     - `exec`
     - `property`
+    - `requires`
     - `use`
     - `Write-Build`
 

@@ -182,10 +182,10 @@ Errors are processed in several catch blocks
 ````
 
 ***
-### `*IsIB` tells if the current error is internal
+### `*My` tells if the current error is internal
 
-    function *IsIB
-    $_ - current error in the parent catch block
+    function *My
+    $_ - error in the parent scope
 
 It returns true if the current error `$_` is thrown by the engine itself and
 false if the error is external, i.e. thrown by user code.
@@ -373,7 +373,7 @@ NB: checks for `Exists` [#69](https://github.com/nightroman/Invoke-Build/issues/
 
     At some point redundant checks for `Exists` on output files were removed.
     It is documented that time of a missing file is 1601-01-01.
-    v3.3.9 restores checks because Mono/Xamarin is different.
+    v3.3.9 restores checks because Mono is different.
 
 ***
 ### `*Task` processes a task

@@ -94,8 +94,8 @@ guidelines for manual conversion or adjustments after automatic.
 - `ContinueOnError` is not used. A caller of a faulty task decides if its
   failure is safe: `task DependsOnFaulty (job FaultyTask -Safe), ...`
 
-- `RequiredVariables` is not used. Instead, `property` can be used for each
-  variable, in a separate job if it has to be called before referenced tasks.
+- `RequiredVariables` is not used. Instead, commands `requires` and `property`
+  are used where appropriate in a script, task, or function code.
 
 - The documentation comment `# Synopsis: ...` is used instead of `Description`.
   It is easier to compose and read and avoids data irrelevant for builds. Help

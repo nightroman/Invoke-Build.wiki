@@ -7,6 +7,15 @@ It leverages Invoke-Build and it consists of a set of predefined tasks and the
 ability to create custom ones.
 
 ---
+### [PSModuleBuild](https://github.com/zloeber/PSModuleBuild)
+
+A scaffolding framework which can be used to kickstart a generic PowerShell
+module project. It includes the base files and scripts required to perform
+regular build releases, uploading to the powershell gallery, and other such
+fun. All the hard work is done with the excellent invoke-build project engine,
+a rather large set of build tasks for it, and a custom Plaster template.
+
+---
 ### [OneBuild](https://github.com/lholman/OneBuild)
 
 *OneBuild* is a modular set of convention based .NET solution build scripts
@@ -37,12 +46,3 @@ This repo contain an example/template that could be used when adding a build scr
 * We use [Invoke-Build](https://github.com/nightroman/Invoke-Build) as our 'make'.
 * We have a `build\_init.ps1` script that defines the entry points for the PowerShell commands.
 * We use [RedGate.Build](https://github.com/red-gate/RedGate.Build) as a useful library of build-related functions.
-
----
-### [PSModuleBuild](https://github.com/zloeber/PSModuleBuild)
-
-This is more of a scaffolding framework which can be used to kickstart a
-generic PowerShell module project. It includes the base files and scripts
-required to perform regular build releases, uploading to the PowerShell
-gallery, and other such fun. All the hard work is done with the excellent
-*Invoke-Build* project engine and a rather large set of build tasks for it.
