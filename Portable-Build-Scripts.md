@@ -18,6 +18,7 @@ scripts that are currently running. Namely:
 
 * `Invoke-Build` is an alias of the currently running script *Invoke-Build.ps1*;
 * `Invoke-Builds` is an alias of the script *Invoke-Builds.ps1* in the same directory.
+* `Resolve-MSBuild` is an alias of the script *Resolve-MSBuild.ps1* in the same directory.
 
 Thus, nested calls of `Invoke-Build` from tasks invoke *Invoke-Build.ps1* which
 is currently running, e.g. which is kept together with the scripts. Compare:
@@ -26,5 +27,3 @@ calls to *Invoke-Build.ps1*, i.e. with the extension, may fail because either
 
 Only top level commands should invoke builds as *Invoke-Build.ps1* (assuming it
 is in the path) or *FullOrRelativePath\Invoke-Build.ps1* (assuming it is there).
-
----

@@ -52,16 +52,15 @@ guidelines for manual conversion or adjustments after automatic.
   may use tools from several frameworks. Instead, it provides the command `use`
   which helps to create aliases for framework tools.
 
+- Invoke-Build allows task redefinitions with messages about each case. MSBuild
+  allows target redefinitions and PowerShell allows function redefinitions.
+
 - `TaskSetup` and `TaskTearDown` are replaced with `Enter-*` and `Exit-*` for
   the build, each task, and each job. Unlike `TaskTearDown`, each `Exit-*` is
   called if its pair `Enter-*` is called, even on failures.
 
-- Invoke-Build allows task redefinitions with messages about each case. MSBuild
-  allows target redefinitions and PowerShell allows function redefinitions.
-
-- Configuration files are not used. Custom output of task headers and footers
-  is not used, `Enter-Task` and `Exit-Task` may output some data in addition.
-  These features may be implemented on requests explaining their value.
+- Configurations are not used. Custom task headers are defined in build scripts
+  by `Set-BuildHeader`. Blocks `Enter-*` and `Exit-*` may write data as well.
 
 - Invoke-Build takes care of hiding its variables from user code. Otherwise
   exposed variables in some cases affect user code unexpectedly.

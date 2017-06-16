@@ -285,16 +285,6 @@ NB: It is advanced for `*Die`.
 It exports persistent build data to the checkpoint file.
 
 ***
-### `*Synopsis` gets task synopsis
-
-    function *Synopsis($I, $H)
-    $I - InvocationInfo, the task property
-    $H - cache, hashtable(file path -> hashtable(end line number -> comment text))
-
-It is defined in *Invoke-Build.ps1* and duplicated in *Show-BuildTree.ps1*.
-This is not perfect but this is good for the engine simplicity.
-
-***
 ### `*Help` gets task help object
 
     filter *Help($H)

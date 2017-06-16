@@ -1,8 +1,8 @@
 
 Invoke-Build invokes a build script, the default or specified by the parameter
-`File`, with specified tasks and script parameters. The current location is set
-to the build script directory. The script declares its parameters, sets script
-variables, and defines at least one `task`.
+`File`, with specified tasks and script parameters. `$ErrorActionPreference` is
+set to `Stop`, the current location is set to the build script directory. The
+script declares its parameters, sets variables, and defines at least one `task`.
 
 Then Invoke-Build invokes tasks as follows:
 
@@ -43,5 +43,3 @@ function, not a task. This function is called by tasks when needed.
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as safe `(job Task -Safe)` by the
 calling task and all other tasks having a chance to be invoked in this build.
-
----

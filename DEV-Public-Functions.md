@@ -228,6 +228,13 @@ Replaced `$ExecutionContext.SessionState.PSVariable.GetValue($Name)`
 with faster `$PSCmdlet.GetVariableValue($Name)`.
 
 ***
+### `Get-BuildSynopsis` gets task synopsis
+
+- It is used on `ib ?`
+- It is suitable for making more informative task output.
+- *Show-BuildTree.ps1* uses it as well via dot-sourcing IB.
+
+***
 ### `Resolve-MSBuild` (*Resolve-MSBuild.ps1*)
 
 - [#55 Cannot resolve '15.0' with MSBuild version 15](https://github.com/nightroman/Invoke-Build/issues/55)
@@ -325,5 +332,3 @@ The stored warning object properties
     Message = $Message # warning message
     File = $BuildFile  # current build file
     Task = ${*}.Task   # current build task or null
-
-***
