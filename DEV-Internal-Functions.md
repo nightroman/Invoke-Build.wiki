@@ -313,6 +313,15 @@ unwanted order: `Name`, `Synopsis`, `Jobs`.
       On the other hand, with many jobs text would be truncated as well.
 
 ***
+### `*Root` collects root tasks
+
+    function *Root($A)
+    $A - task dictionary
+
+It is used on `Invoke-Build *` in order to filter out tasks with parents and
+return the root task names, to be invoked later. It also calls `*Check`.
+
+***
 ### `*IO` processes task inputs and outputs
 
     function *IO
