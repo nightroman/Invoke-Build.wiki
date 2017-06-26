@@ -29,7 +29,7 @@ Errors collected in the build.
 Warnings collected in the build.
 
 ```
-    Redefined = [System.Collections.Generic.List[object]]@()
+    Redefined = @()
 ```
 
 Redefined task objects removed from `All`.
@@ -143,9 +143,10 @@ If `B` is 0 we do not print the header and footer.
     ExitJob = $null
     Export = $null
     Import = $null
+    Header = {Write-Build 11 "Task $($args[0])"}
 ```
 
-User event blocks.
+Build blocks.
 
 ***
 ### `$BuildRoot`, the special variable

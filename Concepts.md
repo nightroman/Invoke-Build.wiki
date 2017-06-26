@@ -20,7 +20,7 @@ directory.
 
 The current location is always set to the directory of a build script being
 invoked, often the project directory. This is done before invoking any code:
-the script itself, tasks, conditions, events, inputs, outputs, etc.
+the script itself, tasks, conditions, inputs, outputs, blocks, etc.
 
 Due to this convention, tasks dealing with project files simply access them by
 relative paths. External scripts in the same project are also easily invoked by

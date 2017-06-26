@@ -67,7 +67,7 @@ But `*Die` itself must be simple.
     $args - remaining arguments are command arguments
 
 It invokes commands with the current location set to the build root.
-Commands are normally some user code called on various build events.
+Commands are normally some user code called on various build blocks.
 If `$_` is null or `$WhatIf` the command is ignored.
 
 The parameter `$_` is the only extra variable exposed to user code.
@@ -426,10 +426,10 @@ Use case: a task works for some files but it is possible that they do not exist.
 
 **Why `$Task` is constant**
 
-`*Task` creates the variable `$Task`. It is exposed for events and actions, it
-is used by `*Task` itself and other engine functions. Events are dot-sourced in
-`*Task`, so that `$Task` is in the same scope. Thus, user code may change
-`$Task` and break normal processing. That is why `$Task` is made constant.
+`*Task` creates the variable `$Task`. It is exposed to blocks and actions, it
+is used by `*Task` and other engine functions. Some blocks are dot-sourced in
+`*Task`. Thus, user code may change `$Task` and break normal processing. That
+is why `$Task` is made constant.
 
 ***
 

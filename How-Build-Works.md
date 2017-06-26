@@ -31,7 +31,7 @@ change it at the script level once for all their tasks. But it is safer to keep
 it and specify relaxed error actions for some commands.
 
 Before any script code is invoked, i.e. a script itself, task jobs, conditions,
-inputs, outputs, and events, the current location is set to `$BuildRoot` which
+inputs, outputs, and blocks, the current location is set to `$BuildRoot` which
 is by default the build script directory. This is very useful for accessing
 other files by relative paths, including invocation of external scripts.
 
