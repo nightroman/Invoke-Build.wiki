@@ -240,28 +240,9 @@ with faster `$PSCmdlet.GetVariableValue($Name)`.
 
 - [#55 Cannot resolve '15.0' with MSBuild version 15](https://github.com/nightroman/Invoke-Build/issues/55)
 - [#57 Added ability to resolve path to Build Tools installed in non-standard directory](https://github.com/nightroman/Invoke-Build/pull/57)
+- [#77 Wrong MSBUILD selected](https://github.com/nightroman/Invoke-Build/issues/77) Introduced explicit product precedence.
 
 Functions are used for mocks on testing.
-
-**Get-MSBuild15VSSetup**
-
-We get `[0]` index because VSSetup seems to get in this order:
-*Enterprise*, *Professional*, *Community*.
-
-**Get-MSBuild15Guess**
-
-Why we get `[-1]` index.
-The expected order is:
-
-- *BuildTools*
-- *Community*
-- *Enterprise*
-- *Professional*
-
-We are more likely correct giving *BuildTools* and *Community* less precedence.
-
-If *Enterprise* and *Professional* both exist we chose the less suitable, perhaps.
-But this is unlikely an issue. Besides this case is probably rare.
 
 ***
 ### `Use-BuildAlias` (alias `use`)
