@@ -61,6 +61,13 @@ Null or the build failure error.
 Null or the current task.
 
 ```
+    File
+```
+
+Either a build script path or a script block to be invoked.
+Added in 3.6.0, [#78](https://github.com/nightroman/Invoke-Build/issues/78).
+
+```
     Checkpoint = $PSBoundParameters['Checkpoint']
     Safe = $PSBoundParameters['Safe']
     Summary = $PSBoundParameters['Summary']
