@@ -225,6 +225,8 @@ When the task *PackAll* is invoked in the previous example then *Version* is
 referenced twice by the tasks scheduled for the build, at first by *Zip* and
 then by *NuGet*. But in fact it is invoked only when *Zip* calls it.
 
+To invoke something several times, use functions, see [#79](https://github.com/nightroman/Invoke-Build/issues/79).
+
 ---
 ### Build "properties"
 
