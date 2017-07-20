@@ -1,6 +1,6 @@
 
 ***
-### The engine state `${*}`
+### The engine state and build results `${*}`
 
 **Build result data**
 
@@ -33,6 +33,13 @@ Warnings collected in the build.
 ```
 
 Redefined task objects removed from `All`.
+
+```
+    Doubles = @()
+```
+
+Collected potentially always skipped double referenced tasks [#82](https://github.com/nightroman/Invoke-Build/issues/82).
+They are checked when the build starts.
 
 ```
     Started = [DateTime]::Now
