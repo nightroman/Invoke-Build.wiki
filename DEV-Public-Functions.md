@@ -252,11 +252,12 @@ with faster `$PSCmdlet.GetVariableValue($Name)`.
 ***
 ### `Resolve-MSBuild` (*Resolve-MSBuild.ps1*)
 
+Script functions are used in order to mock on testing.
+
 - [#55 Cannot resolve '15.0' with MSBuild version 15](https://github.com/nightroman/Invoke-Build/issues/55)
 - [#57 Added ability to resolve path to Build Tools installed in non-standard directory](https://github.com/nightroman/Invoke-Build/pull/57)
 - [#77 Wrong MSBUILD selected](https://github.com/nightroman/Invoke-Build/issues/77) Introduced explicit product precedence.
-
-Functions are used for mocks on testing.
+- [#84 Resolve MSBuild 15 to ..\amd64\MSBuild.exe on x64](https://github.com/nightroman/Invoke-Build/issues/84)
 
 ***
 ### `Use-BuildAlias` (alias `use`)
