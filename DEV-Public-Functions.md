@@ -258,6 +258,7 @@ Script functions are used in order to mock on testing.
 - [#57 Added ability to resolve path to Build Tools installed in non-standard directory](https://github.com/nightroman/Invoke-Build/pull/57)
 - [#77 Wrong MSBUILD selected](https://github.com/nightroman/Invoke-Build/issues/77) Introduced explicit product precedence.
 - [#84 Resolve MSBuild 15 to ..\amd64\MSBuild.exe on x64](https://github.com/nightroman/Invoke-Build/issues/84)
+- [#85 Add ability to choose which MSBuild architecture to use](https://github.com/nightroman/Invoke-Build/issues/85)
 
 ***
 ### `Use-BuildAlias` (alias `use`)
