@@ -26,10 +26,13 @@ Build output looks like:
     Build succeeded. 1 tasks, 0 errors, 0 warnings 00:00:00.02
 
 ---
-### More real script
+### A more realistic example
 
-This script defines three tasks: *Build* builds a C# project, *Clean* removes
-temporary data, and the task "." invokes *Build* and *Clean*:
+This script defines three tasks:
+
+* *"Build"* builds a C# project
+* *"Clean"* removes temporary data
+* *"`.`"* invokes *Build* and *Clean*
 
 ```powershell
     use 4.0 MSBuild
@@ -48,26 +51,25 @@ temporary data, and the task "." invokes *Build* and *Clean*:
     task . Build, Clean
 ```
 
-Now the command `Invoke-Build` without parameters invokes the default task "."
-because it is defined. It builds the project and cleans after that.
+`Invoke-Build` without parameters runs the default task, "`.`", which builds the project and then cleans up.
 
 Points of interest:
 
-* `use` (alias of `Use-BuildAlias`) is used in order to simplify calls to external tools like MSBuild;
-* `exec` (alias of `Invoke-BuildExec`) is used to call an executable and check its exit code;
-* Tasks *Build* and *Clean* consist of one script job and do not reference other tasks;
-* The task "." references two other tasks and does not have its own script jobs.
-* The task "." is invoked by default.
+* `use` (alias of `Use-BuildAlias`) lets you directly call external tools, like MSBuild in this case
+* `exec` (alias of `Invoke-BuildExec`) runs a command (usually .exe) and stops with error on unsuccessful exit code
+* Tasks *Build* and *Clean* each consist of one script job (their "bodies"), and do not reference other tasks
+* The task "`.`" references two other tasks and does not have its own script job (no "body")
+* The task "`.`" is invoked by default
 * Help comments `# Synopsis: ...`
 
-Any combination of defined tasks can be invoked. For example, there is no such
-a task as *RebuildAll* in the script. But the equivalent action can be invoked:
+You can pass multiple tasks to Invoke-Build, for example:
 
 ```powershell
+    # This explicitly runs both tasks, "Clean" and "Build"
     Invoke-Build Clean, Build
 ```
 
-Help comments are used for task help shown by the special task *?*
+Help comments are shown by the special, built-in task named "`?`":
 
     PS> Invoke-Build ?
 
