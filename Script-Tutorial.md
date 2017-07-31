@@ -1,6 +1,6 @@
 
 ---
-### *Hello World* script
+### *Hello World* example
 
 ```powershell
     task Hello {
@@ -8,18 +8,16 @@
     }
 ```
 
-If the script name is like `*.build.ps1`, e.g. `Hello.build.ps1`, then it is
-the default build file in its directory. In this directory it may be invoked
-simply as
+If you name your script like `*.build.ps1`, e.g. `Hello.build.ps1`, then it can be run by a simple command:
 
 ```powershell
+    # Run from the directory of Hello.build.ps1
     Invoke-Build
 ```
 
-If there is no task specified then the default task is invoked which is the "."
-task if it is defined, otherwise the first added task, *Hello* in this script.
+If no task name is passed, Invoke-Build tries to run the default task, named "`.`". If that is not defined, it runs the first task found, which is `Hello` in the example above.
 
-Build output looks like
+Build output looks like:
 
     Build Hello ...\Hello.build.ps1
     Task /Hello
