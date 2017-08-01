@@ -4,7 +4,7 @@
 
 ```powershell
 task Hello {
-	'Hello, World!'
+    'Hello, World!'
 }
 ```
 
