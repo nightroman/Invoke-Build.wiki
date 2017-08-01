@@ -8,14 +8,17 @@ task Hello {
 }
 ```
 
-If you name your script like `*.build.ps1`, e.g. `Hello.build.ps1`, then it can be run by a simple command:
+If you name your script like `*.build.ps1`, e.g. `Hello.build.ps1`, then it can
+be run by a simple command:
 
 ```powershell
 # Run from the directory of Hello.build.ps1
 Invoke-Build
 ```
 
-If no task name is passed, Invoke-Build tries to run the default task, named "`.`". If that is not defined, it runs the first task found, which is `Hello` in the example above.
+If no task name is passed, Invoke-Build tries to run the default task, named
+"`.`". If that is not defined, it runs the first task found, which is `Hello`
+in the example above.
 
 Build output looks like:
 
