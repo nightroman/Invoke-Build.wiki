@@ -3,16 +3,16 @@
 ### *Hello World* example
 
 ```powershell
-    task Hello {
-        'Hello, World!'
-    }
+task Hello {
+	'Hello, World!'
+}
 ```
 
 If you name your script like `*.build.ps1`, e.g. `Hello.build.ps1`, then it can be run by a simple command:
 
 ```powershell
-    # Run from the directory of Hello.build.ps1
-    Invoke-Build
+# Run from the directory of Hello.build.ps1
+Invoke-Build
 ```
 
 If no task name is passed, Invoke-Build tries to run the default task, named "`.`". If that is not defined, it runs the first task found, which is `Hello` in the example above.
@@ -35,20 +35,20 @@ This script defines three tasks:
 * *"`.`"* invokes *Build* and *Clean*
 
 ```powershell
-    use 4.0 MSBuild
+use 4.0 MSBuild
 
-    # Synopsis: Build the project.
-    task Build {
-        exec { MSBuild Project.csproj /t:Build /p:Configuration=Release }
-    }
+# Synopsis: Build the project.
+task Build {
+    exec { MSBuild Project.csproj /t:Build /p:Configuration=Release }
+}
 
-    # Synopsis: Remove temp files.
-    task Clean {
-        Remove-Item bin, obj -Recurse -Force -ErrorAction 0
-    }
+# Synopsis: Remove temp files.
+task Clean {
+    Remove-Item bin, obj -Recurse -Force -ErrorAction 0
+}
 
-    # Synopsis: Build and clean.
-    task . Build, Clean
+# Synopsis: Build and clean.
+task . Build, Clean
 ```
 
 `Invoke-Build` without parameters runs the default task, "`.`", which builds the project and then cleans up.
@@ -65,8 +65,8 @@ Points of interest:
 You can pass multiple tasks to Invoke-Build, for example:
 
 ```powershell
-    # This explicitly runs both tasks, "Clean" and "Build"
-    Invoke-Build Clean, Build
+# This explicitly runs both tasks, "Clean" and "Build"
+Invoke-Build Clean, Build
 ```
 
 Help comments are shown by the special, built-in task named "`?`":
@@ -93,33 +93,33 @@ invoked after own actions, i.e. continuation tasks.
 Examples of tasks with various jobs:
 
 ```powershell
-    # Dummy task with no jobs
-    task Task1
+# Dummy task with no jobs
+task Task1
 
-    # Alias of another task
-    task Task2 Task1
+# Alias of another task
+task Task2 Task1
 
-    # Combination of tasks
-    task Task3 Task1, Task2
+# Combination of tasks
+task Task3 Task1, Task2
 
-    # Simple action task
-    task Task4 {
-         # action
-    }
+# Simple action task
+task Task4 {
+    # action
+}
 
-    # Typical complex task: referenced task(s) and one own action
-    task Task5 Task1, Task2, {
-         # action after referenced tasks
-    }
+# Typical complex task: referenced task(s) and one own action
+task Task5 Task1, Task2, {
+    # action after referenced tasks
+}
 
-    # Possible complex task: actions and tasks in any required order
-    task Task6 {
-         # action before Task1
-    },
-    Task1, {
-         # action after Task1 and before Task2
-    },
-    Task2, ...
+# Possible complex task: actions and tasks in any required order
+task Task6 {
+    # action before Task1
+},
+Task1, {
+    # action after Task1 and before Task2
+},
+Task2, ...
 ```
 
 ---
@@ -136,15 +136,15 @@ In the previous example the task *Build* builds the *Release* configuration.
 This slightly modified script makes this configurable:
 
 ```powershell
-    param(
-        $Configuration = 'Release'
-    )
+param(
+    $Configuration = 'Release'
+)
 
-    use 4.0 MSBuild
+use 4.0 MSBuild
 
-    task Build {
-        exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
-    }
+task Build {
+    exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
+}
 ```
 
 The command `Invoke-Build Build` still builds the *Release* configuration due
@@ -152,7 +152,7 @@ to the script parameter's default value, but it is now possible to specify and
 build *Debug* as well:
 
 ```powershell
-    Invoke-Build Build -Configuration Debug
+Invoke-Build Build -Configuration Debug
 ```
 
 Yes, it's really that simple. Script parameters are specified to `Invoke-Build`,
@@ -173,13 +173,13 @@ to all tasks, including tasks defined before the variable. This is because tasks
 invoked after the whole script is evaluated:
 
 ```powershell
-    $Tests = 'SmokeTests.build.ps1', 'MoreTests.build.ps1'
+$Tests = 'SmokeTests.build.ps1', 'MoreTests.build.ps1'
 
-    task Test {
-        foreach($_ in $Tests) {
-            Invoke-Build * $_
-        }
+task Test {
+    foreach($_ in $Tests) {
+        Invoke-Build * $_
     }
+}
 ```
 
 **Note:** The special task `*` used in this example invokes all tasks starting
@@ -200,19 +200,19 @@ this task before their own scripts. Thus, these tasks can reference the
 script variable `$Version` and use it for package names:
 
 ```powershell
-    task Version {
-        $script:Version = (Get-Item Project.dll).VersionInfo.FileVersion
-    }
+task Version {
+    $script:Version = (Get-Item Project.dll).VersionInfo.FileVersion
+}
 
-    task Zip Version, {
-        exec { & 7za a Project.$Version.zip Project.dll }
-    }
+task Zip Version, {
+    exec { & 7za a Project.$Version.zip Project.dll }
+}
 
-    task NuGet Version, {
-        exec { NuGet pack Project.nuspec -Version $Version }
-    }
+task NuGet Version, {
+    exec { NuGet pack Project.nuspec -Version $Version }
+}
 
-    task PackAll Zip, NuGet
+task PackAll Zip, NuGet
 ```
 
 ---
@@ -246,14 +246,14 @@ property is not found. But `(property Configuration Release)` does not fail, it
 uses the default value *Release*.
 
 ```powershell
-    param(
-        $DevModuleDir = (property DevModuleDir),
-        $Configuration = (property Configuration Release)
-    )
+param(
+    $DevModuleDir = (property DevModuleDir),
+    $Configuration = (property Configuration Release)
+)
 
-    task Install {
-        Copy-Item Bin/$Configuration/MyModule.dll $DevModuleDir/MyModule
-    }
+task Install {
+    Copy-Item Bin/$Configuration/MyModule.dll $DevModuleDir/MyModule
+}
 ```
 
 **Caution**
@@ -275,18 +275,18 @@ In the following example the task *MakeHelp* is invoked only if the current
 configuration is *Release*:
 
 ```powershell
-    param(
-        $Configuration = 'Release'
-    )
+param(
+    $Configuration = 'Release'
+)
 
-    task MakeHelp -If ($Configuration -eq 'Release') {
-        ...
-    }
+task MakeHelp -If ($Configuration -eq 'Release') {
+    ...
+}
 
-    task Build {
-        ...
-    },
-    MakeHelp
+task Build {
+    ...
+},
+MakeHelp
 ```
 
 Note that the task *MakeHelp* is still defined even if its condition is not
@@ -296,9 +296,9 @@ If the variable `$Configuration` is supposed to change during the build and the
 task depends on its current value then a script block should be used instead:
 
 ```powershell
-    task MakeHelp -If {$Configuration -eq 'Release'} {
-        ...
-    }
+task MakeHelp -If {$Configuration -eq 'Release'} {
+    ...
+}
 ```
 
 If a condition is a script block and a task is called more than once then it is
@@ -319,21 +319,21 @@ because the whole build stops on failures.
 In this example *Task2* calls *Task1* safe and then analyses its errors:
 
 ```powershell
-    task Task1 {
-        # code with potential failures
+task Task1 {
+    # code with potential failures
+    ...
+}
+
+task Task2 (job Task1 -Safe), {
+    if (error Task1) {
+        # Task1 failed
         ...
     }
-
-    task Task2 (job Task1 -Safe), {
-        if (error Task1) {
-            # Task1 failed
-            ...
-        }
-        else {
-            # Task1 succeeded
-            ...
-        }
+    else {
+        # Task1 succeeded
+        ...
     }
+}
 ```
 
 ---
@@ -344,24 +344,24 @@ jobs in special cases, for example if a build script is imported (dot-sourced)
 and its direct changes are not suitable.
 
 ```powershell
-    task Build {
-        # original Build code
-    }
+task Build {
+    # original Build code
+}
 
-    task BeforeBuild -Before Build {
-        # when Build is called this code is invoked before it
-    }
+task BeforeBuild -Before Build {
+    # when Build is called this code is invoked before it
+}
 
-    task AfterBuild -After Build {
-        # when Build is called this code is invoked after it
-    }
+task AfterBuild -After Build {
+    # when Build is called this code is invoked after it
+}
 ```
 
 When the build engine preprocesses tasks the task *Build* is transformed into a
 task which is equivalent to this:
 
 ```powershell
-    task Build BeforeBuild, <original task jobs>, AfterBuild
+task Build BeforeBuild, <original task jobs>, AfterBuild
 ```
 
 ---
