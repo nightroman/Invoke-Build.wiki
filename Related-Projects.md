@@ -7,13 +7,13 @@ It leverages Invoke-Build and it consists of a set of predefined tasks and the
 ability to create custom ones.
 
 ---
-### [PSModuleBuild](https://github.com/zloeber/PSModuleBuild)
+### [ModuleBuild](https://github.com/zloeber/ModuleBuild)
 
 A scaffolding framework which can be used to kickstart a generic PowerShell
-module project. It includes the base files and scripts required to perform
-regular build releases, uploading to the powershell gallery, and other such
-fun. All the hard work is done with the excellent invoke-build project engine,
-a rather large set of build tasks for it, and a custom Plaster template.
+module project with an Invoke-Build backend for regular deployments and other
+automated tasks. This project helps make everything about starting,
+documenting, building, and eventually releasing your module to the PSGallery a
+breeze.
 
 ---
 ### [OneBuild](https://github.com/lholman/OneBuild)
