@@ -79,12 +79,12 @@ written in PowerShell, relying on *Invoke-Build* for task automation. See
 [OneBuild](https://github.com/lholman/OneBuild) for more details.
 
 ---
-### PowerShellTraps does not build
+### PowerShellTraps
 
 [PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
 
 This project is a collection of PowerShell issues described by markdown files,
-demo scripts, and test scripts. There is nothing to build here. The build
+demo scripts, and test scripts. There is nothing to "build" here. The build
 script is for testing, generating the index, and other routine tasks.
 
 ---
@@ -140,3 +140,8 @@ Some red-gate projects use Invoke-Build scripts:
 - It uses `dotnet` and `npm`.
 
 ---
+### PSScriptAnalyzer
+
+[PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/development/.build.ps1)
+
+PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
