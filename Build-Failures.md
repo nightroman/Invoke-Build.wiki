@@ -117,7 +117,7 @@ are for failures.
 
     :fail
     echo Build FAILED.
-    exit /b 1
+    exit /b %ERRORLEVEL%
 ```
 
 ----
