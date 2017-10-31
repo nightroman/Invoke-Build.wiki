@@ -166,17 +166,15 @@ Build blocks.
 ### `$BuildRoot`, the special variable
 
 Unlike other build variables, this one is supposed to be set in special cases.
-A user may assign a custom full path and it will be maintained current by the engine.
+A user may assign a custom path and it will be maintained current by the engine.
 
-Why do not we have a special function `Set-BuildRoot`?
-It looks nice: it might resolve the path to full, check for existence, set it current at once.
+Q: Why do not we have a special function `Set-BuildRoot`?
+Pros: it might resolve the path to full, check for existence, set it current at once.
 
-Because the current way is simple, flexible, and good enough.
-Changing `$BuildRoot` is a rare and unusual case.
-Users should know what they are doing, so they should do this right,
-i.e. use a valid full path and decide whether to set it current at once or not.
+A: Because the current way is simple, flexible, and good enough even in older versions)
+But v3.7.2 normalizes, tests, and makes `$BuildRoot` constant after loading tasks (#95).
 
-Also, the function would look confusing like something designed for several calls.
+Also, the function may look confusing like something designed for several calls.
 This is not the case. The build root is either not changed or changed just once.
 
 ***

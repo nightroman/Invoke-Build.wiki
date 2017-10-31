@@ -8,7 +8,7 @@ But sometimes scripts may be simpler, more effective and flexible.
 
 Use the predefined variable `$BuildRoot`. Avoid similar variables, especially
 newly created. By default `$BuildRoot` is the build script directory but this
-is configurable.
+is configurable, scripts can change it once on loading.
 
 DO
 
@@ -35,7 +35,7 @@ current by the engine.
 DO
 
 ```powershell
-    $BuildRoot = <full directory path>
+    $BuildRoot = ...
 
     task MyTask {
         Invoke-Something
@@ -45,7 +45,7 @@ DO
 DO NOT
 
 ```powershell
-    $MyBuildDirectory = <full directory path>
+    $MyBuildDirectory = ...
 
     task MyTask {
         Set-Location $MyBuildDirectory

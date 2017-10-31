@@ -2,7 +2,7 @@
 The following variable names are reserved by the build engine: `$WhatIf`,
 `$BuildRoot`, `$BuildFile`, `$BuildTask`, `$Task`, and variables `${*...}`.
 Scripts should not create such variables (including script parameters) and
-should not change existing, except `$BuildRoot` in some special cases.
+should not change existing, except `$BuildRoot` in special cases.
 
 The special variable `$_` can be defined by the engine and visible. Scripts and
 tasks can use it as their own, that is assign at first and then use. They must
@@ -24,7 +24,7 @@ because they are not invoked when `WhatIf` is true.
 ### $BuildRoot
 
 By default it is the full path of the build script directory. Build scripts are
-allowed to alter it in special cases, for example:
+allowed to alter it on loading in special cases. For example:
 
 * It is not suitable to keep a build script in a directory where it works.
 * A build script is designed to work for several or variable directories.
@@ -37,7 +37,7 @@ Example:
         $BuildRoot = $BuildRoot
     )
 
-    # Alter the build root. Make sure it is the full path.
+    # Alter the build root.
     if (<something>) {
         $BuildRoot = ...
     }
@@ -46,6 +46,26 @@ Example:
     # either the default, or set by the parameter, or the altered.
 
     task ...
+```
+
+It is fine to specify a path relative to the current location, the original or
+changed by the script. Immediately after loading, `$BuildRoot` is resolved to
+the full path with respect to the current location, tested, and made constant.
+The latter means that `$BuildRoot` cannot be changed during the build, i.e.
+from tasks of other build blocks.
+
+Example:
+
+```powershell
+    # change the location to the parent directory and adjust the build root
+    Set-Location ..
+    $BuildRoot = '.'
+
+    # tasks work with the new root resolved to full and maintained current
+    task ShowRoot {
+        $BuildRoot
+        Get-Location
+    }
 ```
 
 ---
