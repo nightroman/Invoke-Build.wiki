@@ -43,3 +43,16 @@ function, not a task. This function is called by tasks when needed.
 If a task throws an exception or writes a terminating error then the whole
 build fails unless the task is referenced as safe `(job Task -Safe)` by the
 calling task and all other tasks having a chance to be invoked in this build.
+
+In addition to tasks, build scripts may define special script blocks which
+are invoked as described below:
+
+- `Enter-Build {}` - before all tasks
+- `Exit-Build {}` - after all tasks
+- `Enter-BuildTask {}` - before each task
+- `Exit-BuildTask {}` - after each task
+- `Enter-BuildJob {}` - before each task action
+- `Exit-BuildJob {}` - after each task action
+- `Export-Build {}` - on saving persistent build checkpoints
+- `Import-Build {param($data)}` - once on resuming persistent builds
+- `Set-BuildHeader {param($path)}` - on writing task headers
