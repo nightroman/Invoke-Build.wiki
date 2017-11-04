@@ -122,26 +122,36 @@ Some red-gate projects use Invoke-Build scripts:
 - [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
 
 ---
-### PowerShellEditorServices (common functionality across multiple editors)
-
-[PowerShell/PowerShellEditorServices/PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
-
----
-### vscode-powershell (PowerShell for Visual Studio Code)
+### PowerShell/vscode-powershell
 
 [PowerShell/vscode-powershell/vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/develop/vscode-powershell.build.ps1)
 
+PowerShell extension for Visual Studio Code.
+
 ---
-### Project Phosphor
+### PowerShell/PowerShellEditorServices
+
+[PowerShell/PowerShellEditorServices/PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
+
+Common functionality across multiple editors.
+
+---
+### PowerShell/Phosphor
 
 [PowerShell/Phosphor/Phosphor.build.ps1](https://github.com/PowerShell/Phosphor/blob/master/Phosphor.build.ps1)
 
-- It is cross-platform.
-- It uses `dotnet` and `npm`.
+PowerShell module designed for generating user interfaces from PowerShell modules.
 
 ---
-### PSScriptAnalyzer
+### PowerShell/PSScriptAnalyzer
 
 [PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/development/.build.ps1)
 
 PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
+
+---
+### PowerShell/Polaris
+
+[PowerShell/Polaris/Polaris.build.ps1](https://github.com/PowerShell/Polaris/blob/master/Polaris.build.ps1)
+
+A cross-platform, minimalist web framework for PowerShell Core 6.
