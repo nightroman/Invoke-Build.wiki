@@ -16,32 +16,13 @@ example input is a set of *.cs* files and the output is an assembly file
 Here is an incremental task template:
 
 ```powershell
-    task Name -Inputs ... -Outputs ... [-Jobs] {
-        ...
-    }
+task Name -Inputs ... -Outputs ... [-Jobs] {
+    ...
+}
 ```
 
 It normally defines at least these three pieces: the inputs and outputs
 expressions and the script that produces the output files from the input.
-
-Inputs and outputs are often not really short expressions or even one-liners.
-If this is the case then use an intermediate hashtable which defines task
-parameters and the parameter splatting technique on the task definition:
-
-```powershell
-    $param = @{
-        Inputs = {
-            ...
-        }
-        Outputs = {
-            ...
-        }
-    }
-
-    task Name @param {
-        ...
-    }
-```
 
 ---
 ### The inputs
@@ -50,13 +31,13 @@ It is a list of input file items or paths or a script block which gets them.
 For example, for all *.cs* files in the build directory it can be:
 
 ```powershell
-    task ... -Inputs (Get-Item *.cs) -Outputs ...
+task ... -Inputs (Get-Item *.cs) -Outputs ...
 ```
 
 or almost the same with a script block:
 
 ```powershell
-    task ... -Inputs {Get-Item *.cs} -Outputs ...
+task ... -Inputs {Get-Item *.cs} -Outputs ...
 ```
 
 The main difference between the first and the second is that the first input is
@@ -67,7 +48,7 @@ the first form catches potential issues earlier, before any task is invoked.
 A fixed list of known absolute or relative file paths will do as well:
 
 ```powershell
-    task ... -Inputs Class.cs, AssemblyInfo.cs -Outputs ...
+task ... -Inputs Class.cs, AssemblyInfo.cs -Outputs ...
 ```
 
 The inputs are finally resolved by the engine into the full paths represented
@@ -85,7 +66,7 @@ the engine compares timestamps. If the minimum of outputs is less than the
 maximum of inputs then the task scripts are invoked.
 
 ```powershell
-    task ... -Inputs ... -Outputs Library.dll
+task ... -Inputs ... -Outputs Library.dll
 ```
 
 ---
@@ -97,9 +78,9 @@ and the `$Outputs` (exactly as it was defined or returned by a script block).
 Scripts can but do not have to use them, like in this example:
 
 ```powershell
-    {
-        exec { csc /optimize /target:library /out:Library.dll *.cs }
-    }
+{
+    exec { csc /optimize /target:library /out:Library.dll *.cs }
+}
 ```
 
 ---
@@ -108,28 +89,61 @@ Scripts can but do not have to use them, like in this example:
 Here is the build script with an incremental task combined from the pieces above:
 
 ```powershell
-    # Use the .NET 4.0 compiler
-    use 4.0 csc
+# Use the .NET 4.0 compiler
+use 4.0 csc
 
-    # Build the Library.dll if it is missing or out-of-date
-    task Build -Inputs { Get-Item *.cs } -Outputs Library.dll {
-        exec { csc /optimize /target:library /out:Library.dll *.cs }
-    }
+# Build the Library.dll if it is missing or out-of-date
+task Build -Inputs { Get-Item *.cs } -Outputs Library.dll {
+    exec { csc /optimize /target:library /out:Library.dll *.cs }
+}
 ```
 
 ---
-### More examples
+### Composing tasks
 
-The build scripts of
-[Mdbc](https://github.com/nightroman/Mdbc/blob/master/.build.ps1) and
-[SplitPipeline](https://github.com/nightroman/SplitPipeline/blob/master/.build.ps1).
-The task *Meta* generates the module manifest and assembly info only when
-*Release-Notes.md* changes. Normally it means that a new version is added. It
-is extracted from the file and used for updated module and assembly files.
+Inputs and outputs are often not trivial script blocks. If this is the case
+then use a hashtable which defines task parameters and splatting in the task:
 
-The build script of
-[PowerShellFar](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/PowerShellFar.build.ps1).
-The task *BuildPowerShellFarHelp* makes a PowerShell help file (XML) only when
-it is out-of-date with respect to its specified inputs.
+```powershell
+# Define complex parameters as a hashtable before a task.
+$param = @{
+    Inputs = {
+        ...
+    }
+    Outputs = {
+        ...
+    }
+}
 
----
+# Use the hashtable as task parameters (all or some).
+task Name @param {
+    ...
+}
+```
+
+Alternatively, define the following helper function and use it for complex
+tasks with all parameters except `Name` defined in the inline hashtable:
+
+```powershell
+# Helper for tasks with complex parameters composed as hashtables
+function taskx($Name, $Param) {task $Name @Param -Source $MyInvocation}
+
+# Synopsis: Complex task with parameters as a hashtable.
+taskx MakeDocs @{
+    Inputs = {
+        Get-Item *.md
+    }
+    Outputs = {
+        Get-Item *.htm
+    }
+    Partial = $true
+    Jobs = 'Task1', {
+        #...
+    }
+}
+
+# Synopsis: Simple task with usual parameters.
+task Task1 {
+    #...
+}
+```

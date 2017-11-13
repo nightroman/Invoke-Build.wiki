@@ -75,7 +75,6 @@ Either a build script path or a script block to be invoked.
 Added in 3.6.0, [#78](https://github.com/nightroman/Invoke-Build/issues/78).
 
 ```
-    Checkpoint = $PSBoundParameters['Checkpoint']
     Safe = $PSBoundParameters['Safe']
     Summary = $PSBoundParameters['Summary']
 ```
@@ -96,19 +95,12 @@ The original current location restored in `finally`.
 Dynamic parameters, i.e. all build script parameters.
 
 ```
-    SP = $null
+    SP = ${}
 ```
 
 Script parameters, `[hashtable]`.
 These parameters are sent to the dot-sourced build script.
-They are specified on invoking the build or restored by `Import-Build` on `-Resume`.
-
-```
-    CP = $null
-```
-
-Checkpoint data imported by `Import-Build`.
-They are used on resuming persistent builds for restoring the state before task processing.
+They are specified on invoking the build and used for storing checkpoints by `Build-Checkpoint`.
 
 ```
     P = ...
@@ -116,14 +108,6 @@ They are used on resuming persistent builds for restoring the state before task 
 
 Null or the parent engine state object.
 Tasks, errors, and warnings from the current state are appended to the parent in `finally`.
-
-```
-    Q = 0
-```
-
-Query mode.
-0: normal build mode.
-True: IB is called with `?` or `??`.
 
 ```
     A = 1
@@ -149,6 +133,20 @@ Build state.
 If `B` is 0 we do not print the header and footer.
 
 ```
+    Q = 0
+```
+
+Query mode.
+0: normal build mode.
+True: IB is called with `?` or `??`.
+
+```
+    H = @{}
+```
+
+Help synopsis cache used by `Get-BuildSynopsis`.
+
+```
     EnterBuild = $null
     ExitBuild = $null
     EnterTask = $null
@@ -162,6 +160,22 @@ If `B` is 0 we do not print the header and footer.
 
 Build blocks.
 
+```
+    Data = @{}
+```
+
+External data set by `Set-BuildData`.
+Used by `Build-Checkpoint` ("Checkpoint.Export", "Checkpoint.Import").
+
+```
+    XBuild = $null
+    XTask = $null
+```
+
+External hooks injected via the parameter `Result`.
+`XBuild` is called after `Enter-Build` before invoking tasks.
+`XTask` is called on invoking each task before evaluating their `If`.
+
 ***
 ### `$BuildRoot`, the special variable
 
@@ -169,10 +183,10 @@ Unlike other build variables, this one is supposed to be set in special cases.
 A user may assign a custom path and it will be maintained current by the engine.
 
 Q: Why do not we have a special function `Set-BuildRoot`?
-Pros: it might resolve the path to full, check for existence, set it current at once.
+It might resolve the path to full, check for existence, set it current at once.
 
-A: Because the current way is simple, flexible, and good enough even in older versions)
-But v3.7.2 normalizes, tests, and makes `$BuildRoot` constant after loading tasks (#95).
+A: Because the current way is simple, flexible, and good enough even in older versions.
+And v3.7.2 normalizes, tests, and makes `$BuildRoot` constant after loading tasks (#95).
 
 Also, the function may look confusing like something designed for several calls.
 This is not the case. The build root is either not changed or changed just once.

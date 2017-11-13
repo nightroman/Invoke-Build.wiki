@@ -29,9 +29,9 @@ guidelines for manual conversion or adjustments after automatic.
   inputs processed or skipped depending on their timestamps compared with
   outputs.
 
-- Several build scripts can be invoked in parallel, for example by the utility
-  *Invoke-Builds.ps1*. The engine is prepared to work in hosts like *Default
-  Host* (new runspaces) or *ServerRemoteHost* (background jobs).
+- Several build scripts can be invoked in parallel in the same process by
+  *Build-Parallel*. The engine is prepared to work in hosts like *Default
+  Host* (runspaces) or *ServerRemoteHost* (jobs).
 
 - Invoke-Build supports persistent builds for long running or interactive
   processes with expected interruptions. Such builds may be resumed at a

@@ -99,21 +99,20 @@ should be invoked anyway. That is why *Test* uses a safe reference to *Help*.
 ---
 ### Removed parameters
 
-Why do some commands like *Invoke-Build* and *Invoke-BuildExec* copy their
-parameters to private variables and remove parameter variables after that?
+Why do some commands copy their parameters to private variables and remove
+parameter variables after that?
 
 This is done in order to hide the engine presence from a user code as much as
 possible, as if this code is invoked directly in PowerShell, not by the engine.
+Not removed parameters of engine commands would be exposed to scripts with some
+adverse effects.
 
-Not removed parameters of *Invoke-Build* and other build functions would be
-exposed to a user code with adverse effects.
+For example the parameter *Result* would hide an existing parent scope variable
+*Result* which is supposed to be used in a build script.
 
-For example the parameter *Checkpoint* would hide a parent scope variable
-*Checkpoint* which is supposed to be used in a build script.
-
-Or a user task may use its own local variable *Checkpoint*. If by mistake or
-not it is used uninitialised then the value of not removed parameter
-*Checkpoint* would be used unintentionally.
+Or a user task may use its own local variable *Result*. If by mistake or not it
+is used uninitialised then the value of not removed parameter *Result* would be
+used unintentionally.
 
 ---
 ### Weird internal names

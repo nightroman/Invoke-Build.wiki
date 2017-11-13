@@ -162,7 +162,7 @@ Yes, it's really that simple. Script parameters are specified to `Invoke-Build`,
 thanks to its dynamic parameters propagated from the build script.
 
 Note that build scripts cannot use parameters reserved for the engine:
-`Task`, `File`, `Result`, `Safe`, `Summary`, `Checkpoint`, `Resume`, `WhatIf`.
+`Task`, `File`, `Result`, `Safe`, `Summary`, `WhatIf`.
 
 ---
 ### Script variables for tasks

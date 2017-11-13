@@ -11,9 +11,9 @@ there are referenced tasks then they are invoked in any case.
 Here is a partial incremental task template:
 
 ```powershell
-    task Name -Partial -Inputs ... -Outputs ... [-Jobs] {process{
-        ...
-    }}
+task Name -Partial -Inputs ... -Outputs ... [-Jobs] {process{
+    ...
+}}
 ```
 
 It uses the switch `Partial`, defines the inputs and outputs expressions and
@@ -26,20 +26,20 @@ It is a list of input file items or paths or a script block which gets them.
 For example, for all markdown files in the build directory it can be:
 
 ```powershell
-    task ... -Inputs (Get-Item *.md, *.markdown)
+task ... -Inputs (Get-Item *.md, *.markdown)
 ```
 
 Or with invocation performed when the task is invoked, e.g. if some of markdown
 files may be updated during the build (note `{...}` instead of `(...)`):
 
 ```powershell
-    task ... -Inputs {Get-Item *.md, *.markdown}
+task ... -Inputs {Get-Item *.md, *.markdown}
 ```
 
 A fixed list of known absolute or relative file paths will do as well:
 
 ```powershell
-    task ... -Inputs README.md, Release-Notes.md
+task ... -Inputs README.md, Release-Notes.md
 ```
 
 The inputs are finally resolved by the engine into the full paths piped to the
@@ -58,7 +58,7 @@ it. Its goal is to transform each input path into its output pair. For example,
 on converting markdown files to HTML files it might be:
 
 ```powershell
-    task ... -Outputs {process{[System.IO.Path]::ChangeExtension($_, 'htm')}}
+task ... -Outputs {process{[System.IO.Path]::ChangeExtension($_, 'htm')}}
 ```
 
 Note use of the `process` block. It is called for every input path represented
@@ -68,7 +68,7 @@ outputs the corresponding output path.
 A list of known file names will do as well:
 
 ```powershell
-    task ... -Outputs README.htm, Release-Notes.htm
+task ... -Outputs README.htm, Release-Notes.htm
 ```
 
 ---
@@ -84,9 +84,9 @@ and `$2` respectively. The script processes the input file `$_` and creates or
 updates the output file `$2`:
 
 ```powershell
-    {process{
-        # process the file $_ and output results to the file $2
-    }}
+{process{
+    # process the file $_ and output results to the file $2
+}}
 ```
 
 The script may also have the `begin` and `end` blocks called once before and
@@ -95,17 +95,17 @@ after the `process` iterations. They can use the automatic variables `$Inputs`
 or returned by a script block):
 
 ```powershell
-    {
-        begin {
-            # load assemblies, import modules, dot-source scripts, etc.
-        }
-        process {
-            # process the file $_ and output results to the file $2
-        }
-        end {
-            # clean-up
-        }
+{
+    begin {
+        # load assemblies, import modules, dot-source scripts, etc.
     }
+    process {
+        # process the file $_ and output results to the file $2
+    }
+    end {
+        # clean-up
+    }
+}
 ```
 
 Note: in PowerShell if a script block is just code with no `begin`, `process`,
@@ -114,33 +114,34 @@ task can be defined in this way but the code has to deal with entire `$Inputs`
 and `$Outputs` instead of `$_` and `$2`.
 
 ```powershell
-    {
-        # convert all $Inputs files into $Outputs files
-    }
+{
+    # convert all $Inputs files into $Outputs files
+}
 ```
 
 ---
 ### Full example of converting changed markdown files
 
 ```powershell
-    # Task IO parameters
-    $ConvertMarkdown = @{
-        Inputs = {
-            Get-Item *.md, *.markdown
-        }
-        Outputs = {process{
-            [System.IO.Path]::ChangeExtension($_, 'htm')
-        }}
+# Task IO parameters
+$ConvertMarkdown = @{
+    Inputs = {
+        Get-Item *.md, *.markdown
     }
-
-    # Synopsis: Converts *.md and *.markdown files to *.htm
-    task ConvertMarkdown @ConvertMarkdown -Partial {process{
-        exec { pandoc.exe $_ --standalone --from=markdown_strict "--output=$2" }
+    Outputs = {process{
+        [System.IO.Path]::ChangeExtension($_, 'htm')
     }}
+}
+
+# Synopsis: Converts *.md and *.markdown files to *.htm
+task ConvertMarkdown @ConvertMarkdown -Partial {process{
+    exec { pandoc.exe $_ --standalone --from=markdown_strict "--output=$2" }
+}}
 ```
 
 The parameter splatting `@ConvertMarkdown` is used in order to make the code
 easier to compose and read. It is possible to specify `-Inputs {...} -Outputs
 {...}` directly on the task definition, it is up to a developer.
 
----
+See also "Composing tasks" in [[Incremental Tasks]] for the helper one-liner
+for composing complex tasks like the above using the inline hashtable syntax.
