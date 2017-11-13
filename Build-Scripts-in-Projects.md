@@ -1,8 +1,8 @@
 
-**NOTE** Consider to name build scripts like `some-project-name.build.ps1`,
-not `.build.ps1`. The latter is historically used in some mentioned projects
-and was fine for Windows. But PowerShell 6.0 is going to be cross-platform.
-On `*nix` systems `.build.ps1` files are hidden from `ls` by default.
+**NOTE** Consider naming build scripts like `ProjectName.build.ps1` instead of
+`.build.ps1`. The latter was historically used in some projects and was fine
+for Windows. PowerShell 6.0 is cross-platform and on `*nix` systems `.*` files
+are hidden from `ls` by default.
 
 ---
 ### Invoke-Build, Helps (PowerShell scripts)
@@ -111,7 +111,6 @@ explicitly on task dispatching.
             * [FarNet.Settings/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Settings/.build.ps1)
             * Other projects with trivial build scripts ...
 
-
 ---
 ### red-gate build scripts
 
@@ -155,3 +154,10 @@ PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scr
 [PowerShell/Polaris/Polaris.build.ps1](https://github.com/PowerShell/Polaris/blob/master/Polaris.build.ps1)
 
 A cross-platform, minimalist web framework for PowerShell Core 6.
+
+---
+### PSCodeHealth
+
+[MathieuBuisson/PSCodeHealth/PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
+
+PowerShell module gathering PowerShell code quality and maintainability metrics.
