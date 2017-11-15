@@ -1,4 +1,6 @@
 
+[#67]: https://github.com/nightroman/Invoke-Build/issues/67
+
 ***
 ### `*SL` sets the current location
 
@@ -144,42 +146,42 @@ What can be done for each error:
 
 Errors are processed in several catch blocks
 
-````
-    function *Task {
+```
+function *Task {
 
-        try { -If block }
-        catch {
-            ### if-catch
-            ### STORE and THROW to main-catch or ref-catch
-        }
+    try { -If block }
+    catch {
+        ### if-catch
+        ### STORE and THROW to main-catch or ref-catch
+    }
 
-        try {
-            for each job {
-                if (job is reference) {
-                    try { *Task job }
-                    catch {
-                        ### ref-catch
-                        ### if unsafe THROW to task-catch
-                        ### else ADD and PRINT, continue
-                    }
+    try {
+        for each job {
+            if (job is reference) {
+                try { *Task job }
+                catch {
+                    ### ref-catch
+                    ### if unsafe THROW to task-catch
+                    ### else ADD and PRINT, continue
                 }
             }
-
-            if (STORED) {
-                ### failed and stored internally, ADD and PRINT
-            }
         }
-        catch {
-            ### task-catch
-            ### STORE, PRINT location, THROW to main-catch or ref-catch
+
+        if (STORED) {
+            ### failed and stored internally, ADD and PRINT
         }
     }
-
     catch {
-        ### main-catch
-        ### ADD, STORE, PRINT or THROW out
+        ### task-catch
+        ### STORE, PRINT location, THROW to main-catch or ref-catch
     }
-````
+}
+
+catch {
+    ### main-catch
+    ### ADD, STORE, PRINT or THROW out
+}
+```
 
 ***
 ### `*My` tells if the current error is internal
@@ -236,34 +238,34 @@ It checks references `$J` to the task `$N` and returns:
 
 The first time it is called with all initial tasks `$BuildTask` as `$J`:
 
-````powershell
-    if (*Unsafe ${*j} $BuildTask) {throw}
-````
+```powershell
+if (*Unsafe ${*j} $BuildTask) {throw}
+```
 
 The code is probably not optimal for builds with failing tasks.
 But it is compact and this is better for scenarios without failures.
 
-````powershell
-    # check each job/reference recursively
-    foreach($_ in $J) {
-        if (<not safe call is found>) {
-            return 1
-        }
+```powershell
+# check each job/reference recursively
+foreach($_ in $J) {
+    if (<not safe call is found>) {
+        return 1
     }
+}
 
-    # <not safe call is found>
-    ($t = ${*}.All[$_]) -and $t.If -and $(if ($_ -eq $N) {$X -notcontains $_} else {*Unsafe $N $t.Jobs $t.Safe})
+# <not safe call is found>
+($t = ${*}.All[$_]) -and $t.If -and $(if ($_ -eq $N) {$X -notcontains $_} else {*Unsafe $N $t.Jobs $t.Safe})
 
-    # get the task object $t by its name $_; if the job $_ is a script block, it gets null, skip further checks
-    ($t = ${*}.All[$_]) ...
+# get the task object $t by its name $_; if the job $_ is a script block, it gets null, skip further checks
+($t = ${*}.All[$_]) ...
 
-    # check the condition of task $t; if it is false, skip further checks, this task is not going to be invoked
-    ... -and $t.If
+# check the condition of task $t; if it is false, skip further checks, this task is not going to be invoked
+... -and $t.If
 
-    # If the reference $_ is the bad task $N then check if it is not in the safe list $X (it should fail, return 1).
-    # Else it is another task and its trees to investigate, so call *Unsafe again with this task jobs and safe list.
-    ... -and $(if ($_ -eq $N) {$X -notcontains $_} else {*Unsafe $N $t.Jobs $t.Safe})
-````
+# If the reference $_ is the bad task $N then check if it is not in the safe list $X (it should fail, return 1).
+# Else it is another task and its trees to investigate, so call *Unsafe again with this task jobs and safe list.
+... -and $(if ($_ -eq $N) {$X -notcontains $_} else {*Unsafe $N $t.Jobs $t.Safe})
+```
 
 ***
 ### `*Amend` amends task jobs on preprocessing
@@ -430,7 +432,3 @@ Use case: a task works for some files but it is possible that they do not exist.
 is used by `*Task` and other engine functions. Some blocks are dot-sourced in
 `*Task`. Thus, user code may change `$Task` and break normal processing. That
 is why `$Task` is made constant.
-
-***
-
-[#67]: https://github.com/nightroman/Invoke-Build/issues/67

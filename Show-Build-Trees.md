@@ -24,5 +24,3 @@ shows the following task tree
                 {}
             {}
         {}
-
----

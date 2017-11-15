@@ -23,13 +23,13 @@ How to register commands. Create or open your VSCode profile (see `$profile`)
 and add one or two commands:
 
 ```powershell
-    Register-EditorCommand -Name IB1 -DisplayName 'Invoke task' -ScriptBlock {
-        Invoke-TaskFromVSCode.ps1
-    }
+Register-EditorCommand -Name IB1 -DisplayName 'Invoke task' -ScriptBlock {
+    Invoke-TaskFromVSCode.ps1
+}
 
-    Register-EditorCommand -Name IB2 -DisplayName 'Invoke task in console' -SuppressOutput -ScriptBlock {
-        Invoke-TaskFromVSCode.ps1 -Console
-    }
+Register-EditorCommand -Name IB2 -DisplayName 'Invoke task in console' -SuppressOutput -ScriptBlock {
+    Invoke-TaskFromVSCode.ps1 -Console
+}
 ```
 
 NB You can add a keyboard shortcut for *PowerShell.ShowAdditionalCommands*.

@@ -83,11 +83,11 @@ decides, i.e. another task, and such an option is provided.
 Example. The task *Help* makes help files. It is referenced by two other tasks:
 
 ```powershell
-    task Help {<# make help files #>}
+task Help {<# make help files #>}
 
-    task Package ..., Help, {<# make a package #>}
+task Package ..., Help, {<# make a package #>}
 
-    task Test ..., (job Help -Safe), {<# invoke tests #>}
+task Test ..., (job Help -Safe), {<# invoke tests #>}
 ```
 
 The task *Package* is supposed to fail if *Help* fails. So *Package* references

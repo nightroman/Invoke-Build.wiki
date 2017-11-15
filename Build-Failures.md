@@ -25,9 +25,9 @@ Use `assert` (`Assert-Build`) in order to check for a condition and fail with
 the default or a custom message if a condition is not evaluated to true.
 
 ```powershell
-    task Example {
-        assert (...) "Something is wrong."
-    }
+task Example {
+    assert (...) "Something is wrong."
+}
 ```
 
 Error messages from `assert` and `equals` are distinctive, they emphasize
@@ -71,31 +71,31 @@ If Invoke-Build is called from PowerShell and a caller is about to process
 failures then `try..catch` should be used.
 
 ```powershell
-    try {
-        Invoke-Build ...
-    }
-    catch {
-        # build failed, $_ is the error
-    }
+try {
+    Invoke-Build ...
+}
+catch {
+    # build failed, $_ is the error
+}
 ```
 
 Alternatively, invoke a build with the switch `Safe` and the parameter `Result`
 and then check the result property `Error`.
 
 ```powershell
-    Invoke-Build -Safe -Result Result ...
-    if ($Result.Error) {
-        # build failed, $Result.Error is the error
-    }
-    else {
-        # build succeeded
-    }
+Invoke-Build -Safe -Result Result ...
+if ($Result.Error) {
+    # build failed, $Result.Error is the error
+}
+else {
+    # build succeeded
+}
 ```
 
 If none of the above is used then at least consider to set
 
 ```powershell
-    $ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 ```
 
 before calling Invoke-Build from a script with some other commands after it.
@@ -128,7 +128,7 @@ Nothing special is needed for failure detection, this task fails when
 Invoke-Build fails (due to not zero exit code).
 
 ```xml
-    <Exec Command='PowerShell.exe -NoProfile "Invoke-Build ..."'/>
+<Exec Command='PowerShell.exe -NoProfile "Invoke-Build ..."'/>
 ```
 
 Another MSBuild use case is *PostBuildEvent* in Visual Studio projects (their
@@ -136,10 +136,8 @@ are also MSBuild scripts). Nothing special is needed for failure detection,
 too. The post build event fails if Invoke-Build fails.
 
 ```xml
-    <PropertyGroup>
-        <PostBuildEvent>PowerShell.exe -NoProfile "Invoke-Build ..."</PostBuildEvent>
-        <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
-    </PropertyGroup>
+<PropertyGroup>
+    <PostBuildEvent>PowerShell.exe -NoProfile "Invoke-Build ..."</PostBuildEvent>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+</PropertyGroup>
 ```
-
----

@@ -18,5 +18,3 @@ shows some more features provided by *Show-BuildGraph.ps1*:
 - Safe references are shown as dotted edges.
 
 ![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphMdbc.png)
-
----

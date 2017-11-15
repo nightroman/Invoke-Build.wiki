@@ -9,13 +9,13 @@ The script [Invoke-Build.ArgumentCompleters.ps1] registers Invoke-Build
 completers. In PowerShell v5 it can be installed to the path from PSGallery:
 
 ````powershell
-    Install-Script Invoke-Build.ArgumentCompleters
+Install-Script Invoke-Build.ArgumentCompleters
 ````
 
 or downloaded:
 
 ````powershell
-    Save-Script Invoke-Build.ArgumentCompleters -Path .
+Save-Script Invoke-Build.ArgumentCompleters -Path .
 ````
 
 Completers are defined for two parameters:
@@ -53,5 +53,3 @@ invoking tasks then this code should be wrapped by `if (!$WhatIf) {...}` or
 `Enter-Build {...}`. Otherwise it is invoked on task name completion, getting
 task info (`Invoke-Build ?`), showing code (`Invoke-Build -WhatIf`), and other
 similar scenarios.
-
----

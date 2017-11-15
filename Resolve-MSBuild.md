@@ -23,40 +23,40 @@ alias `Resolve-MSBuild` or by the older command `use <version> MSBuild`.
 
 Get various MSBuild paths:
 
-````powershell
-    # get the latest version MSBuild, one of 2.0 - 15.0+
-    Resolve-MSBuild *
+```powershell
+# get the latest version MSBuild, one of 2.0 - 15.0+
+Resolve-MSBuild *
 
-    # get MSBuild with the specified version
-    Resolve-MSBuild 15.0
-    Resolve-MSBuild 4.0
-````
+# get MSBuild with the specified version
+Resolve-MSBuild 15.0
+Resolve-MSBuild 4.0
+```
 
 In build scripts, consider to use `Resolve-MSBuild` in the beginning and set an
 alias available for all tasks. For example:
 
-````powershell
-    Set-Alias MSBuild (Resolve-MSBuild)
+```powershell
+Set-Alias MSBuild (Resolve-MSBuild)
 
-    task Build {
-        exec { MSBuild MyProject.csproj /t:Build }
-    }
+task Build {
+    exec { MSBuild MyProject.csproj /t:Build }
+}
 
-    task Clean {
-        exec { MSBuild MyProject.csproj /t:Clean }
-    }
-````
+task Clean {
+    exec { MSBuild MyProject.csproj /t:Clean }
+}
+```
 
 Alternatively, use a variable with the resolved path and invoke it using `&`:
 
-````powershell
-    $MSBuild = Resolve-MSBuild
+```powershell
+$MSBuild = Resolve-MSBuild
 
-    task Build {
-        exec { & $MSBuild MyProject.csproj /t:Build }
-    }
+task Build {
+    exec { & $MSBuild MyProject.csproj /t:Build }
+}
 
-    task Clean {
-        exec { & $MSBuild MyProject.csproj /t:Clean }
-    }
-````
+task Clean {
+    exec { & $MSBuild MyProject.csproj /t:Clean }
+}
+```

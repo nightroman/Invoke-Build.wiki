@@ -44,5 +44,3 @@ and override existing variables with the same names. Therefore such variables
 should not be created before dot-sourcing. They may be created or used after
 dot-sourcing. Invoke-Build removes its parameters in order to avoid pollution
 of the current scope and hiding of parent scope variables with the same names.
-
----

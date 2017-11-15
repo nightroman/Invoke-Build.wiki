@@ -23,14 +23,14 @@ The special tasks `*` and `**` are used in order to make invocation of tests
 easy. The following command invokes all tasks (tests) defined in the script:
 
 ```powershell
-    Invoke-Build * Smoke.test.ps1
+Invoke-Build * Smoke.test.ps1
 ```
 
 The task `**` invokes `*` for all files `*.test.ps1` found in the directory
 *Tests* and its subdirectories:
 
 ```powershell
-    Invoke-Build ** Tests
+Invoke-Build ** Tests
 ```
 
 When the switch `Safe` is used together with `**` then build failures stop
@@ -38,7 +38,7 @@ current test scripts, not the whole testing, invocation of remaining test
 scripts continues:
 
 ```powershell
-    Invoke-Build ** -Safe
+Invoke-Build ** -Safe
 ```
 
 `Safe` is often used together with `Summary` or `Result`. The switch `Summary`
@@ -66,5 +66,3 @@ tested by Invoke-Build exclusively. The links are project directories with tests
 - [PowerShelf](https://github.com/nightroman/PowerShelf/tree/master/Demo)
 - [SplitPipeline](https://github.com/nightroman/SplitPipeline/tree/master/Tests)
 - [PowerShellTraps](https://github.com/nightroman/PowerShellTraps)
-
----

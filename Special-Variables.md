@@ -32,20 +32,20 @@ allowed to alter it on loading in special cases. For example:
 Example:
 
 ```powershell
-    param(
-        # Custom build root, still the original $BuildRoot by default.
-        $BuildRoot = $BuildRoot
-    )
+param(
+    # Custom build root, still the original $BuildRoot by default.
+    $BuildRoot = $BuildRoot
+)
 
-    # Alter the build root.
-    if (<something>) {
-        $BuildRoot = ...
-    }
+# Alter the build root.
+if (<something>) {
+    $BuildRoot = ...
+}
 
-    # Tasks are called with the current location set to $BuildRoot,
-    # either the default, or set by the parameter, or the altered.
+# Tasks are called with the current location set to $BuildRoot,
+# either the default, or set by the parameter, or the altered.
 
-    task ...
+task ...
 ```
 
 It is fine to specify a path relative to the current location, the original or
@@ -57,15 +57,16 @@ from tasks of other build blocks.
 Example:
 
 ```powershell
-    # change the location to the parent directory and adjust the build root
-    Set-Location ..
-    $BuildRoot = '.'
+# change the location to the parent directory and adjust the build root
+Set-Location ..
+$BuildRoot = '.'
 
-    # tasks work with the new root resolved to full and maintained current
-    task ShowRoot {
-        $BuildRoot
-        Get-Location
-    }
+# tasks work with the new root resolved to full and maintained current
+task ShowRoot {
+    # these two should be the same:
+    $BuildRoot
+    (Get-Location).Path
+}
 ```
 
 ---
@@ -101,5 +102,3 @@ Function and variable names starting with `*` are reserved for the engine. For
 technical reasons they cannot be completely hidden from scripts. Scripts should
 not use functions and variables with such names. It is unlikely that they ever
 do this but this is possible and should be avoided.
-
----

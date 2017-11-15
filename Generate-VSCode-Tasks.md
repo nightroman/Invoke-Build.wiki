@@ -36,17 +36,17 @@ If the default build script is in the workspace root directory, *Invoke-Build.ps
 is in the workspace or subdirectory or in the path or available as the module
 command then parameters are not needed:
 
-````powershell
-    New-VSCodeTask
-````
+```powershell
+New-VSCodeTask
+```
 
 Otherwise, specify the parameter `BuildFile` or `InvokeBuild` or both. If the
 workspace directory is not going to be moved then absolute paths may be used.
 Otherwise paths relative to the workspace should be be used. For example:
 
-````powershell
-    New-VSCodeTask ./Scripts/Build.ps1 ./packages/InvokeBuild/Invoke-Build.ps1
-````
+```powershell
+New-VSCodeTask ./Scripts/Build.ps1 ./packages/InvokeBuild/Invoke-Build.ps1
+```
 
 Note that in the above example the second argument makes sense only if there
 are several versions of *Invoke-Build.ps1* in the workspace for some reasons.

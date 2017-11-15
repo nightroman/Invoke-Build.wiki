@@ -6,14 +6,14 @@ tasks, and an error that stopped a build.
 The command for getting results looks like
 
 ```powershell
-    Invoke-Build ... -Result Result
+Invoke-Build ... -Result Result
 ```
 
 It tells to create the variable `$Result` populated with build data.
 See help:
 
 ```powershell
-    Get-Help Invoke-Build -Parameter Result
+Get-Help Invoke-Build -Parameter Result
 ```
 
 ---
@@ -35,7 +35,7 @@ Analysis of errors and warnings is especially useful in testing scenarios when
 several build scripts `*.test.ps1` are invoked:
 
 ```powershell
-    Invoke-Build ** -Safe -Result Result
+Invoke-Build ** -Safe -Result Result
 ```
 
 ---
@@ -46,12 +46,12 @@ In order to get errors by tasks iterate through `$Result.Tasks` and check their
 `Name`, `InvocationInfo.ScriptName`, and `InvocationInfo.ScriptLineNumber`.
 
 ```powershell
-    foreach($t in $Result.Tasks) {
-        if ($t.Error) {
-            "Task '$($t.Name)' at $($t.InvocationInfo.ScriptName):$($t.InvocationInfo.ScriptLineNumber)"
-            $t.Error
-        }
+foreach($t in $Result.Tasks) {
+    if ($t.Error) {
+        "Task '$($t.Name)' at $($t.InvocationInfo.ScriptName):$($t.InvocationInfo.ScriptLineNumber)"
+        $t.Error
     }
+}
 ```
 
 ---
@@ -60,14 +60,14 @@ In order to get errors by tasks iterate through `$Result.Tasks` and check their
 This code snippet shows all tasks summary after the build (even failed).
 
 ```powershell
-    try {
-        # Invoke the build and keep results in the variable Result
-        Invoke-Build -Result Result
-    }
-    finally {
-        # Show task summary information after the build
-        $Result.Tasks | Format-Table Elapsed, Name, Error -AutoSize
-    }
+try {
+    # Invoke the build and keep results in the variable Result
+    Invoke-Build -Result Result
+}
+finally {
+    # Show task summary information after the build
+    $Result.Tasks | Format-Table Elapsed, Name, Error -AutoSize
+}
 ```
 
 ---
@@ -78,16 +78,14 @@ This code snippet shows all tasks ordered by the `Elapsed` times and adds task
 names, e.g. typical: `Build`, `Clean`, `Test`, ...).
 
 ```powershell
-    # Invoke the build and keep results in the variable Result
-    Invoke-Build -Result Result
+# Invoke the build and keep results in the variable Result
+Invoke-Build -Result Result
 
-    # Show invoked tasks ordered by Elapsed with ScriptName included
-    $Result.Tasks |
-    Sort-Object Elapsed |
-    Format-Table -AutoSize Elapsed, @{
-        Name = 'Task'
-        Expression = {$_.Name + ' @ ' + $_.InvocationInfo.ScriptName}
-    }
+# Show invoked tasks ordered by Elapsed with ScriptName included
+$Result.Tasks |
+Sort-Object Elapsed |
+Format-Table -AutoSize Elapsed, @{
+    Name = 'Task'
+    Expression = {$_.Name + ' @ ' + $_.InvocationInfo.ScriptName}
+}
 ```
-
----

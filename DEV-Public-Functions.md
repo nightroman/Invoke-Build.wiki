@@ -4,114 +4,80 @@
 
 **Build result data**
 
-```
     All = [System.Collections.Specialized.OrderedDictionary]([System.StringComparer]::OrdinalIgnoreCase)
-```
 
 All tasks added by the build script except redefined.
 
-```
     Tasks = [System.Collections.Generic.List[object]]@()
-```
 
 Tasks invoked in the build.
 
-```
     Errors = [System.Collections.Generic.List[object]]@()
-```
 
 Errors collected in the build.
 
-```
     Warnings = [System.Collections.Generic.List[object]]@()
-```
 
 Warnings collected in the build.
 
-```
     Redefined = @()
-```
 
 Redefined task objects removed from `All`.
 
-```
     Doubles = @()
-```
 
 Collected potentially always skipped double referenced tasks [#82](https://github.com/nightroman/Invoke-Build/issues/82).
 They are checked when the build starts.
 
-```
     Started = [DateTime]::Now
-```
 
 Build start time.
 
-```
     Elapsed = $null
-```
 
 Build duration, `[timespan]`.
 
-```
     Error = $null
-```
 
 Null or the build failure error.
 
 **Private engine state**
 
-```
     Task = $null
-```
 
 Null or the current task.
 
-```
     File
-```
 
 Either a build script path or a script block to be invoked.
 Added in 3.6.0, [#78](https://github.com/nightroman/Invoke-Build/issues/78).
 
-```
     Safe = $PSBoundParameters['Safe']
     Summary = $PSBoundParameters['Summary']
-```
 
 Build parameters stored for later.
 We remove variables, including parameters, to reduce noise.
 
-```
     CD = *Path
-```
 
 The original current location restored in `finally`.
 
-```
     DP = New-Object System.Management.Automation.RuntimeDefinedParameterDictionary
-```
 
 Dynamic parameters, i.e. all build script parameters.
 
-```
     SP = ${}
-```
 
 Script parameters, `[hashtable]`.
 These parameters are sent to the dot-sourced build script.
 They are specified on invoking the build and used for storing checkpoints by `Build-Checkpoint`.
 
-```
     P = ...
-```
 
 Null or the parent engine state object.
 Tasks, errors, and warnings from the current state are appended to the parent in `finally`.
 
-```
     A = 1
-```
 
 Abort state.
 1: build is aborted.
@@ -121,9 +87,7 @@ If `A` is 1 in `finally` then the build is aborted before tasks.
 It is used just in order to print a distinctive ABORTED message.
 Why not just use `B`? Because `B = 2` in `catch` and this is not enough to tell ABORTED or FAILED.
 
-```
     B = 0
-```
 
 Build state.
 0: build not started.
@@ -132,45 +96,33 @@ Build state.
 
 If `B` is 0 we do not print the header and footer.
 
-```
     Q = 0
-```
 
 Query mode.
 0: normal build mode.
 True: IB is called with `?` or `??`.
 
-```
     H = @{}
-```
 
 Help synopsis cache used by `Get-BuildSynopsis`.
 
-```
     EnterBuild = $null
     ExitBuild = $null
     EnterTask = $null
     ExitTask = $null
     EnterJob = $null
     ExitJob = $null
-    Export = $null
-    Import = $null
     Header = {Write-Build 11 "Task $($args[0])"}
-```
 
 Build blocks.
 
-```
     Data = @{}
-```
 
 External data set by `Set-BuildData`.
 Used by `Build-Checkpoint` ("Checkpoint.Export", "Checkpoint.Import").
 
-```
     XBuild = $null
     XTask = $null
-```
 
 External hooks injected via the parameter `Result`.
 `XBuild` is called after `Enter-Build` before invoking tasks.
@@ -214,28 +166,28 @@ Normally it is not used by tasks.
 Plot
 
 ````powershell
-    # $f = get files like *.build.ps1, array of full paths
-    # if there is exactly one then return it
-    if (($f = [System.IO.Directory]::GetFiles($Path, '*.build.ps1')).Length -eq 1) {return $f}
+# $f = get files like *.build.ps1, array of full paths
+# if there is exactly one then return it
+if (($f = [System.IO.Directory]::GetFiles($Path, '*.build.ps1')).Length -eq 1) {return $f}
 
-    # $_ = find .build.ps1 in $f, array of 1 or 0 items
-    # if it is found then return it (remember, array is unrolled)
-    if ($_ = $f -match '[\\/]\.build\.ps1$') {return $_}
+# $_ = find .build.ps1 in $f, array of 1 or 0 items
+# if it is found then return it (remember, array is unrolled)
+if ($_ = $f -match '[\\/]\.build\.ps1$') {return $_}
 
-    # if $f has 2+ items then die
-    # do this check after normal cases
-    if ($f.Length -ge 2) {throw "Ambiguous default script in '$Path'."}
+# if $f has 2+ items then die
+# do this check after normal cases
+if ($f.Length -ge 2) {throw "Ambiguous default script in '$Path'."}
 
-    # at this point $f is empty, i.e. we did not find a build script
-    # try to get it by the hook, if any, then move to the parent folder
+# at this point $f is empty, i.e. we did not find a build script
+# try to get it by the hook, if any, then move to the parent folder
 
-    # $_ = get $env:InvokeBuildGetFile ($null or some)
-    # if the file $_ exists then it is the hook script, invoke it, return not empty result
-    if ([System.IO.File]::Exists(($_ = $env:InvokeBuildGetFile)) -and ($_ = & $_ $Path)) {return $_}
+# $_ = get $env:InvokeBuildGetFile ($null or some)
+# if the file $_ exists then it is the hook script, invoke it, return not empty result
+if ([System.IO.File]::Exists(($_ = $env:InvokeBuildGetFile)) -and ($_ = & $_ $Path)) {return $_}
 
-    # $Path = get the parent directory
-    # if it is not empty then repeat all, otherwise the function returns nothing
-    $Path = Split-Path $Path
+# $Path = get the parent directory
+# if it is not empty then repeat all, otherwise the function returns nothing
+$Path = Split-Path $Path
 ````
 
 ***

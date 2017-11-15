@@ -11,7 +11,7 @@ Consider using the alias `ib` for `Invoke-Build` in order to reduce typing even
 more. Namely, in your *Microsoft.VSCode_profile.ps1* set
 
 ```powershell
-    Set-Alias ib Invoke-Build
+Set-Alias ib Invoke-Build
 ```
 
 To get the path of *Microsoft.VSCode_profile.ps1*, type `$profile` in the terminal.
@@ -22,7 +22,7 @@ be completed by <kbd>Tab</kbd> in the terminal. See [[Argument Completers]].
 In order to get information about the available tasks, type
 
 ```powershell
-    ib ?
+ib ?
 ```
 
 If you want to invoke the current build task being composed in the editor use

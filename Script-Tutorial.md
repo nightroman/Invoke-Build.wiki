@@ -1,5 +1,4 @@
 
----
 ### *Hello World* example
 
 ```powershell
@@ -376,5 +375,3 @@ described in here:
 
 * [[Incremental Tasks]]
 * [[Partial Incremental Tasks]]
-
----

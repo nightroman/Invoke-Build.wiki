@@ -11,22 +11,22 @@ are not VSCode specific.
 In the DEBUG panel click *Configure / Fix / Open launch.json* and add two entries
 
 ```json
-    {
-        "type": "PowerShell",
-        "request": "launch",
-        "name": "Invoke-Build Default Task",
-        "script": "Invoke-Build",
-        "args": [".", "${file}"],
-        "cwd": "${workspaceRoot}"
-    },
-    {
-        "type": "PowerShell",
-        "request": "launch",
-        "name": "Invoke-Build Current Task",
-        "script": "Invoke-TaskFromVSCode",
-        "args": [],
-        "cwd": "${workspaceRoot}"
-    },
+{
+    "type": "PowerShell",
+    "request": "launch",
+    "name": "Invoke-Build Default Task",
+    "script": "Invoke-Build",
+    "args": [".", "${file}"],
+    "cwd": "${workspaceRoot}"
+},
+{
+    "type": "PowerShell",
+    "request": "launch",
+    "name": "Invoke-Build Current Task",
+    "script": "Invoke-TaskFromVSCode",
+    "args": [],
+    "cwd": "${workspaceRoot}"
+},
 ```
 
 The first starts debugging of the current build script with the default task.
@@ -65,7 +65,7 @@ It is recommended to limit the scope of errors to the scripts of interest,
 i.e. the build script. That is, use the command
 
 ```powershell
-    Debug-Error MyProject.build.ps1
+Debug-Error MyProject.build.ps1
 ```
 
 in order to enable stops exactly in *MyProject.build.ps1* and skip related
@@ -81,11 +81,11 @@ debugging tools are available. You can set some interesting breakpoints by
 To break when a function is called
 
 ```powershell
-    Set-PSBreakpoint -Command MyBuildFunction
+Set-PSBreakpoint -Command MyBuildFunction
 ```
 
 To break when a variable is read or written
 
 ```powershell
-    Set-PSBreakpoint -Variable MyBuildVariable [-Mode Read | Write | ReadWrite]
+Set-PSBreakpoint -Variable MyBuildVariable [-Mode Read | Write | ReadWrite]
 ```

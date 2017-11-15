@@ -65,14 +65,14 @@ always invoked, even if the condition is false. In contract, `After` and
 false. In other words, these two Invoke-Build scripts are identical, unlike
 equivalent MSBuild scripts:
 
-````powershell
-    # script1
-    task Task1 {...}
-    task Task2 -If {...} Task1, {...}
+```powershell
+# script1
+task Task1 {...}
+task Task2 -If {...} Task1, {...}
 
-    # script2
-    task Task1 -Before Task2 {...}
-    task Task2 -If {...} {...}
-````
+# script2
+task Task1 -Before Task2 {...}
+task Task2 -If {...} {...}
+```
 
 See the task *Condition-and-related-targets* in [Acknowledged.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Tests/Acknowledged.build.ps1).

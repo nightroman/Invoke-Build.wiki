@@ -13,19 +13,19 @@ is configurable, scripts can change it once on loading.
 DO
 
 ```powershell
-    task MyTask {
-        Invoke-Something $BuildRoot
-    }
+task MyTask {
+    Invoke-Something $BuildRoot
+}
 ```
 
 DO NOT
 
 ```powershell
-    $MyBuildDirectory = $PSScriptRoot
+$MyBuildDirectory = $PSScriptRoot
 
-    task MyTask {
-        Invoke-Something $MyBuildDirectory
-    }
+task MyTask {
+    Invoke-Something $MyBuildDirectory
+}
 ```
 
 If the build root should be different then change `$BuildRoot` in the beginning
@@ -35,22 +35,22 @@ current by the engine.
 DO
 
 ```powershell
-    $BuildRoot = ...
+$BuildRoot = ...
 
-    task MyTask {
-        Invoke-Something
-    }
+task MyTask {
+    Invoke-Something
+}
 ```
 
 DO NOT
 
 ```powershell
-    $MyBuildDirectory = ...
+$MyBuildDirectory = ...
 
-    task MyTask {
-        Set-Location $MyBuildDirectory
-        Invoke-Something
-    }
+task MyTask {
+    Set-Location $MyBuildDirectory
+    Invoke-Something
+}
 ```
 
 ***
@@ -63,20 +63,20 @@ makes sense only if the original location is needed in the same task later.
 DO
 
 ```powershell
-    task MyTask {
-        Set-Location ...
-        ...
-    }
+task MyTask {
+    Set-Location ...
+    ...
+}
 ```
 
 DO NOT
 
 ```powershell
-    task MyTask {
-        Push-Location ...
-        ...
-        Pop-Location
-    }
+task MyTask {
+    Push-Location ...
+    ...
+    Pop-Location
+}
 ```
 
 Besides, the above code is simplified and not safe. If an error breaks the task
@@ -84,15 +84,15 @@ before `Pop-Location` then the location stack remains not clean. The proper
 code should be even more complex than the recommended *DO* version:
 
 ```powershell
-    task MyTask {
-        Push-Location ...
-        try {
-            ...
-        }
-        finally {
-            Pop-Location
-        }
+task MyTask {
+    Push-Location ...
+    try {
+        ...
     }
+    finally {
+        Pop-Location
+    }
+}
 ```
 
 ***
@@ -107,21 +107,21 @@ useless for troubleshooting.
 DO
 
 ```powershell
-    task MyTask {
-        if (...) {
-            throw 'Something is wrong'
-        }
+task MyTask {
+    if (...) {
+        throw 'Something is wrong'
     }
+}
 ```
 
 DO NOT
 
 ```powershell
-    task MyTask {
-        if (...) {
-            Write-Error 'Something is wrong'
-        }
+task MyTask {
+    if (...) {
+        Write-Error 'Something is wrong'
     }
+}
 ```
 
 CAVEAT
@@ -177,25 +177,25 @@ parameter `-Jobs`, with the parameter name normally omitted. `-Before` and
 DO
 
 ```powershell
-    task MyTask1 {
-        ...
-    }
+task MyTask1 {
+    ...
+}
 
-    task MyTask2 Task1, {
-        ...
-    }
+task MyTask2 Task1, {
+    ...
+}
 ```
 
 DO NOT
 
 ```powershell
-    task MyTask1 -Before MyTask2 {
-        ...
-    }
+task MyTask1 -Before MyTask2 {
+    ...
+}
 
-    task MyTask2 {
-        ...
-    }
+task MyTask2 {
+    ...
+}
 ```
 
 ***
@@ -214,18 +214,18 @@ predefined *CoreBar*.
 Note that four tasks are defined in order to make *Bar*.
 
 ```powershell
-    ### main part, normally not modified by a user
+### main part, normally not modified by a user
 
-        task Bar BeforeBar, CoreBar, AfterBar
+    task Bar BeforeBar, CoreBar, AfterBar
 
-        task CoreBar {
-            # making Bar...
-        }
+    task CoreBar {
+        # making Bar...
+    }
 
-    ### user part with predefined dummy hooks
+### user part with predefined dummy hooks
 
-        task BeforeBar {}
-        task AfterBar {}
+    task BeforeBar {}
+    task AfterBar {}
 ```
 
 **Template with commented out hooks**
@@ -239,17 +239,16 @@ time a user is able to inject hooks, i.e. uncomment and implement provided
 hints.
 
 ```powershell
+### main part, normally not modified by a user
 
-    ### main part, normally not modified by a user
+    task Bar {
+        # making Bar...
+    }
 
-        task Bar {
-            # making Bar...
-        }
+### user part with commented out hooks
 
-    ### user part with commented out hooks
-
-        #task BeforeBar -Before Bar {}
-        #task AfterBar -After Bar {}
+    #task BeforeBar -Before Bar {}
+    #task AfterBar -After Bar {}
 ```
 
 **Remarks**
@@ -262,17 +261,17 @@ hook task may have a condition depending on a build property, so that it is
 invoked or skipped optionally:
 
 ```powershell
-    ### main script
+### main script
 
-        task Bar {
-            # making Bar...
-        }
+    task Bar {
+        # making Bar...
+    }
 
-    ### extensions
+### extensions
 
-        task AfterBar -After Bar -If (...) {
-            # completing Bar...
-        }
+    task AfterBar -After Bar -If (...) {
+        # completing Bar...
+    }
 ```
 
 Which way is better in such special cases? It is up to an author to choose.

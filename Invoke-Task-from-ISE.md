@@ -19,13 +19,13 @@ use associated with key shortcuts. For example, in order to invoke it in ISE by
 following lines to the ISE profile:
 
 ```powershell
-    # Invoke task in ISE by Invoke-Build.ps1
-    $null = $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add(
-    'Invoke Task in ISE', {Invoke-TaskFromISE.ps1}, 'Ctrl+Shift+T')
+# Invoke task in ISE by Invoke-Build.ps1
+$null = $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add(
+'Invoke Task in ISE', {Invoke-TaskFromISE.ps1}, 'Ctrl+Shift+T')
 
-    # Invoke task in console by Invoke-Build.ps1
-    $null = $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add(
-    'Invoke Task in Console', {Invoke-TaskFromISE.ps1 -Console}, 'Ctrl+Shift+B')
+# Invoke task in console by Invoke-Build.ps1
+$null = $psISE.CurrentPowerShellTab.AddOnsMenu.Submenus.Add(
+'Invoke Task in Console', {Invoke-TaskFromISE.ps1 -Console}, 'Ctrl+Shift+B')
 ```
 
 These commands assume that *Invoke-TaskFromISE.ps1* is in the path.
