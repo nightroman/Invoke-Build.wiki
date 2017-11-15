@@ -120,7 +120,7 @@ and `$Outputs` instead of `$_` and `$2`.
 ```
 
 ---
-### Full example of converting changed markdown files
+### Full example
 
 ```powershell
 # Task IO parameters
