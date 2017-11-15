@@ -128,20 +128,44 @@ $ConvertMarkdown = @{
     Inputs = {
         Get-Item *.md, *.markdown
     }
-    Outputs = {process{
-        [System.IO.Path]::ChangeExtension($_, 'htm')
-    }}
+    Outputs = {
+        process{
+            [System.IO.Path]::ChangeExtension($_, 'htm')
+        }
+    }
 }
 
 # Synopsis: Converts *.md and *.markdown files to *.htm
-task ConvertMarkdown @ConvertMarkdown -Partial {process{
-    exec { pandoc.exe $_ --standalone --from=markdown_strict "--output=$2" }
-}}
+task ConvertMarkdown @ConvertMarkdown -Partial {
+    process{
+        exec { pandoc.exe $_ --standalone --quiet --from=markdown_strict "--output=$2" }
+    }
+}
 ```
 
 The parameter splatting `@ConvertMarkdown` is used in order to make the code
 easier to compose and read. It is possible to specify `-Inputs {...} -Outputs
 {...}` directly on the task definition, it is up to a developer.
 
-See also "Composing tasks" in [[Incremental Tasks]] for the helper one-liner
-for composing complex tasks like the above using the inline hashtable syntax.
+See also "Composing tasks" [[Incremental Tasks]] for the one-liner helper
+`taskx` for using the inline hashtable syntax:
+
+```powershell
+# Synopsis: Converts *.md and *.markdown files to *.htm
+taskx ConvertMarkdown @{
+    Partial = $true
+    Inputs = {
+        Get-Item *.md, *.markdown
+    }
+    Outputs = {
+        process{
+            [System.IO.Path]::ChangeExtension($_, 'htm')
+        }
+    }
+    Jobs = {
+        process{
+            exec { pandoc.exe $_ --standalone --quiet --from=markdown_strict "--output=$2" }
+        }
+    }
+}
+```
