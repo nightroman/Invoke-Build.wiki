@@ -35,7 +35,7 @@ guidelines for manual conversion or adjustments after automatic.
 
 - Invoke-Build supports persistent builds for long running or interactive
   processes with expected interruptions. Such builds may be resumed at a
-  stopped task. Not all builds can be persistent though.
+  stopped task. See *Build-Checkpoint*.
 
 - Invoke-Build can invoke all tasks (`*`) and all tasks in all `*.test.ps1`
   files (`**`). This is normally used for invoking tests defined as tasks.
@@ -56,8 +56,8 @@ guidelines for manual conversion or adjustments after automatic.
   allows target redefinitions and PowerShell allows function redefinitions.
 
 - `TaskSetup` and `TaskTearDown` are replaced with `Enter-*` and `Exit-*` for
-  the build, each task, and each job. Unlike `TaskTearDown`, each `Exit-*` is
-  called if its pair `Enter-*` is called, even on failures.
+  the build, each task, and each job. Each `Exit-*` is always called if its
+  pair `Enter-*` is called.
 
 - Configurations are not used. Custom task headers are defined in build scripts
   by `Set-BuildHeader`. Blocks `Enter-*` and `Exit-*` may write data as well.
