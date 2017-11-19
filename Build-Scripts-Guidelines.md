@@ -4,6 +4,57 @@ They are not rules, scripts may work fine even if they do not follow.
 But sometimes scripts may be simpler, more effective and flexible.
 
 ***
+### Use Enter-Build for initialization code
+
+Build scripts may require some initialization code, e.g. for loading modules
+and assemblies, preparing and checking the build environment, etc. It looks
+tempting to use a special task `Init` and reference it from all other tasks.
+This works and many scripts use this approach.
+
+There is a simpler way. The special block `Enter-Build` is always invoked
+before tasks. It is similar to a task `Init` but you do not have to care
+of adding it to other tasks.
+
+Another reason why `Enter-Build` may be better than a task `Init` is the scope.
+`Enter-Build` is invoked in the build script scope. Thus, variables, functions,
+aliases created in it are available for tasks. In contrast, a task `Init` is
+invoked in its own scope. Creation of script scope items is possible but you
+must use the prefix `script` and dot-sourcing into the script is not easy.
+
+DO
+
+```powershell
+Enter-Build {
+    'Loading modules...'
+}
+
+task Task1 {
+    'Doing Task1...'
+}
+
+task Task2 {
+    'Doing Task2...'
+}
+```
+
+DO NOT
+
+```powershell
+task Init {
+    'Loading modules...'
+}
+
+task Task1 Init, {
+    'Doing Task1...'
+}
+
+task Task2 Init, {
+    'Doing Task2...'
+}
+```
+
+
+***
 ### Use the predefined or custom $BuildRoot
 
 Use the predefined variable `$BuildRoot`. Avoid similar variables, especially
