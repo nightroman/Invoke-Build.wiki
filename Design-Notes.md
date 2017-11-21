@@ -3,7 +3,6 @@ See also:
 
 - [[DEV Internal Functions]] - documentation of internal functions
 - [[DEV Public Functions]] - design notes on public functions
-- [RFC: Invoke-Build engine coding style](https://github.com/nightroman/Invoke-Build/issues/63)
 
 ---
 ### General purpose task runner
@@ -28,19 +27,17 @@ own scope which is referenced using the prefix, e.g. `$script:Variable`. As a
 result, tasks may maintain their shared state in a very natural way, as script
 scope parameters, variables, functions, aliases, and etc.
 
-Yet another reason is that the script can be called directly without loading a
-module or dot-sourcing a script library. Auto-loading of modules in PowerShell
-v3.0+ is not always applicable, e.g. it may be disabled or a module may be not
-is the module path or PowerShell v2.0 may have to be supported.
+The script may be called directly, i.e. without loading a module. Auto-loading
+of modules in PS v3.0+ is not always applicable, e.g. it may be disabled or a
+module is not in the module path or PS v2.0 is still in use.
 
 There are minor disadvantages. One of them is not the best possible performance
 on multiple calls. But the cost is comparable with inevitable cost of parsing
 and running build scripts.
 
-Another issue is that some internals are exposed to user code. The work around
-this is use of weird names so that chances of conflicts are small. Also,
-internals do not pollute the calling scope, they are gone when a build
-completes.
+Some internals are exposed to user code. The work around this is use of weird
+names so that chances of conflicts are small. Also, internals do not pollute
+the calling scope, they are gone when a build completes.
 
 In PowerShell 5.0 or with PowerShellGet Invoke-Build is available as a module
 (`Install-Module InvokeBuild`). The module is still based on scripts, it just
@@ -52,17 +49,15 @@ provides aliases for invoking them.
 Unlike other tasks runners, Invoke-Build does not have an explicit parameter
 for task dependencies. Instead, it uses the parameter `Jobs`, where jobs are
 task references and actions in any required number and order. This covers the
-classic task dependency scenarios and more complex with continuation tasks and
-multiple actions.
+classic dependency scenarios and more complex: after-tasks, multiple actions.
 
 See [Task dependency syntax clarity](https://github.com/nightroman/Invoke-Build/issues/26)
 
 ---
 ### Aliases as DSL commands
 
-Invoke-Build provides its DSL (domain specific language) commands for scripts
-as aliases, not functions, because aliases have higher precedence on command
-name resolution.
+Invoke-Build provides most of its its DSL commands for scripts as aliases, not
+functions, because aliases have higher precedence on command name resolution.
 
 Imagine, `task` is a function and a PowerShell session already has an alias
 `task` of `Do-Something` defined. Then build scripts would not work properly
@@ -70,7 +65,7 @@ because `Do-Something` is actually invoked on their `task` statements.
 
 Thus, Invoke-Build exposes the function `Add-BuildTask` (Verb-PrefixNoun, as
 recommended in PowerShell) and its short alias `task` as the DSL command for
-scripts. In this case existing alias `task` is not a problem anymore, it is
+scripts. In this case, the existing alias `task` is not a problem, it is
 hidden by the alias of `Add-BuildTask`.
 
 ---
