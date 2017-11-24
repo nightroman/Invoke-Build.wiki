@@ -53,6 +53,4 @@ are invoked as described below:
 - `Exit-BuildTask {}` - after each task
 - `Enter-BuildJob {}` - before each task action
 - `Exit-BuildJob {}` - after each task action
-- `Export-Build {}` - on saving persistent build checkpoints
-- `Import-Build {param($data)}` - once on resuming persistent builds
 - `Set-BuildHeader {param($path)}` - on writing task headers

@@ -261,10 +261,8 @@ task Install {
 **Caution**
 
 Build properties should be used sparingly with carefully chosen names which
-unlikely can exist and be not related to the build. Consider to avoid them in
-persistent builds because properties rely on external data. On resuming a build
-these data may be missing or different. `Export-Build` and `Import-Build` may
-be designed to take this into account but it may be easier to avoid properties.
+unlikely can exist unintentionally. Avoid them in [[Persistent Builds]]
+because properties rely on external data.
 
 ---
 ### Conditional tasks
