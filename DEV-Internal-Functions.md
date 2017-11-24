@@ -124,7 +124,7 @@ Plot
             *Die "Cyclic reference"
         call *Check with the task jobs, the task, parents with this task added
 
-NB: It is advanced for `*Die`.
+NB: Cmdlet binding is needed for `*Die`.
 
 ***
 ### `*AddError` adds an error to the result
@@ -134,54 +134,6 @@ NB: It is advanced for `*Die`.
     $_ - current error in the parent catch block
 
 It adds the current error `$_` info to `Result.Errors`.
-
-**Error processing**
-
-What can be done for each error:
-
-- `ADD`: call `*AddError`
-- `STORE`: write it to the task object
-- `PRINT`: print information to output
-- `THROW`: re-throw to the parent catch
-
-Errors are processed in several catch blocks
-
-```
-function *Task {
-
-    try { -If block }
-    catch {
-        ### if-catch
-        ### STORE and THROW to main-catch or ref-catch
-    }
-
-    try {
-        for each job {
-            if (job is reference) {
-                try { *Task job }
-                catch {
-                    ### ref-catch
-                    ### if unsafe THROW to task-catch
-                    ### else ADD and PRINT, continue
-                }
-            }
-        }
-
-        if (STORED) {
-            ### failed and stored internally, ADD and PRINT
-        }
-    }
-    catch {
-        ### task-catch
-        ### STORE, PRINT location, THROW to main-catch or ref-catch
-    }
-}
-
-catch {
-    ### main-catch
-    ### ADD, STORE, PRINT or THROW out
-}
-```
 
 ***
 ### `*My` tells if the current error is internal
@@ -213,30 +165,53 @@ resolved job (task reference or action script) and the optional job data.
 
 Simple jobs are returned as they are.
 
-Jobs with data are created by `New-BuildJob (job)` and represented by a
-hashtable where the only key is the job and the value is job data.
+References `?<TaskName>` are returned as `@("<TaskName>", 1)`.
 
 The command throws "Invalid job" if `$J` is invalid.
 Valid jobs:
 
-- `[string]` - task reference
+- `[string] "TaskName"` - normal task reference
+- `[string] "?TaskName"` - safe task reference
 - `[scriptblock]` - action
-- `[hashtable]` with a single item
 
 ***
 ### `*Unsafe` tells if a task is unsafe
 
-    function *Unsafe($N, $J, $X)
-    $N - task name
-    $J - jobs to be checked
-    $X - optional exclude list
+    # $N - task name
+    # $J - jobs to be checked
+    function *Unsafe($N, $J) {
 
-It checks references `$J` to the task `$N` and returns:
+        # if jobs contain the name then the task is referenced unsafe, return 1
+        if ($J -contains $N) {return 1}
+
+        # walk task trees where roots are the jobs
+        foreach($_ in $J) {
+
+            # unwrap the job (e.g. ?SomeName), $r is a task name or a block
+            $r, $null = *Job $_
+
+            #! It is tempting to get $safe instead of the above $null and continue if it is true.
+            #! Do not! Yes, the build is not going to stop but parents of a failed task with unsafe
+            #! references still should fail. So step into and walk the safe branch anyway.
+            #! (this is covered by tests, fact 17-11-24)
+
+            # $r -ne $N -- skip the input, i.e. already failed task
+            # $t = ${*}.All[$r] -- get the task object by name, skip null ~ $r is block -- ineffective
+            # $t.If -- skip the task with the false condition, it is not going to run
+            # *Unsafe $N $t.Jobs -- test the input name with jobs of the task
+
+            if ($r -ne $N -and ($t = ${*}.All[$r]) -and $t.If -and (*Unsafe $N $t.Jobs)) {
+                return 1
+            }
+        }
+    }
+
+It checks jobs `$J` with the task `$N` and returns:
 
     - 1: an unsafe reference is found (build should stop)
     - nothing: all references are safe (build may continue)
 
-The first time it is called with all initial tasks `$BuildTask` as `$J`:
+The first time it is called with root tasks `$BuildTask` as `$J`:
 
 ```powershell
 if (*Unsafe ${*j} $BuildTask) {throw}
@@ -245,39 +220,17 @@ if (*Unsafe ${*j} $BuildTask) {throw}
 The code is probably not optimal for builds with failing tasks.
 But it is compact and this is better for scenarios without failures.
 
-```powershell
-# check each job/reference recursively
-foreach($_ in $J) {
-    if (<not safe call is found>) {
-        return 1
-    }
-}
-
-# <not safe call is found>
-($t = ${*}.All[$_]) -and $t.If -and $(if ($_ -eq $N) {$X -notcontains $_} else {*Unsafe $N $t.Jobs $t.Safe})
-
-# get the task object $t by its name $_; if the job $_ is a script block, it gets null, skip further checks
-($t = ${*}.All[$_]) ...
-
-# check the condition of task $t; if it is false, skip further checks, this task is not going to be invoked
-... -and $t.If
-
-# If the reference $_ is the bad task $N then check if it is not in the safe list $X (it should fail, return 1).
-# Else it is another task and its trees to investigate, so call *Unsafe again with this task jobs and safe list.
-... -and $(if ($_ -eq $N) {$X -notcontains $_} else {*Unsafe $N $t.Jobs $t.Safe})
-```
-
 ***
 ### `*Amend` amends task jobs on preprocessing
 
     function *Amend([Parameter()]$X, $J, $B)
-    $X - an extra task to be added to tasks specified by $J
-    $J - $X.Before or $X.After tasks
-    $B - case: 1: Before, 0: After
+    $X -- an extra task to be added to tasks specified by $J
+    $J | $X.Before | $X.After tasks
+    $B | 1 -- Before | 0 -- After
 
 It is called on preprocessing for tasks with parameters `Before` and `After`.
 
-NB: It is advanced for `*Die`.
+NB: Cmdlet binding is needed for `*Die`.
 
 ***
 ### `*Save` saves the persistent build checkpoint
@@ -397,7 +350,10 @@ errors before this and print a different message. It's unlikely very useful.
 
 Evaluate `If`.
 If it is false then return.
-If it fails then catch and store the error, then re-throw.
+If it fails then catch and store the error + decorate the task as invoked, then re-throw.
+
+Q: To fail or not if it is a safe call?
+We think failures in `If` are fatal.
 
 Process task jobs in a `try` block.
 

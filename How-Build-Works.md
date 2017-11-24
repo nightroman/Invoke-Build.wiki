@@ -41,8 +41,9 @@ Code that may have to be invoked more than once should be defined as a
 function, not a task. This function is called by tasks when needed.
 
 If a task throws an exception or writes a terminating error then the whole
-build fails unless the task is referenced as safe `(job Task -Safe)` by the
-calling task and all other tasks having a chance to be invoked in this build.
+build fails unless the task is referenced as safe `?TaskName` by the
+calling task and other tasks having a chance to be invoked.
+The same convention works for task names in command lines.
 
 In addition to tasks, build scripts may define special script blocks which
 are invoked as described below:

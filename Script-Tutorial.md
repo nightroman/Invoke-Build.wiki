@@ -309,14 +309,15 @@ but still invoked later when its condition gets true.
 ### Safe task references and errors
 
 If a task throws an exception or writes a terminating error then the whole
-build fails unless the task is referenced as safe `(job Task -Safe)` by the
-calling task and all other tasks having a chance to be invoked in this build.
+build fails unless the task is referenced as safe `?TaskName` by the
+calling task and other tasks having a chance to be invoked.
+The same convention works for task names in command lines.
 
 The helper `error` (alias of `Get-BuildError`) is used in order to get errors
 of tasks called safe. Note that `error` is useless with unsafe references
 because the whole build stops on failures.
 
-In this example *Task2* calls *Task1* safe and then analyses its errors:
+In this example *Task2* calls *Task1* safe and then checks for its error:
 
 ```powershell
 task Task1 {
@@ -324,7 +325,7 @@ task Task1 {
     ...
 }
 
-task Task2 (job Task1 -Safe), {
+task Task2 ?Task1, {
     if (error Task1) {
         # Task1 failed
         ...

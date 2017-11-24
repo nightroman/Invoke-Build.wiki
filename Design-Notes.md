@@ -73,7 +73,8 @@ hidden by the alias of `Add-BuildTask`.
 
 Tasks do not have an option like "continue on error". A task does not know
 whether or not its failure is fatal for a build. It is a caller of a task
-decides, i.e. another task, and such an option is provided.
+decides, i.e. another task or some `Invoke-Build` command. Append "?" to
+a task reference in order to allow its failures.
 
 Example. The task *Help* makes help files. It is referenced by two other tasks:
 
@@ -82,14 +83,15 @@ task Help {<# make help files #>}
 
 task Package ..., Help, {<# make a package #>}
 
-task Test ..., (job Help -Safe), {<# invoke tests #>}
+task Test ..., ?Help, {<# invoke tests #>}
 ```
 
 The task *Package* is supposed to fail if *Help* fails. So *Package* references
-*Help* normally.
+*Help* normally as `"Help"`.
 
 The task *Test* is not supposed to fail if help files are not created, tests
-should be invoked anyway. That is why *Test* uses a safe reference to *Help*.
+should be invoked anyway. That is why *Test* uses a safe reference to *Help*
+as `"?Help"`.
 
 ---
 ### Removed parameters
