@@ -56,15 +56,15 @@ if a build completes. Other exit codes are for failures.
 Example batch file:
 
 ```batchfile
-powershell -NoProfile -Command "Invoke-Build ..."
-if ERRORLEVEL 1 goto fail
+powershell -NoProfile -Command Invoke-Build ...
+if ERRORLEVEL 0 goto OK
 
-echo Build succeeded.
-exit /b 0
-
-:fail
 echo Build FAILED.
 exit /b %ERRORLEVEL%
+
+:OK
+echo Build completed.
+exit /b 0
 ```
 
 ----
@@ -75,7 +75,7 @@ is needed for failure detection, this task fails when Invoke-Build fails (due
 to non zero exit code).
 
 ```xml
-<Exec Command='powershell -NoProfile "Invoke-Build ..."'/>
+<Exec Command='powershell -NoProfile -Command Invoke-Build ...'/>
 ```
 
 Or you can use *PostBuildEvent* in Visual Studio projects (MSBuild scripts).
@@ -84,7 +84,7 @@ fails if Invoke-Build fails.
 
 ```xml
 <PropertyGroup>
-    <PostBuildEvent>powershell -NoProfile "Invoke-Build ..."</PostBuildEvent>
+    <PostBuildEvent>powershell -NoProfile -Command Invoke-Build ...</PostBuildEvent>
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
 </PropertyGroup>
 ```
@@ -92,7 +92,7 @@ fails if Invoke-Build fails.
 ### How to fail in scripts
 
 There are several ways to cause failures with more or less important
-differences in errors.
+differences in information about error code location.
 
 ----
 #### assert and equals
@@ -108,7 +108,7 @@ task Example {
 
 In test-like tasks consider using `equals X Y` instead of `assert (X -eq Y)`.
 It is easier to type, it avoids subtle PowerShell conversions, and its error
-message shows object values and types.
+message shows different object values and types.
 
 Errors from `assert` and `equals` emphasize failures caused by unexpected
 conditions. Each error points to the line of code where `assert` or `equals`

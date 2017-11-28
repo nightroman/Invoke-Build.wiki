@@ -135,6 +135,14 @@ NB: Cmdlet binding is needed for `*Die`.
 
 It adds the current error `$_` info to `Result.Errors`.
 
+v4.1.0 It also prints the error info, #106.
+It is called as soon as an error happens (simple and robust in all scenarios).
+We used to delay some errors in order to avoid kind of "duplicated information" (complex and not good with some hosts and redirection).
+
+It is mostly called from `*Task` (condition, IO, action).
+And it is called once in the main catch if no errors exist.
+It means tasks are not failed so it is a preprocessing error.
+
 ***
 ### `*My` tells if the current error is internal
 
