@@ -1,8 +1,7 @@
 
 Invoke-Build invokes a build script, the default or specified by the parameter
-`File`, with specified tasks and script parameters. `$ErrorActionPreference` is
-set to `Stop`, the current location is set to the build script directory. The
-script declares its parameters, sets variables, and defines at least one `task`.
+`File`, with specified tasks and script parameters. The script declares its
+parameters, sets variables, and defines at least one `task`.
 
 Then Invoke-Build invokes tasks as follows:
 
@@ -48,10 +47,10 @@ The same convention works for task names in command lines.
 In addition to tasks, build scripts may define special script blocks which
 are invoked as described below:
 
-- `Enter-Build {}` - before all tasks
-- `Exit-Build {}` - after all tasks
+- `Enter-Build {}` - before the first tasks
+- `Exit-Build {}` - after the last tasks
 - `Enter-BuildTask {}` - before each task
 - `Exit-BuildTask {}` - after each task
 - `Enter-BuildJob {}` - before each task action
 - `Exit-BuildJob {}` - after each task action
-- `Set-BuildHeader {param($path)}` - on writing task headers
+- `Set-BuildHeader {param($Path)}` - on writing task headers

@@ -64,7 +64,7 @@ Here is its impressive [task graph](https://i1.wp.com/www.the-little-things.net/
 
 A bash inspired readline implementation for PowerShell.
 
-[lzybkr/PSReadLine/PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadline.build.ps1)
+[lzybkr/PSReadLine/PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadLine.build.ps1)
 
 - The script uses incremental tasks to avoid unnecessary build steps.
 - Splatting of `Inputs` and `Outputs` is used for better task readability.

@@ -1,9 +1,8 @@
 
 Invoke-Build was inspired by [psake](https://github.com/psake/psake).
-psake did not work in all required scenarios and it was not easy to adjust.
-
-As far as another tool was needed anyway, Invoke-Build was born with some new
-features, similar features implemented differently, and some features dropped.
+It inherited the best parts, redesigned some others, added many new.
+As a result, it is easier to use, more robust, and build scripts are
+closer to valilla PowerShell.
 
 [Convert-psake.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Convert-psake.ps1)
 converts psake scripts to Invoke-Build. Its comments provide conversion
@@ -15,14 +14,14 @@ guidelines for manual conversion or adjustments after automatic.
 - Invoke-Build is implemented as a script, not a module function. As a result,
   each build is invoked in its script scope. Tasks naturally share build script
   parameters, variables, functions, and aliases and can explicitly specify the
-  build scope using the prefix *script*.
+  build scope by the standard prefix *script*.
 
 - Build script parameters are defined using the usual `param` syntax. They are
-  passed directly in Invoke-Build, thanks to its dynamic parameters propagated
-  from a script. Code completion supports such parameters, too.
+  passed directly in Invoke-Build as if they are its own. Code completion of
+  parameters works, too.
 
 - Invoke-Build maintains its state in its script scope. When a build completes
-  all data and service functions are gone. Environment variables like *Path*
+  all data and service functions are gone. Environment variables like *PATH*
   are not changed, even temporarily.
 
 - As many other build tools, Invoke-Build supports incremental tasks with
@@ -50,7 +49,7 @@ guidelines for manual conversion or adjustments after automatic.
 
 - Invoke-Build does not use the concept of a single *Framework* because scripts
   may use tools from several frameworks. Instead, it provides the command `use`
-  which helps to create aliases for framework tools.
+  which helps to create aliases for various tools.
 
 - Invoke-Build allows task redefinitions with messages about each case. MSBuild
   allows target redefinitions and PowerShell allows function redefinitions.
@@ -67,35 +66,33 @@ guidelines for manual conversion or adjustments after automatic.
 
 - Invoke-Build allows definition of new tasks with specific features and new
   parameters. E.g. `check` for check-lists, `repeat` for periodically invoked,
-  `retry` for retrying failed tasks, `test` for tasks allowed to fail, and etc.
+  `retry` for retrying failed tasks, `ask` for tasks with confirmations, ...
 
 ---
 ### Task differences
 
 - New parameters
-    - `Inputs`, `Outputs`, and `Partial` are for incremental tasks.
-    - `Before` and `After` allow alteration of other tasks.
-    - `Data`, `Done`, and `Source` for custom tasks.
+    - `Inputs`, `Outputs`, and `Partial` for incremental tasks.
+    - `Before` and `After` for alteration of other tasks.
+    - `Data`, `Done`, and `Source` for extensions.
 
 - Parameters `Depends`, `PreAction`, `Action`, and `PostAction` are replaced
-  with `Jobs`, the name is normally omitted, the list of referenced tasks and
-  own actions. Note that referenced tasks may be specified after actions, too.
+  with `Jobs`, the list of referenced tasks and own actions. Note that tasks
+  may be specified after actions, somewhat unique feature among build tools.
+
+- `PostCondition` is not used. The similar code is an `assert` in an extra
+  action, thanks to `Jobs`: `task ... {main action}, {assert (...)}`.
 
 - The parameter `If` is used instead of `PreCondition`. In addition to a script
   block evaluated on task invocation it accepts objects, results of expressions
-  evaluated on adding tasks. Such expressions may catch potential issues before
-  invoking tasks.
+  evaluated on adding tasks. Expressions may catch potential issues earlier.
 
-- `PostCondition` is not used. The similar action is an `assert` in the end
-  of a task. It can be added as a separate job, too: `task ... {main code},
-  {assert (...)}`.
-
-- `ContinueOnError` is not used. A caller of a faulty task decides if its
-  failure is safe and uses "?": `task DependsOnFaulty ?FaultyTask, ...`.
-  This convention also works for task names in command lines.
+- `ContinueOnError` is not used. A caller of a task decides if its failure is
+  safe and uses "?": `task DependsOnFaulty ?FaultyTask, ...`. This also works
+  for task names in build command lines, another unique feature.
 
 - `RequiredVariables` is not used. Instead, commands `requires` and `property`
-  are used where appropriate in a script, task, or function code.
+  are used where appropriate in a script and its tasks.
 
 - The documentation comment `# Synopsis: ...` is used instead of `Description`.
   It is easier to compose and read and avoids data irrelevant for builds. Help
