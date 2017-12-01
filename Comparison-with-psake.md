@@ -2,7 +2,7 @@
 Invoke-Build was inspired by [psake](https://github.com/psake/psake).
 It inherited the best parts, redesigned some others, added many new.
 As a result, it is easier to use, more robust, and build scripts are
-closer to valilla PowerShell.
+closer to vanilla PowerShell.
 
 [Convert-psake.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Convert-psake.ps1)
 converts psake scripts to Invoke-Build. Its comments provide conversion
@@ -92,7 +92,7 @@ guidelines for manual conversion or adjustments after automatic.
   for task names in build command lines, another unique feature.
 
 - `RequiredVariables` is not used. Instead, commands `requires` and `property`
-  are used where appropriate in a script and its tasks.
+  are used where appropriate in scripts and tasks.
 
 - The documentation comment `# Synopsis: ...` is used instead of `Description`.
   It is easier to compose and read and avoids data irrelevant for builds. Help
