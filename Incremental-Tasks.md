@@ -129,21 +129,20 @@ tasks with all parameters except `Name` defined in the inline hashtable:
 function taskx($Name, $Param) {task $Name @Param -Source $MyInvocation}
 
 # Synopsis: Complex task with parameters as a hashtable.
-taskx MakeDocs @{
+taskx TestAndAnalyse @{
     Inputs = {
-        Get-Item *.md
+        Get-ChildItem . -Recurse -Include *.ps1, *.psm1
     }
     Outputs = {
-        Get-Item *.htm
+        'Analyzer.log'
     }
-    Partial = $true
-    Jobs = 'Task1', {
-        #...
+    Jobs = Test, {
+        Invoke-ScriptAnalyzer > Analyser.log
     }
 }
 
 # Synopsis: Simple task with usual parameters.
-task Task1 {
-    #...
+task Test -If (!$SkipTests) {
+    Invoke-Pester
 }
 ```
