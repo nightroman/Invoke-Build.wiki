@@ -37,9 +37,17 @@ Build start time.
 
 Build duration, `[timespan]`.
 
-    Error = $null
+    Error = 'Invalid arguments.'
 
-Null or the build failure error.
+The build failure error.
+It is null when the build completes.
+
+The default is a surrogate string error available in the build result on invalid arguments.
+The actual error should be caught by `try/catch`, this one is for simple checks like `if ($Result.Error) ...`.
+
+Why is this surrogate? Because IB cannot handle all invalid arguments anyway.
+For example, invalid script parameters cause errors in PowerShell, not in IB.
+Thus, `try/catch` must be used in order to handle all possible errors.
 
 **Private engine state**
 

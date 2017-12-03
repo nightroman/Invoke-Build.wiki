@@ -38,14 +38,17 @@ catch {
 }
 ```
 
-**DO NOT**
+**Notes**
 
 Do not use `Invoke-Build ... -ErrorAction ...`, it is not designed to work as
 one may expect.
 
-Do not use `Invoke-Build ... -Safe -Result result` alone in order to catch all
-build failures. This is designed for runtime errors. Preprocessing errors are
-not covered by `Safe`.
+Do not use `Invoke-Build ... -Safe` in order to suppress all build failures.
+`Safe` works for errors in started builds. Invalid calls are not covered.
+
+The only reliable way to handle all errors consistently is `try/catch`.
+Invalid arguments cause errors in PowerShell, not Invoke-Build.
+Ditto if the command Invoke-Build itself is not available.
 
 ----
 #### Batch script

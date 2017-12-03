@@ -127,9 +127,9 @@ Plot
 NB: Cmdlet binding is needed for `*Die`.
 
 ***
-### `*AddError` adds an error to the result
+### `*Fail` adds an error to the result
 
-    function *AddError($T)
+    function *Fail($T)
     $T - failed task
     $_ - current error in the parent catch block
 
