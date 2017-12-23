@@ -240,6 +240,8 @@ It is called on preprocessing for tasks with parameters `Before` and `After`.
 
 NB: Cmdlet binding is needed for `*Die`.
 
+NB: v5.0.0 `$J` is `[string[]]` (from `-After` and `-Before`), so `*Job` cannot fail.
+
 ***
 ### `*Save` saves the persistent build checkpoint
 

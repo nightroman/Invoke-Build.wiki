@@ -220,6 +220,31 @@ with faster `$PSCmdlet.GetVariableValue($Name)`.
 - It is suitable for making more informative task output.
 - *Show-BuildTree.ps1* uses it as well via dot-sourcing IB.
 
+Plot:
+
+    # get the task file name
+    $f = ($I = $Task.InvocationInfo).ScriptName
+
+    # create the cache of file text lines (T) and comment tokens (C)
+    if (!($d = $Hash[$f])) {
+        $Hash[$f] = $d = @{T = Get-Content -LiteralPath $f; C = @{}}
+        foreach($_ in [System.Management.Automation.PSParser]::Tokenize($d.T, [ref]$null)) {
+            if ($_.Type -eq 15) {$d.C[$_.EndLine] = $_.Content}
+        }
+    }
+
+    # starting from the line before the task and going backwards, do
+    for($n = $I.ScriptLineNumber; --$n -ge 1) {
+
+        # if it is a comment
+        if ($c = $d.C[$n]) {
+            # if it has a synopsis, return it
+            if ($c -match '(?m)^\s*#*\s*Synopsis\s*:(.*)') {return $Matches[1].Trim()}}
+
+        # else continue if it is an empty line
+        elseif ($d.T[$n - 1].Trim()) {break}
+    }
+
 ***
 ### `Resolve-MSBuild` (*Resolve-MSBuild.ps1*)
 

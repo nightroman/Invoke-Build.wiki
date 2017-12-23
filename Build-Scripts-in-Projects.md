@@ -70,15 +70,6 @@ A bash inspired readline implementation for PowerShell.
 - Splatting of `Inputs` and `Outputs` is used for better task readability.
 
 ---
-### OneBuild
-
-[lholman/OneBuild/OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
-
-*OneBuild* is a modular set of convention based .NET solution build scripts
-written in PowerShell, relying on *Invoke-Build* for task automation. See
-[OneBuild](https://github.com/lholman/OneBuild) for more details.
-
----
 ### PowerShellTraps
 
 [PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
@@ -123,14 +114,14 @@ Some red-gate projects use Invoke-Build scripts:
 ---
 ### PowerShell/vscode-powershell
 
-[PowerShell/vscode-powershell/vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/develop/vscode-powershell.build.ps1)
+[PowerShell/vscode-powershell/vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/master/vscode-powershell.build.ps1)
 
 PowerShell extension for Visual Studio Code.
 
 ---
 ### PowerShell/PowerShellEditorServices
 
-[PowerShell/PowerShellEditorServices/PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/develop/PowerShellEditorServices.build.ps1)
+[PowerShell/PowerShellEditorServices/PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/master/PowerShellEditorServices.build.ps1)
 
 Common functionality across multiple editors.
 
@@ -144,7 +135,7 @@ PowerShell module designed for generating user interfaces from PowerShell module
 ---
 ### PowerShell/PSScriptAnalyzer
 
-[PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/development/.build.ps1)
+[PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/master/.build.ps1)
 
 PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
 
@@ -161,3 +152,15 @@ A cross-platform, minimalist web framework for PowerShell Core 6.
 [MathieuBuisson/PSCodeHealth/PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
 
 PowerShell module gathering PowerShell code quality and maintainability metrics.
+
+<!--
+
+### OneBuild
+
+[lholman/OneBuild/OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
+
+*OneBuild* is a modular set of convention based .NET solution build scripts
+written in PowerShell, relying on *Invoke-Build* for task automation. See
+[OneBuild](https://github.com/lholman/OneBuild) for more details.
+
+-->
