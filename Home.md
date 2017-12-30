@@ -15,7 +15,6 @@ Concepts are similar to psake and MSBuild.
 * [[Persistent Builds]]
 * [[Portable Build Scripts]]
 * [[Using for Test Automation]]
-* [[Dot Sourcing Build Features]]
 * [[Debugging Tips]]
 * [[VSCode Tips]]
 
