@@ -22,7 +22,7 @@ It converts the specified path to full depending on the current PowerShell locat
 Without arguments it gets the current location.
 
 ***
-### `*Die` throws a terminating error
+### `*Die` and `*Fin` throw terminating errors
 
     function *Die($M, $C=0)
     $M - error message, [object] converted to [string] as "$M"
@@ -35,31 +35,26 @@ Without arguments it gets the current location.
             8  InvalidResult
             13 ObjectNotFound
 
-(1) `*Die` is used in the engine code which is called from user code.
+`*Die` is used in public functions designed for calls from scripts.
 Unlike `throw`, it throws an error which points to the caller.
-And it sets the specified error category.
+It also sets some error category.
 
-(2) It looks like `throw` includes the message in `CategoryInfo` and `FullyQualifiedErrorId`.
-In category `CategoryInfo` it may be truncated. In v5 this may be done with ellipses in the middle (why?).
-This is relatively fine for short one-liner messages. Still, why repeat the message almost 3 times?
-But long and especially multi-line messages result in ugly formatting, especially when truncated.
+Important: `*Die` has no cmdlet binding but its callers, i.e. engine functions, must have.
 
-So, `*Die` is useful not just in public functions called by user code (1).
-Use it in order to make errors neat (2), e.g. errors created by `*Error` or with `*At`.
+`*Fin` (end, fail internally) is used for the internal failures.
+For example, error in `*IO` which is called from `*Task`, not from a script directly.
+
+Important: `*Fin` uses cmdlet binding. Callers have no such restrictions.
+
+**Avoid raw throw**
+
+It looks like `throw` includes the error message in `CategoryInfo` and `FullyQualifiedErrorId`.
+In category `CategoryInfo` it may be truncated. In v5 this may be done with ellipses in the middle.
+Long and especially multi-line messages result in ugly formatting.
 
 NB:
-Do not use `*Die` in the main try-block, use just `throw` (or `Write-Error` perhaps?).
-It does not trigger the main `catch`, see
+In the main try-block, use `*Fin` because `*Die` does not trigger the main `catch`, see
 [PowerShellTraps/ThrowTerminatingError](https://github.com/nightroman/PowerShellTraps/tree/master/Basic/ThrowTerminatingError/Catch-is-not-called).
-Note, it is fine to use `*Die` in advanced functions called from the main try-block, e.g. [#67].
-
-NB: [#67]
-`*Check` and `*Amend` use `*Die` in order to produce cleaner errors.
-
-NB:
-Functions with `*Die` must be advanced.
-But `*Die` itself must be simple.
-
 
 ***
 ### `*Run` runs a command with some extras
@@ -94,9 +89,9 @@ line separator `\n` instead of `\r\n`. This is fixed in v3. But for v2 we keep
 `Trim()` in order to remove the leading `\n`.
 
 ***
-### `*Error` makes error text
+### `*Msg` message with source location
 
-    function *Error($M, $I)
+    function *Msg($M, $I)
     $M - error message
     $I - anything with the property InvocationInfo
 
@@ -109,7 +104,7 @@ To avoid using x-plat dependent line separator.
 ***
 ### `*Check` checks jobs for missing references and cycles
 
-    function *Check([Parameter()]$J, $T, $P=@())
+    function *Check($J, $T, $P=@())
     $J - jobs to check
     $T - parent task, omitted for root jobs
     $P - parent tasks for cycle checks, omitted for root jobs
@@ -124,12 +119,10 @@ Plot
             *Die "Cyclic reference"
         call *Check with the task jobs, the task, parents with this task added
 
-NB: Cmdlet binding is needed for `*Die`.
-
 ***
-### `*Fail` adds an error to the result
+### `*Err` adds an error to the result
 
-    function *Fail($T)
+    function *Err($T)
     $T - failed task
     $_ - current error in the parent catch block
 
@@ -231,23 +224,14 @@ But it is compact and this is better for scenarios without failures.
 ***
 ### `*Amend` amends task jobs on preprocessing
 
-    function *Amend([Parameter()]$X, $J, $B)
+    function *Amend($X, $J, $B)
     $X -- an extra task to be added to tasks specified by $J
     $J | $X.Before | $X.After tasks
     $B | 1 -- Before | 0 -- After
 
 It is called on preprocessing for tasks with parameters `Before` and `After`.
 
-NB: Cmdlet binding is needed for `*Die`.
-
 NB: v5.0.0 `$J` is `[string[]]` (from `-After` and `-Before`), so `*Job` cannot fail.
-
-***
-### `*Save` saves the persistent build checkpoint
-
-    function *Save
-
-It exports persistent build data to the checkpoint file.
 
 ***
 ### `*Help` gets task help object
@@ -348,10 +332,6 @@ NB: checks for `Exists` [#69](https://github.com/nightroman/Invoke-Build/issues/
 
 This function is the engine's heart, it invokes tasks.
 
-A task name may come as an IB parameter, its capitalization may differ from
-the original in a script. Thus, use it once to get the task object, then use
-the task name from the object.
-
 Obtain the task object by name from the build list. Do not check for null, it
 should exist. Create this task path from the parent path, it is for the log.
 
@@ -363,18 +343,13 @@ If it is false then return.
 If it fails then catch and store the error + decorate the task as invoked, then re-throw.
 
 Q: To fail or not if it is a safe call?
-We think failures in `If` are fatal.
+We think failures in `If` should be fatal.
 
 Process task jobs in a `try` block.
 
 **CASE:** Job is a task reference
 
-Call the dependent task. If OK go to the next job.
-
-Catch:
-Call `*Unsafe`.
-If true then re-throw.
-Else log the error with source info and go to the next job.
+Call the referenced task and go to the next job.
 
 **CASE:** Job is a script block
 
