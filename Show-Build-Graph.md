@@ -1,8 +1,14 @@
 
+[Show-BuildDgml.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Show-BuildDgml.ps1
 [Show-BuildGraph.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Show-BuildGraph.ps1
 
-The script *[Show-BuildGraph.ps1]* visualizes build script task dependencies
-using *dot.exe*, the tool from [Graphviz](http://graphviz.org).
+Build task graphs can be generated and visualized by the following scripts
+
+- *[Show-BuildDgml.ps1]* generates DGML and opens it in Visual Studio (see
+  Visual Studio features: Individual components \ Code tools \ DGML editor).
+  The DGML editor provides handy interactive tools for viewing and analysis.
+- *[Show-BuildGraph.ps1]* generates DOT and converts it to PDF or images using
+  *dot.exe* of [Graphviz](http://graphviz.org).
 
 For example, here is the build task graph created for the build script of this
 project. Note that tasks with own code are shown as boxes, tasks that simply
