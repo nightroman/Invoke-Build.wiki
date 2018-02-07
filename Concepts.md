@@ -111,3 +111,15 @@ order to avoid some tedious coding.
 * `equals` verifies that two specified objects are equal.
 * `property` gets a session or environment variable.
 * `requires` checks for the required build assets.
+
+---
+### Active documentation
+
+Build script tasks naturally describe what actions are supposed to be performed
+for a project, even if they are not documented explicitly. Supportive tools get
+this information in various ways.
+
+- `Invoke-Build ?` shows all available tasks with their jobs and optional synopses from comments.
+- `Invoke-Build ... -WhatIf` gets more detailed preview of tasks and jobs to be invoked.
+- `Show-BuildDgml` and `Show-BuildGraph` represent task relation graphs visually.
+- `Show-BuildTree` shows task trees as text.

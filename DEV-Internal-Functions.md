@@ -65,7 +65,7 @@ In the main try-block, use `*Fin` because `*Die` does not trigger the main `catc
 
 It invokes commands with the current location set to the build root.
 Commands are normally some user code called on various build blocks.
-If `$_` is null or `$WhatIf` the command is ignored.
+If `$_` is null the command is ignored.
 
 The parameter `$_` is the only extra variable exposed to user code.
 As documented, we do not hide `$_`.
