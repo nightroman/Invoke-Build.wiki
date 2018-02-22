@@ -17,7 +17,7 @@ then they break into the debugger when hit, otherwise the task just works.
 
 Alternatively, you can invoke the script directly from the integrated console
 or register it as one of *PowerShell.ShowAdditionalCommands* and choose it
-there. Currently [#258], save changes manually before invoking.
+there.
 
 How to register commands. Create or open your VSCode profile (see `$profile`)
 and add one or two commands:

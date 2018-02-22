@@ -326,3 +326,22 @@ The stored warning object properties
     Message = $Message # warning message
     File = $BuildFile  # current build file
     Task = ${*}.Task   # current build task or null
+
+***
+### Invoke-TaskFromVSCode.ps1
+
+    trap {$PSCmdlet.ThrowTerminatingError($_)}
+
+-- is bad for throw in tasks, errors point to `Invoke-TaskFromVSCode`, not to `throw`.
+
+    try {
+    } catch {if ($_.InvocationInfo.ScriptName -eq $MyInvocation.ScriptName) {$PSCmdlet.ThrowTerminatingError($_)} throw}
+
+-- is bad for running from `x.txt`, errors point to "useless" internal code inside `Invoke-TaskFromVSCode`.
+
+Lesson: this works fine:
+
+    try {
+    } catch {if ($_.InvocationInfo.ScriptName -like '*Invoke-TaskFromVSCode.ps1') {$PSCmdlet.ThrowTerminatingError($_)} throw}
+
+Perhaps VSCode paths are formatted differently, so that `$_.InvocationInfo.ScriptName -eq $MyInvocation.ScriptName` is not reliable.
