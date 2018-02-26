@@ -16,8 +16,16 @@ example input is a set of *.cs* files and the output is an assembly file
 Here is an incremental task template:
 
 ```powershell
-task Name -Inputs ... -Outputs ... [-Jobs] {
-    ...
+task Name -Inputs ... -Outputs ... [-Jobs] { ... }
+```
+
+or using the alternative task syntax:
+
+```powershell
+task Name @{
+    Inputs = ...
+    Outputs = ...
+    Jobs = { ... }
 }
 ```
 
@@ -101,48 +109,27 @@ task Build -Inputs { Get-Item *.cs } -Outputs Library.dll {
 ---
 ### Composing tasks
 
-Inputs and outputs are often not trivial script blocks. If this is the case
-then use a hashtable which defines task parameters and splatting in the task:
+Inputs and outputs are often not trivial script blocks and normal task syntax
+may be hard to compose and read. If this is the case use a hashtable to define
+task parameters in addition to the task name:
 
 ```powershell
-# Define complex parameters as a hashtable before a task.
-$param = @{
-    Inputs = {
-        ...
-    }
-    Outputs = {
-        ...
-    }
-}
-
-# Use the hashtable as task parameters (all or some).
-task Name @param {
-    ...
-}
-```
-
-Alternatively, define the following helper function and use it for complex
-tasks with all parameters except `Name` defined in the inline hashtable:
-
-```powershell
-# Helper for tasks with complex parameters composed as hashtables
-function taskx($Name, $Param) {task $Name @Param -Source $MyInvocation}
-
 # Synopsis: Complex task with parameters as a hashtable.
-taskx TestAndAnalyse @{
+task TestAndAnalyse @{
+    If = !$SkipAnalyse
     Inputs = {
         Get-ChildItem . -Recurse -Include *.ps1, *.psm1
     }
     Outputs = {
-        'Analyzer.log'
+        'Analyser.log'
     }
-    Jobs = Test, {
-        Invoke-ScriptAnalyzer > Analyser.log
+    Jobs = 'Test', {
+        Invoke-ScriptAnalyzer . > Analyser.log
     }
 }
 
 # Synopsis: Simple task with usual parameters.
-task Test -If (!$SkipTests) {
+task Test -If (!$SkipTest) {
     Invoke-Pester
 }
 ```

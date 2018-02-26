@@ -11,9 +11,18 @@ there are referenced tasks then they are invoked in any case.
 Here is a partial incremental task template:
 
 ```powershell
-task Name -Partial -Inputs ... -Outputs ... [-Jobs] {process{
-    ...
-}}
+task Name -Partial -Inputs ... -Outputs ... [-Jobs] {process{ ... }}
+```
+
+or using the alternative task syntax:
+
+```powershell
+task Name @{
+    Partial = $true
+    Inputs = ...
+    Outputs = ...
+    Jobs = {process{ ... }}
+}
 ```
 
 It uses the switch `Partial`, defines the inputs and outputs expressions and
@@ -123,36 +132,8 @@ and `$Outputs` instead of `$_` and `$2`.
 ### Full example
 
 ```powershell
-# Task IO parameters
-$ConvertMarkdown = @{
-    Inputs = {
-        Get-Item *.md, *.markdown
-    }
-    Outputs = {
-        process{
-            [System.IO.Path]::ChangeExtension($_, 'htm')
-        }
-    }
-}
-
 # Synopsis: Converts *.md and *.markdown files to *.htm
-task ConvertMarkdown @ConvertMarkdown -Partial {
-    process{
-        exec { pandoc.exe $_ --standalone --quiet --from=markdown_strict "--output=$2" }
-    }
-}
-```
-
-The parameter splatting `@ConvertMarkdown` is used in order to make the code
-easier to compose and read. It is possible to specify `-Inputs {...} -Outputs
-{...}` directly on the task definition, it is up to a developer.
-
-See also "Composing tasks" [[Incremental Tasks]] for the one-liner helper
-`taskx` for using the inline hashtable syntax:
-
-```powershell
-# Synopsis: Converts *.md and *.markdown files to *.htm
-taskx ConvertMarkdown @{
+task ConvertMarkdown @{
     Partial = $true
     Inputs = {
         Get-Item *.md, *.markdown
@@ -164,8 +145,14 @@ taskx ConvertMarkdown @{
     }
     Jobs = {
         process{
-            exec { pandoc.exe $_ --standalone --quiet --from=markdown_strict "--output=$2" }
+            exec { pandoc.exe $_ --standalone --quiet --from=gfm "--output=$2" }
         }
     }
 }
 ```
+
+Note that in the above example the task is defined with a hashtable where keys
+and values are task parameter names and values in addition to the task name.
+This task syntax may be easier to compose and read. It is possible to specify
+`-Partial`, `-Inputs `, and `-Outputs` as usual task parameters, this is up to
+an author.
