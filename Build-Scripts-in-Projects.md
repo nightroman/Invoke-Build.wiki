@@ -133,13 +133,6 @@ Common functionality across multiple editors.
 PowerShell module designed for generating user interfaces from PowerShell modules.
 
 ---
-### PowerShell/PSScriptAnalyzer
-
-[PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/master/.build.ps1)
-
-PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
-
----
 ### PowerShell/Polaris
 
 [PowerShell/Polaris/Polaris.build.ps1](https://github.com/PowerShell/Polaris/blob/master/Polaris.build.ps1)
@@ -154,7 +147,6 @@ A cross-platform, minimalist web framework for PowerShell Core 6.
 PowerShell module gathering PowerShell code quality and maintainability metrics.
 
 <!--
-
 ### OneBuild
 
 [lholman/OneBuild/OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
@@ -162,5 +154,12 @@ PowerShell module gathering PowerShell code quality and maintainability metrics.
 *OneBuild* is a modular set of convention based .NET solution build scripts
 written in PowerShell, relying on *Invoke-Build* for task automation. See
 [OneBuild](https://github.com/lholman/OneBuild) for more details.
+-->
 
+<!--
+### PowerShell/PSScriptAnalyzer
+
+[PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/master/.build.ps1)
+
+PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
 -->
