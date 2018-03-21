@@ -109,6 +109,7 @@ order to avoid some tedious coding.
 * `exec` invokes an application and checks for its exit code.
 * `assert` tests a condition and fails if it is not true.
 * `equals` verifies that two specified objects are equal.
+* `remove` removes the specified temporary build items.
 * `property` gets a session or environment variable.
 * `requires` checks for the required build assets.
 

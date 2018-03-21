@@ -246,6 +246,12 @@ Plot:
     }
 
 ***
+### `Remove-BuildItem` (alias `remove`)
+
+It is the robust alternative to `Remove-Item ... -Force -Recurse -ErrorAction Ignore`,
+see [#123](https://github.com/nightroman/Invoke-Build/issues/123)
+
+***
 ### `Resolve-MSBuild` (*Resolve-MSBuild.ps1*)
 
 Script functions are used in order to mock on testing.
