@@ -85,7 +85,8 @@ parameter *Task* of *Invoke-Build.ps1*. It can be used for reading only.
 
 It is the current task being processed. It is available for script blocks
 defined by parameters `If`, `Inputs`, `Outputs`, `Jobs` and by blocks
-`Enter|Exit-BuildTask`, `Enter|Exit-BuildJob`, `Set-BuildHeader`.
+`Enter|Exit-BuildTask`, `Enter|Exit-BuildJob`, `Set-BuildHeader`,
+`Set-BuildFooter`.
 
 The following properties are available for reading:
 

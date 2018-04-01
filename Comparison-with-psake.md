@@ -58,8 +58,9 @@ guidelines for manual conversion or adjustments after automatic.
   the build, each task, and each job. Each `Exit-*` is always called if its
   pair `Enter-*` is called.
 
-- Configurations are not used. Custom task headers are defined in build scripts
-  by `Set-BuildHeader`. Blocks `Enter-*` and `Exit-*` may write data as well.
+- Configurations are not used. Custom task headers and footers are defined in
+  build scripts by `Set-BuildHeader` and `Set-BuildFooters`. Blocks `Enter-*`
+  and `Exit-*` may write some header/footer like information as well.
 
 - Invoke-Build takes care of hiding its variables from user code. Otherwise
   exposed variables in some cases affect user code unexpectedly.

@@ -54,3 +54,4 @@ are invoked as described below:
 - `Enter-BuildJob {}` - before each task action
 - `Exit-BuildJob {}` - after each task action
 - `Set-BuildHeader {param($Path)}` - on writing task headers
+- `Set-BuildFooter {param($Path)}` - on writing task footers
