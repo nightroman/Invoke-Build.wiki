@@ -133,13 +133,6 @@ Common functionality across multiple editors.
 PowerShell module designed for generating user interfaces from PowerShell modules.
 
 ---
-### PowerShell/Polaris
-
-[PowerShell/Polaris/Polaris.build.ps1](https://github.com/PowerShell/Polaris/blob/master/Polaris.build.ps1)
-
-A cross-platform, minimalist web framework for PowerShell Core 6.
-
----
 ### PSCodeHealth
 
 [MathieuBuisson/PSCodeHealth/PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
@@ -162,4 +155,12 @@ written in PowerShell, relying on *Invoke-Build* for task automation. See
 [PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/master/.build.ps1)
 
 PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
+-->
+
+<!--
+### PowerShell/Polaris
+
+[PowerShell/Polaris/Polaris.build.ps1](https://github.com/PowerShell/Polaris/blob/master/Polaris.build.ps1)
+
+A cross-platform, minimalist web framework for PowerShell Core 6.
 -->
