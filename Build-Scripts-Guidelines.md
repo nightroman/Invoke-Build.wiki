@@ -6,14 +6,15 @@ They are not rules, scripts may work fine even if they do not follow.
 ### Use Enter-Build or check $WhatIf for initialization
 
 Build scripts often use some initialization code invoked before tasks. If it is
-just about setting a few script scope variables then it's fine to do this in
+just about setting a few script scope variables then it is fine to do this in
 the script body, usually before the first task.
 
-But for heavier jobs like loading modules or changing something outside the
-script consider using `Enter-Build`, the special block invoked before tasks.
-Note that it is invoked the script scope, almost as if its code is there.
-Alternatively, you may check the build variable `$WhatIf -eq $false` for
-invoking your initialization code.
+But for heavier jobs like loading modules or changing things outside consider
+using `Enter-Build`, the special block invoked before tasks. Note that it is
+invoked in the script scope, almost as if its code is there.
+
+Alternatively, you may check the build variable `$WhatIf -eq $false` in order
+to invoke your initialization code.
 
 Why is this needed? Because build scripts are not always invoked for running.
 They may be invoked just for getting task information or code completion.
@@ -48,12 +49,12 @@ task Task1 {
 For getting the build directory, use the predefined variable `$BuildRoot`.
 Avoid similar variables, especially newly created, for the same thing.
 
-The engine sets the current location to `$BuildRoot` before invoking tasks.
+The engine sets the current location to `$BuildRoot` before invoking each task.
 That is why use of `$BuildRoot` is more consistent than use of other variables.
 
-By default `$BuildRoot` is the build script directory. If it should be
-different then change `$BuildRoot` in the beginning of your script. Then all
-tasks may rely on the new custom `$BuildRoot` maintained current by the engine.
+By default `$BuildRoot` is the build script directory. You may change it in the
+beginning of your script. Then all tasks may rely on the new custom build root
+maintained current by the engine.
 
 DO
 
