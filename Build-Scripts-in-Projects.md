@@ -60,11 +60,11 @@ It puts together a lot of typical project tasks with complex relations.
 Here is its impressive [task graph](https://i1.wp.com/www.the-little-things.net/wp-content/uploads/2016/07/buildgraph.gif).
 
 ---
-### PSReadLine
+### lzybkr/PSReadLine
 
 A bash inspired readline implementation for PowerShell.
 
-[lzybkr/PSReadLine/PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadLine.build.ps1)
+[PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadLine.build.ps1)
 
 - The script uses incremental tasks to avoid unnecessary build steps.
 - Splatting of `Inputs` and `Outputs` is used for better task readability.
@@ -114,30 +114,37 @@ Some red-gate projects use Invoke-Build scripts:
 ---
 ### PowerShell/vscode-powershell
 
-[PowerShell/vscode-powershell/vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/master/vscode-powershell.build.ps1)
+[vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/master/vscode-powershell.build.ps1)
 
 PowerShell extension for Visual Studio Code.
 
 ---
 ### PowerShell/PowerShellEditorServices
 
-[PowerShell/PowerShellEditorServices/PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/master/PowerShellEditorServices.build.ps1)
+[PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/master/PowerShellEditorServices.build.ps1)
 
 Common functionality across multiple editors.
 
 ---
 ### PowerShell/Phosphor
 
-[PowerShell/Phosphor/Phosphor.build.ps1](https://github.com/PowerShell/Phosphor/blob/master/Phosphor.build.ps1)
+[Phosphor.build.ps1](https://github.com/PowerShell/Phosphor/blob/master/Phosphor.build.ps1)
 
 PowerShell module designed for generating user interfaces from PowerShell modules.
 
 ---
-### PSCodeHealth
+### MathieuBuisson/PSCodeHealth
 
-[MathieuBuisson/PSCodeHealth/PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
+[PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
 
 PowerShell module gathering PowerShell code quality and maintainability metrics.
+
+---
+### AtlassianPS/JiraPS
+
+[JiraPS.build.ps1](https://github.com/AtlassianPS/JiraPS/blob/master/JiraPS.build.ps1)
+
+PowerShell module to interact with Atlassian JIRA.
 
 <!--
 ### OneBuild
