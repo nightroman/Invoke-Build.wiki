@@ -154,6 +154,9 @@ This is not the case. The build root is either not changed or changed just once.
 ***
 ### `Add-BuildTask` (alias `task`)
 
+[#137](https://github.com/nightroman/Invoke-Build/issues/137)
+Why we use the magic number (-9) as the default of the parameter `If` instead of the original `$true`.
+
 v3.3.8
 Before adding the task to the list, check for the existing and move such a task to `Redefined` in build results.
 When the build starts, write gray messages about each task in `Redefined`.

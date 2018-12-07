@@ -73,8 +73,8 @@ hidden by the alias of `Add-BuildTask`.
 
 Tasks do not have an option like "continue on error". A task does not know
 whether or not its failure is fatal for a build. It is a caller of a task
-decides, i.e. another task or some `Invoke-Build` command. Append "?" to
-a task reference in order to allow its failures.
+decides, i.e. another task or some `Invoke-Build` command. Start a task
+reference with "?" in order to allow its failures.
 
 Example. The task *Help* makes help files. It is referenced by two other tasks:
 
