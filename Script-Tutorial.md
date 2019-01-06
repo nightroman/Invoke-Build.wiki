@@ -37,7 +37,7 @@ This script defines three tasks:
 * *"`.`"* invokes *Build* and *Clean*
 
 ```powershell
-use 4.0 MSBuild
+use 15.0x86 MSBuild.exe
 
 # Synopsis: Build the project.
 task Build {
@@ -46,7 +46,7 @@ task Build {
 
 # Synopsis: Remove temp files.
 task Clean {
-    Remove-Item bin, obj -Recurse -Force -ErrorAction 0
+    remove bin, obj
 }
 
 # Synopsis: Build and clean.
@@ -59,6 +59,7 @@ Points of interest:
 
 * `use` (alias of `Use-BuildAlias`) lets you directly call external tools, like MSBuild in this case
 * `exec` (alias of `Invoke-BuildExec`) runs a command (usually .exe) and stops with error on unsuccessful exit code
+* `remove` (alias of `Remove-BuildItem`) removes temporary files and directories much easier than using `Remove-Item`
 * Tasks *Build* and *Clean* each consist of one script job (their "bodies"), and do not reference other tasks
 * The task "`.`" references two other tasks and does not have its own script job (no "body")
 * The task "`.`" is invoked by default
