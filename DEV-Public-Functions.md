@@ -130,11 +130,11 @@ External data set by `Set-BuildData`.
 Used by `Build-Checkpoint` ("Checkpoint.Export", "Checkpoint.Import").
 
     XBuild = $null
-    XTask = $null
+    XCheck = $null
 
 External hooks injected via the parameter `Result`.
 `XBuild` is called after `Enter-Build` before invoking tasks.
-`XTask` is called on invoking each task before evaluating their `If`.
+`XCheck` is called after `XBuild` before invoking tasks and after each completed task.
 
 ***
 ### `$BuildRoot`, the special variable
