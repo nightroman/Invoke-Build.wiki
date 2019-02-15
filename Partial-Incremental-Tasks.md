@@ -156,3 +156,11 @@ and values are task parameter names and values in addition to the task name.
 This task syntax may be easier to compose and read. It is possible to specify
 `-Partial`, `-Inputs `, and `-Outputs` as usual task parameters, this is up to
 an author.
+
+---
+### Dynamic incremental tasks
+
+In some scenarios inputs and outputs are not known but discovered by a script.
+In this case incremental tasks may be created dynamically for each discovered
+set, see
+[#141](https://github.com/nightroman/Invoke-Build/issues/141).
