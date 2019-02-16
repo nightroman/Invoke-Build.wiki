@@ -139,5 +139,4 @@ task Test -If (!$SkipTest) {
 
 In some scenarios inputs and outputs are not known but discovered by a script.
 In this case incremental tasks may be created dynamically for each discovered
-set, see
-[#141](https://github.com/nightroman/Invoke-Build/issues/141).
+set, see [Tasks/Dynamic](https://github.com/nightroman/Invoke-Build/tree/master/Tasks/Dynamic).
