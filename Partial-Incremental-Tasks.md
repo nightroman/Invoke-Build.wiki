@@ -163,3 +163,12 @@ an author.
 In some scenarios inputs and outputs are not known but discovered by a script.
 In this case incremental tasks may be created dynamically for each discovered
 set, see [Tasks/Dynamic](https://github.com/nightroman/Invoke-Build/tree/master/Tasks/Dynamic).
+
+---
+### Inputs making Outputs
+
+As far as inputs and outputs must have one-to-one correspondence, it might be
+convenient to generate them both simultaneously. The engine evaluates `Inputs`
+before `Outputs`, so that `Inputs` may create data for `Outputs` as well and
+store them in a script variable. Then the `Outputs` script uses the variable.
+See [#143](https://github.com/nightroman/Invoke-Build/issues/143#issuecomment-468882699).
