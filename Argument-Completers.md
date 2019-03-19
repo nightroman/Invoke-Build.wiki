@@ -45,11 +45,10 @@ Put `Invoke-Build.ArgumentCompleters.ps1` to the path in order to be loaded
 automatically on the first completion. Or invoke after `TabExpansion2.ps1`,
 e.g. in a profile.
 
-### Use $WhatIf or Enter-Build in build scripts
+### Use Enter-Build or $WhatIf in build scripts
 
 This is recommended for all build scripts and especially for scripts designed
-for task name completion. If a build script does anything significant before
-invoking tasks then this code should be wrapped by `if (!$WhatIf) {...}` or
-`Enter-Build {...}`. Otherwise it is invoked on task name completion, getting
-task info (`Invoke-Build ?`), showing code (`Invoke-Build -WhatIf`), and other
-similar scenarios.
+for task name completion and other task discovery scenarios. Any significant
+script level code should be wrapped by `Enter-Build {...}` or `if (!$WhatIf)
+{...}`. Otherwise the code is invoked on task name completion and tools like
+`Invoke-Build ?`, `Invoke-Build -WhatIf`, and etc.
