@@ -264,14 +264,38 @@ Do not always `Import-Module VSSetup`, check if it is loaded first. Reasons:
 1. It may be loaded from a not standard location. `psake` has such a request from a user.
 2. VSSetup used to have problems with loading twice (due to a global const variable).
 
-Issues:
+**Resolve-MSBuild and Preview**
+
+2017 Professional Preview (support many preview editions)
+
+    C:\Program Files (x86)\Microsoft Visual Studio\Preview\Professional\MSBuild\15.0\...
+
+2019 Community Preview (support the only preview edition)
+
+    C:\Program Files (x86)\Microsoft Visual Studio\2019\Preview\MSBuild\Current\..
+
+Tempting change
+
+    $folders = switch($Version) {
+        * {if ($Prerelease) {'2019\Preview\*', 'Preview\*'} else {'2019\*', '2017\*'}}
+        '16.0' {if ($Prerelease) {'2019\Preview\*'} else {'2019\*'}}
+        default {if ($Prerelease) {'Preview\*'} else {'2017\*'}}
+    }
+
+But why? Per `#107`, the goal is to find Preview if it is the only installed.
+For 2017 the change was needed and done. It is still valid for 2017.
+For 2019 no extra change is needed, "Preview" is found as one of the "editions" and treated as "others".
+
+**Resolve-MSBuild Issues:**
 
 - [#55 Cannot resolve '15.0' with MSBuild version 15](https://github.com/nightroman/Invoke-Build/issues/55)
 - [#57 Added ability to resolve path to Build Tools installed in non-standard directory](https://github.com/nightroman/Invoke-Build/pull/57)
 - [#77 Wrong MSBUILD selected](https://github.com/nightroman/Invoke-Build/issues/77) Introduced explicit product precedence.
 - [#84 Resolve MSBuild 15 to ..\amd64\MSBuild.exe on x64](https://github.com/nightroman/Invoke-Build/issues/84)
 - [#85 Add ability to choose which MSBuild architecture to use](https://github.com/nightroman/Invoke-Build/issues/85)
+- [#107 Add ability to use MSBuild from Visual Studio Preview](https://github.com/nightroman/Invoke-Build/pull/107)
 - [#122 Resolve-MSBuild does not return the latest version installed.](https://github.com/nightroman/Invoke-Build/issues/122)
+- [#148 Resolve-MSBuild no longer locates '15.0 x86'](https://github.com/nightroman/Invoke-Build/issues/148)
 
 ***
 ### `Use-BuildAlias` (alias `use`)
