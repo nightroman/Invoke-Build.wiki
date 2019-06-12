@@ -7,7 +7,10 @@ automated with persistent builds which allow resuming after interruptions.
 
 In order to make a build persistent, i.e. run it with written checkpoints, use
 the command `Build-Checkpoint` with a path to the checkpoint file. The file is
-written before processing of each task and deleted on successful builds.
+created before the first task and updated after each succeeded task. Then the
+file is deleted if the build succeeds, otherwise it is preserved and supposed
+to be used for resuming the build. The build resumes starting with the failed
+or interrupted task.
 
 For example, these commands start persistent builds:
 
@@ -23,22 +26,19 @@ Build-Checkpoint temp.clixml @{Task = 'Build', 'Clean'; File = '../Project.build
 ### Resuming persistent builds
 
 In order to resume an interrupted build use `Build-Checkpoint` with the same
-(existing) checkpoint file and the switch `Resume`. Build parameters are not
-always needed because tasks, script and its parameters are restored from the
-checkpoint file.
+(existing) checkpoint file and the switch `Resume`. Primary build parameters
+(`Task`, `File`, script parameters) are not needed because they are restored
+from the checkpoint file and ignored in the command. Secondary parameters
+(`Safe`, `Summary`, `Result`) are still relevant and may be changed.
+
+In many cases, especially in interactive scenarios, just add `-Resume`
+to the previous command which started the interrupted persistent build.
 
 Example:
 
 ```powershell
 Build-Checkpoint temp.clixml -Resume
 ```
-
----
-### Do not keep unused checkpoints
-
-If a persistent build fails and it is not going to be resumed then the created
-checkpoint file should be removed manually. Otherwise, there is a little chance
-that it can be eventually used for resuming unintentionally.
 
 ---
 ### Preparing build scripts
