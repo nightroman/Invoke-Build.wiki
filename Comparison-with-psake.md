@@ -4,9 +4,7 @@ It inherited the best parts, redesigned some others, added many new.
 As a result, it is easier to use, more robust, and build scripts are
 closer to vanilla PowerShell.
 
-[Convert-psake.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Convert-psake.ps1)
-converts psake scripts to Invoke-Build. Its comments provide conversion
-guidelines for manual conversion or adjustments after automatic.
+See [[Convert~psake]] for converting *psake* scripts to *Invoke-Build*.
 
 ---
 ### Engine differences

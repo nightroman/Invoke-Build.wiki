@@ -33,6 +33,7 @@ Concepts are similar to psake and MSBuild.
 * [[Build Scripts Guidelines]]
 * [[Comparison with MSBuild]]
 * [[Comparison with psake]]
+* [[Convert~psake]]
 * [[Build Scripts in Projects]]
 * [[Related Projects]]
 * [[Design Notes]]
