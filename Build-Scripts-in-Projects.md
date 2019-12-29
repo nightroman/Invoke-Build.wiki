@@ -51,25 +51,6 @@ Both projects use Invoke-Build for testing, each test is represented by a task
 in a test build script.
 
 ---
-### Format PowerShell Code Module
-
-[zloeber/FormatPowershellCode/.build.ps1](https://github.com/zloeber/FormatPowershellCode/blob/master/.build.ps1)
-
-It is one of the most evolved Invoke-Build scripts.
-It puts together a lot of typical project tasks with complex relations.
-Here is its impressive [task graph](https://i1.wp.com/www.the-little-things.net/wp-content/uploads/2016/07/buildgraph.gif).
-
----
-### lzybkr/PSReadLine
-
-A bash inspired readline implementation for PowerShell.
-
-[PSReadline.build.ps1](https://github.com/lzybkr/PSReadLine/blob/master/PSReadLine.build.ps1)
-
-- The script uses incremental tasks to avoid unnecessary build steps.
-- Splatting of `Inputs` and `Outputs` is used for better task readability.
-
----
 ### PowerShellTraps
 
 [PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
@@ -103,13 +84,11 @@ explicitly on task dispatching.
             * Other projects with trivial build scripts ...
 
 ---
-### red-gate build scripts
+### PowerShell/PSReadLine
 
-Some red-gate projects use Invoke-Build scripts:
+This module replaces the command line editing experience of PowerShell for versions 3 and up.
 
-- [build-script-template/build.ps1](https://github.com/red-gate/build-script-template/blob/master/.build/build.ps1)
-- [XmlDoc2CmdletDoc/build.ps1](https://github.com/red-gate/XmlDoc2CmdletDoc/blob/master/.build/build.ps1)
-- [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
+[PSReadline.build.ps1](https://github.com/PowerShell/PSReadLine/blob/master/PSReadLine.build.ps1)
 
 ---
 ### PowerShell/vscode-powershell
@@ -133,11 +112,11 @@ Common functionality across multiple editors.
 PowerShell module designed for generating user interfaces from PowerShell modules.
 
 ---
-### MathieuBuisson/PSCodeHealth
+### Microsoft/PSRule
 
-[PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
+[pipeline.build.ps1](https://github.com/microsoft/PSRule/blob/master/pipeline.build.ps1)
 
-PowerShell module gathering PowerShell code quality and maintainability metrics.
+A cross-platform PowerShell module (Windows, Linux, and MacOS) with commands to validate objects on the pipeline using PowerShell syntax.
 
 ---
 ### AtlassianPS/JiraPS
@@ -147,8 +126,27 @@ PowerShell module gathering PowerShell code quality and maintainability metrics.
 PowerShell module to interact with Atlassian JIRA.
 
 ---
-### Microsoft/PSRule
+### red-gate build scripts
 
-[pipeline.build.ps1](https://github.com/microsoft/PSRule/blob/master/pipeline.build.ps1)
+Some red-gate projects use Invoke-Build scripts:
 
-A cross-platform PowerShell module (Windows, Linux, and MacOS) with commands to validate objects on the pipeline using PowerShell syntax.
+- [build-script-template/build.ps1](https://github.com/red-gate/build-script-template/blob/master/.build/build.ps1)
+- [XmlDoc2CmdletDoc/build.ps1](https://github.com/red-gate/XmlDoc2CmdletDoc/blob/master/.build/build.ps1)
+- [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
+
+---
+### Format PowerShell Code Module
+
+[zloeber/FormatPowershellCode/.build.ps1](https://github.com/zloeber/FormatPowershellCode/blob/master/.build.ps1)
+
+It is one of the most evolved Invoke-Build scripts.
+It puts together a lot of typical project tasks with complex relations.
+
+---
+### MathieuBuisson/PSCodeHealth
+
+[PSCodeHealth.build.ps1](https://github.com/MathieuBuisson/PSCodeHealth/blob/master/PSCodeHealth.build.ps1)
+
+PowerShell module gathering PowerShell code quality and maintainability metrics.
+
+---
