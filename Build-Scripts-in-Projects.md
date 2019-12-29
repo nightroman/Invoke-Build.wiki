@@ -146,28 +146,9 @@ PowerShell module gathering PowerShell code quality and maintainability metrics.
 
 PowerShell module to interact with Atlassian JIRA.
 
-<!--
-### OneBuild
+---
+### Microsoft/PSRule
 
-[lholman/OneBuild/OneBuild.build.ps1](https://github.com/lholman/OneBuild/blob/master/OneBuild.build.ps1)
+[pipeline.build.ps1](https://github.com/microsoft/PSRule/blob/master/pipeline.build.ps1)
 
-*OneBuild* is a modular set of convention based .NET solution build scripts
-written in PowerShell, relying on *Invoke-Build* for task automation. See
-[OneBuild](https://github.com/lholman/OneBuild) for more details.
--->
-
-<!--
-### PowerShell/PSScriptAnalyzer
-
-[PowerShell/PSScriptAnalyzer/.build.ps1](https://github.com/PowerShell/PSScriptAnalyzer/blob/master/.build.ps1)
-
-PSScriptAnalyzer is a static code checker for Windows PowerShell modules and scripts.
--->
-
-<!--
-### PowerShell/Polaris
-
-[PowerShell/Polaris/Polaris.build.ps1](https://github.com/PowerShell/Polaris/blob/master/Polaris.build.ps1)
-
-A cross-platform, minimalist web framework for PowerShell Core 6.
--->
+A cross-platform PowerShell module (Windows, Linux, and MacOS) with commands to validate objects on the pipeline using PowerShell syntax.
