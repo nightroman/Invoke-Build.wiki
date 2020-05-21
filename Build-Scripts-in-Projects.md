@@ -1,8 +1,8 @@
 
-**NOTE** Consider naming build scripts like `ProjectName.build.ps1` instead of
+**NOTE** Consider naming build scripts like `MyProject.build.ps1` instead of
 `.build.ps1`. The latter was historically used in some projects and was fine
-for Windows. PowerShell 6.0 is cross-platform and on `*nix` systems `.*` files
-are hidden from `ls` by default.
+for Windows. But PowerShell 6.0+ is cross-platform and on Unix like systems
+"dot files" are treated as hidden by default.
 
 ---
 ### Invoke-Build, Helps (PowerShell scripts)
