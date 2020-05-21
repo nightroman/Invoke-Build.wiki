@@ -41,9 +41,9 @@ See [[Convert~psake]] for converting *psake* scripts to *Invoke-Build*.
   warnings, and other details about the current and nested builds.
 
 - Invoke-Build resolves default tasks and scripts differently. The default task
-  is a normal task, either called '.' or the first added. The default script is
-  a single `*.build.ps1` or `.build.ps1` if there are more. The default script
-  is searched in the current location first and then in its parent directories.
+  is the task named '.', if any, or the first added. The default script is the
+  first `*.build.ps1` in `Sort-Object` order. The default script is searched in
+  the current location and its parents.
 
 - Invoke-Build does not use the concept of a single *Framework* because scripts
   may use tools from several frameworks. Instead, it provides the command `use`

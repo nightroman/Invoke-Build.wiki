@@ -175,30 +175,26 @@ It is used internally and designed for wrappers.
 
 Plot
 
-````powershell
+```powershell
 # $f = get files like *.build.ps1, array of full paths
 # if there is exactly one then return it
 if (($f = [System.IO.Directory]::GetFiles($Path, '*.build.ps1')).Length -eq 1) {return $f}
 
-# $_ = find .build.ps1 in $f, array of 1 or 0 items
-# if it is found then return it (remember, array is unrolled)
-if ($_ = $f -match '[\\/]\.build\.ps1$') {return $_}
-
-# if $f has 2+ items then die
-# do this check after normal cases
-if ($f.Length -ge 2) {throw "Ambiguous default script in '$Path'."}
+# if $f is not empty (2+ items) then sort and return the first
+if ($f) {return $($f | Sort-Object)[0]}
 
 # at this point $f is empty, i.e. we did not find a build script
 # try to get it by the hook, if any, then move to the parent folder
 
-# $_ = get $env:InvokeBuildGetFile ($null or some)
-# if the file $_ exists then it is the hook script, invoke it, return not empty result
-if ([System.IO.File]::Exists(($_ = $env:InvokeBuildGetFile)) -and ($_ = & $_ $Path)) {return $_}
+# get the hook command ($null or some): $c = $env:InvokeBuildGetFile
+# if $c is not empty then invoke it: $f = & $c $Path
+# if the result $f is not empty then return $f
+if (($c = $env:InvokeBuildGetFile) -and ($f = & $c $Path)) {return $f}
 
 # $Path = get the parent directory
 # if it is not empty then repeat all, otherwise the function returns nothing
 $Path = Split-Path $Path
-````
+```
 
 ***
 ### `Get-BuildProperty` (alias `property`)
