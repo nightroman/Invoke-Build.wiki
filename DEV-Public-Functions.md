@@ -363,6 +363,7 @@ The stored warning object properties
     Message = $Message # warning message
     File = $BuildFile  # current build file
     Task = ${*}.Task   # current build task or null
+    InvocationInfo     # where Write-Warning is called
 
 ***
 ### Invoke-TaskFromVSCode.ps1
