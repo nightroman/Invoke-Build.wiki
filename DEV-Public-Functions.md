@@ -154,6 +154,9 @@ This is not the case. The build root is either not changed or changed just once.
 ***
 ### `Add-BuildTask` (alias `task`)
 
+[#171](https://github.com/nightroman/Invoke-Build/issues/171)
+Do not add tasks after loading, i.e. when `${*}.A -ne 0`.
+
 [#137](https://github.com/nightroman/Invoke-Build/issues/137)
 Why we use the magic number (-9) as the default of the parameter `If` instead of the original `$true`.
 
@@ -163,7 +166,9 @@ When the build starts, write gray messages about each task in `Redefined`.
 
 Errors
 
-* Invalid job - if it not string, scriptblock, or hashtable @{name=1} (only 1 if OK, see tests).
+* Cannot add tasks - if a task is added after loading.
+* Invalid task name - if a task name starts with `?`.
+* Invalid job - if a job is not string or scriptblock.
 
 ***
 ### `Get-BuildFile`
