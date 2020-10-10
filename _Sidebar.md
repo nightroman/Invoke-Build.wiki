@@ -23,6 +23,7 @@
 * [[Show Build Trees]]
 * [[Show Build Graph]]
 * [[Argument Completers]]
+* [Invoke-Build.template](https://github.com/nightroman/Invoke-Build.template)
 
 **Appendix**
 
