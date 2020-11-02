@@ -15,9 +15,8 @@ be run by a simple command:
 Invoke-Build
 ```
 
-If no task name is passed, Invoke-Build tries to run the default task, named
-"`.`". If that is not defined, it runs the first task found, which is `Hello`
-in the example above.
+If no task name is passed, Invoke-Build runs the default task `.` if it is
+defined. Otherwise it runs the first task found, `Hello` in this example.
 
 Build output looks like:
 
@@ -32,9 +31,9 @@ Build output looks like:
 
 This script defines three tasks:
 
-* *"Build"* builds a C# project
-* *"Clean"* removes temporary data
-* *"`.`"* invokes *Build* and *Clean*
+* `Build` builds a C# project
+* `Clean` removes temp files
+* `.` invokes `Build` and `Clean`
 
 ```powershell
 use 15.0x86 MSBuild.exe
@@ -53,16 +52,16 @@ task Clean {
 task . Build, Clean
 ```
 
-`Invoke-Build` without parameters runs the default task, "`.`", which builds the project and then cleans up.
+`Invoke-Build` without parameters runs the default task `.` to build the project and then clean up.
 
 Points of interest:
 
 * `use` (alias of `Use-BuildAlias`) lets you directly call external tools, like MSBuild in this case
 * `exec` (alias of `Invoke-BuildExec`) runs a command (usually .exe) and stops with error on unsuccessful exit code
 * `remove` (alias of `Remove-BuildItem`) removes temporary files and directories much easier than using `Remove-Item`
-* Tasks *Build* and *Clean* each consist of one script job (their "bodies"), and do not reference other tasks
-* The task "`.`" references two other tasks and does not have its own script job (no "body")
-* The task "`.`" is invoked by default
+* Tasks `Build` and `Clean` each consist of one script job (action), and do not reference other tasks
+* The task `.` references two other tasks and does not have its own script job (no action)
+* The task `.` is invoked by default
 * Help comments `# Synopsis: ...`
 
 You can pass multiple tasks to Invoke-Build, for example:
@@ -72,7 +71,7 @@ You can pass multiple tasks to Invoke-Build, for example:
 Invoke-Build Clean, Build
 ```
 
-Help comments are shown by the special, built-in task named "`?`":
+Help comments are shown by the special pseudo task `?`:
 
     PS> Invoke-Build ?
 
@@ -143,7 +142,7 @@ param(
     $Configuration = 'Release'
 )
 
-use 4.0 MSBuild
+use 15.0x86 MSBuild.exe
 
 task Build {
     exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
@@ -158,7 +157,7 @@ build *Debug* as well:
 Invoke-Build Build -Configuration Debug
 ```
 
-Yes, it's really that simple. Script parameters are specified to `Invoke-Build`,
+Yes, it's that simple. Script parameters are specified for `Invoke-Build`,
 thanks to its dynamic parameters propagated from the build script.
 
 Note that build scripts cannot use parameters reserved for the engine:
