@@ -63,8 +63,8 @@ Added in 3.6.0, [#78](https://github.com/nightroman/Invoke-Build/issues/78).
     Safe = $PSBoundParameters['Safe']
     Summary = $PSBoundParameters['Summary']
 
-Build parameters stored for later.
-We remove variables, including parameters, to reduce noise.
+Original build parameters.
+IB removes parameter variables, to avoid conflicts with user variables.
 
     CD = *Path
 
@@ -76,9 +76,9 @@ Dynamic parameters, i.e. all build script parameters.
 
     SP = ${}
 
-Script parameters, `[hashtable]`.
+Build script parameters specified on invoking the build.
 These parameters are sent to the dot-sourced build script.
-They are specified on invoking the build and used for storing checkpoints by `Build-Checkpoint`.
+They are stored in checkpoint files by `Build-Checkpoint`.
 
     P = ...
 
@@ -120,9 +120,11 @@ Help synopsis cache used by `Get-BuildSynopsis`.
     ExitTask = $null
     EnterJob = $null
     ExitJob = $null
-    Header = {Write-Build 11 "Task $($args[0])"}
+    Header = if ($_) {$_.Header} else {{Write-Build 11 "Task $($args[0])"}}
+    Footer = if ($_) {$_.Footer} else {{Write-Build 11 "Done $($args[0]) $($Task.Elapsed)"}}
 
 Build blocks.
+Task headers and footers are inherited from parent builds.
 
     Data = @{}
 
@@ -142,12 +144,11 @@ External hooks injected via the parameter `Result`.
 Unlike other build variables, this one is supposed to be set in special cases.
 A user may assign a custom path and it will be maintained current by the engine.
 
-Q: Why do not we have a special function `Set-BuildRoot`?
-It might resolve the path to full, check for existence, set it current at once.
+IB normalizes, tests, and makes `$BuildRoot` constant after loading tasks (#95).
 
-A: Because the current way is simple, flexible, and good enough even in older versions.
-And v3.7.2 normalizes, tests, and makes `$BuildRoot` constant after loading tasks (#95).
+Q: Why not using a special function `Set-BuildRoot`?
 
+A: Because the current way is simple, flexible, and works in older versions.
 Also, the function may look confusing like something designed for several calls.
 This is not the case. The build root is either not changed or changed just once.
 
@@ -178,7 +179,7 @@ Errors
 
 It is used internally and designed for wrappers.
 
-Plot
+Plot:
 
 ```powershell
 # $f = get files like *.build.ps1, array of full paths
@@ -226,28 +227,30 @@ with faster `$PSCmdlet.GetVariableValue($Name)`.
 
 Plot:
 
-    # get the task file name
-    $f = ($I = $Task.InvocationInfo).ScriptName
+```powershell
+# get the task file name
+$f = ($I = $Task.InvocationInfo).ScriptName
 
-    # create the cache of file text lines (T) and comment tokens (C)
-    if (!($d = $Hash[$f])) {
-        $Hash[$f] = $d = @{T = Get-Content -LiteralPath $f; C = @{}}
-        foreach($_ in [System.Management.Automation.PSParser]::Tokenize($d.T, [ref]$null)) {
-            if ($_.Type -eq 15) {$d.C[$_.EndLine] = $_.Content}
-        }
+# create the cache of file text lines (T) and comment tokens (C)
+if (!($d = $Hash[$f])) {
+    $Hash[$f] = $d = @{T = Get-Content -LiteralPath $f; C = @{}}
+    foreach($_ in [System.Management.Automation.PSParser]::Tokenize($d.T, [ref]$null)) {
+        if ($_.Type -eq 15) {$d.C[$_.EndLine] = $_.Content}
     }
+}
 
-    # starting from the line before the task and going backwards, do
-    for($n = $I.ScriptLineNumber; --$n -ge 1) {
+# starting from the line before the task and going backwards, do
+for($n = $I.ScriptLineNumber; --$n -ge 1) {
 
-        # if it is a comment
-        if ($c = $d.C[$n]) {
-            # if it has a synopsis, return it
-            if ($c -match '(?m)^\s*#*\s*Synopsis\s*:(.*)') {return $Matches[1].Trim()}}
+    # if it is a comment
+    if ($c = $d.C[$n]) {
+        # if it has a synopsis, return it
+        if ($c -match '(?m)^\s*#*\s*Synopsis\s*:(.*)') {return $Matches[1].Trim()}}
 
-        # else continue if it is an empty line
-        elseif ($d.T[$n - 1].Trim()) {break}
-    }
+    # else continue if it is an empty line
+    elseif ($d.T[$n - 1].Trim()) {break}
+}
+```
 
 ***
 ### `Remove-BuildItem` (alias `remove`)
@@ -321,20 +324,13 @@ matter anyway.
 
 It is used in order to restore the color on `Ctrl-C`.
 
-**v2.14.3 #21**
-
-One function with a helper class `[InvokeBuild]`. A C# code is used in order
-quietly catch an exception on setting `ForegroundColor` and ignore colors on
-next calls.
-
-**Known bad hosts**
+**Known "bad" hosts**
 
 The *Default Host* (created by `[PowerShell]::Create()`) or *ServerRemoteHost*
 (background jobs) have UI and RawUI defined. At the same time RawUI throws on
-setting colors ("not supported"). Weird design. Anyway, the work around is to
-check for known bad names and use the primitive function for such hosts.
+setting colors ("not supported").
 
-NB: *ServerRemoteHost* was removed later, not sure about it.
+The *ServerRemoteHost*. Used in older PowerShell and removed later.
 
 **Write-Host (1.2.2) and Write-Warning (1.4.1)**
 
