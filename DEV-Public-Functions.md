@@ -384,3 +384,16 @@ Lesson: this works fine:
     } catch {if ($_.InvocationInfo.ScriptName -like '*Invoke-TaskFromVSCode.ps1') {$PSCmdlet.ThrowTerminatingError($_)} throw}
 
 Perhaps VSCode paths are formatted differently, so that `$_.InvocationInfo.ScriptName -eq $MyInvocation.ScriptName` is not reliable.
+
+***
+### Set-BuildHeader and Set-BuildFooter
+
+Originally they used to set task headers and footers just for the current script.
+
+Starting from v5.7.1 IB inherits headers and footers from the parent build, if
+any. The new behaviour looks more useful and natural, the top caller decides
+how the output looks.
+
+More prominent headers and footers make sense in CI scenarios like GitHub
+actions. IB colors may not work in such builds and it may be difficult to
+visually separate output of different tasks in the logs.
