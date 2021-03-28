@@ -1,19 +1,22 @@
 
-The script *Build-Parallel.ps1* is used in order to invoke several builds at the
-same time. It should be located in the same directory as *Invoke-Build.ps1*.
-Builds should be independent and should not conflict in any way.
+The script `Build-Parallel.ps1` is used in order to invoke several builds at
+the same time. The module `InvokeBuild` provides the alias `Build-Parallel`.
 
-Any number of builds is allowed, including 0 and 1, though normally there are 2+.
-Maximum number of parallel builds is limited by the number of processors by
-default and can be changed by the parameter.
+**NOTE**: Avoid using `Build-Parallel` in scenarios with PowerShell classes.
+Known issues: [#180](https://github.com/nightroman/Invoke-Build/issues/180).
+
+Builds should be independent and should not conflict. Any number of builds is
+allowed, including 0 and 1, normally there are 2+. By default, the number of
+parallel builds is the number of processors, changed by `MaximumBuilds`.
 
 Every script is invoked in its own runspace, as if PowerShell is just started.
-Build scripts should configure environment for their tasks. A calling script
-cannot do this. But it can prepare and pass some data via parameters.
+Build scripts should configure environment for their tasks. Calling scripts
+cannot do all this but they can prepare and pass data in child builds using
+parameters.
 
 Builds are specified by hashtables where keys and values are the `Invoke-Build`
-parameters. The extra entry `Log` tells to write build output to the specified
-file.
+parameters, own and propagated from build scripts. The extra entry `Log` tells
+to write a particular build output to the specified file.
 
 ---
 ### Example
@@ -37,7 +40,7 @@ Build-Parallel @(
 
 Build logs are shown in the same order as builds are specified in the list. But
 the order of start and completion times is not known or guaranteed to be always
-the same. That is why builds in the build list should be independent.
+the same. That is why builds should be independent.
 
 ---
 ### Avoid host cmdlets and UI members
@@ -47,11 +50,11 @@ from scripts designed for parallel builds.
 
 Alternatively, scripts may be prepared to work in standard and parallel modes
 differently. Use a script parameter in order to tell what the current mode is
-(say, the switch `-NoUI` may be used on calls by `Build-Parallel`).
+(e.g. the switch `-NoUI` to be used on calls by `Build-Parallel`).
 
-A simple trick may work: check the host name. If it is *Default Host* then host
-cmdlets and members should be avoided, replaced with something, or redefined.
-`Write-Host`, for example, can be redefined for doing nothing.
+Or this simple trick may work: check for the host name. If it is `Default Host`
+then host cmdlets and members should be avoided, replaced with something, or
+redefined. `Write-Host`, for example, can be redefined for doing nothing.
 
 ```powershell
 # Define empty Write-Host for "Default Host"
@@ -60,5 +63,6 @@ if ($Host.Name -eq "Default Host") {
 }
 ```
 
-There are more things to avoid in parallel builds. This whole area is subtle.
-Even some PowerShell core features and commands may not work as expected.
+There are more things to avoid in parallel builds. This area is complex and
+subtle. Some PowerShell core features and commands may not work as expected.
+PowerShell classes were already mentioned.
