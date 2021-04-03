@@ -7,9 +7,9 @@ tasks are easier to compose and use due to special conventions and features.
 ---
 ### Typical build script scenarios
 
-There are some files in a directory and some operations on these files, tasks,
-often related. Such a directory is often called "project" or "workspace". The
-tasks should be automated and easily invoked individually or as combinations.
+There are some files in a directory and operations on these files, tasks, often
+related. Such a directory is usually called "project" or "workspace". The tasks
+should be automated and easily invoked individually or as combinations.
 
 This is a typical scenario where a build script with tasks may have advantages
 over a normal script with functions, especially if its location is the project
@@ -18,13 +18,13 @@ directory.
 ---
 ### The current location is known
 
-The current location is always set to the directory of a build script being
-invoked, often the project directory. This is done before invoking any code:
-the script itself, tasks, conditions, inputs, outputs, blocks, etc.
+The current location is always set to the directory of invoked build script.
+This is done before invoking any code: the script itself, tasks, conditions,
+inputs, outputs, blocks, etc.
 
 Due to this convention, tasks dealing with project files simply access them by
-relative paths. External scripts in the same project are also easily invoked by
-relative paths. Tasks may change the current location and do not have to care
+relative paths. Other scripts in the project are easily invoked by relative
+paths, too. Tasks may change the current location and do not have to care
 of restoring it.
 
 This is not the case for normal scripts. The location of files has to be set
@@ -58,9 +58,9 @@ A task may be referenced many times by other tasks in the task trees being
 built. But as soon as it is invoked, it is never invoked again in the same
 build.
 
-This is not the case with functions which call other functions. A function may
-be called many times. As a result, without extra care it may do the same job
-more than once.
+This is not the case with functions calling other functions. A function may be
+called many times. As a result, without extra care it may do the same job more
+than once. This is suboptimal performance in some cases and issues in others.
 
 ---
 ### Useful sanity checks
@@ -70,7 +70,8 @@ references. If there is any then the build stops before invocation of tasks and
 the problem is explained.
 
 This is not the case for a normal script with functions. Problems like missing
-functions or cyclic references are discovered somewhere in the middle.
+functions and cyclic references are discovered somewhere in the middle of the
+running process.
 
 ---
 ### Default error action is Stop
@@ -79,17 +80,12 @@ The default PowerShell error action is *Continue*, so that non terminating
 errors do not stop processing. This may be useful in interactive mode when
 errors are analysed before typing next commands.
 
-But in scripts *Continue* is too dangerous. It is too easy to miss errors that
-should stop a script for analysis. That is why the build engine sets the
-default error action to *Stop*, for safety and certainty.
-
-Thus, a build script knows that its default error action is always *Stop*. It
-may change it or better keep it and specify relaxed error actions for some
-commands.
+But in scripts *Continue* is simply dangerous. That is why the build engine
+sets the default error action to *Stop* and build scripts may count on this.
 
 This is not the case for a normal script. The current default error action is
 unknown, it depends on various factors, and very likely it is the default not
-safe *Continue*. Thus, normal scripts should take care of this themselves.
+safe *Continue*. Thus, normal scripts should take care of this.
 
 ---
 ### Handy features and tools
