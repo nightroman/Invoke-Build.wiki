@@ -43,6 +43,5 @@ This repo contain an example/template that could be used when adding a build scr
   running tests, building and publishing NuGet packages. A build on TeamCity
   should, ideally, be a call to this script, and it should produce the same
   output as running it locally.
-* We use [Invoke-Build](https://github.com/nightroman/Invoke-Build) as our 'make'.
+* We use `Invoke-Build` as our 'make'.
 * We have a `build\_init.ps1` script that defines the entry points for the PowerShell commands.
-* We use [RedGate.Build](https://github.com/red-gate/RedGate.Build) as a useful library of build-related functions.

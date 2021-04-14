@@ -285,8 +285,7 @@ special cases, e.g. in tasks like `test`.
 
 **Sample custom task `test`**
 
-- [`test`](https://github.com/nightroman/Invoke-Build/blob/master/Tasks/Test) -
-  Test-tasks are allowed to fail without breaking the build. Errors are counted
+- Test-tasks are allowed to fail without breaking the build. Errors are counted
   and written as usual. `test`'s jobs are optional simple references followed
   by a single action. If a reference fails an action is skipped.
 

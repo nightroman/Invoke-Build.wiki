@@ -42,7 +42,7 @@ command line is:
 
     PowerShell.exe -NoProfile Invoke-Build PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
-Or even simpler with *ib.cmd* which also bypasses execution policy restrictions:
+Or even simpler with one of the [ib commands](https://github.com/nightroman/Invoke-Build/tree/master/ib#readme):
 
     ib PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
@@ -53,7 +53,7 @@ in a test build script.
 ---
 ### PowerShellTraps
 
-[PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/.build.ps1)
+[PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/1.build.ps1)
 
 This project is a collection of PowerShell issues described by markdown files,
 demo scripts, and test scripts. There is nothing to "build" here. The build
