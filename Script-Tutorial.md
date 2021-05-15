@@ -36,7 +36,7 @@ This script defines three tasks:
 * `.` invokes `Build` and `Clean`
 
 ```powershell
-use 15.0x86 MSBuild.exe
+use 15.0x86 MSBuild
 
 # Synopsis: Build the project.
 task Build {
@@ -142,7 +142,7 @@ param(
     $Configuration = 'Release'
 )
 
-use 15.0x86 MSBuild.exe
+use 15.0x86 MSBuild
 
 task Build {
     exec { MSBuild Project.csproj /t:Build /p:Configuration=$Configuration }
