@@ -66,9 +66,11 @@ Added in 3.6.0, [#78](https://github.com/nightroman/Invoke-Build/issues/78).
 Original build parameters.
 IB removes parameter variables, to avoid conflicts with user variables.
 
-    CD = *Path
+    CD = $OriginalLocation = *Path
 
 The original current location restored in `finally`.
+`$OriginalLocation` is exposed for build scripts.
+But `${*}.CD` is used internally for safety.
 
     DP = New-Object System.Management.Automation.RuntimeDefinedParameterDictionary
 
