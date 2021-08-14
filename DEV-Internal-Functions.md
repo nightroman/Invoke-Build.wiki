@@ -367,9 +367,12 @@ Use case: a task works for some files but it is possible that they do not exist.
         2: incremental, *IO was called, skip incremental job
         $null: incremental, *IO was called, do incremental job
 
-**Why `$Task` is constant**
+**Variables `$Task` and `$Job`**
 
 `*Task` creates the variable `$Task`. It is exposed to blocks and actions, it
 is used by `*Task` and other engine functions. Some blocks are dot-sourced in
 `*Task`. Thus, user code may change `$Task` and break normal processing. That
 is why `$Task` is made constant.
+
+Similarly, the read only variable `$Job` is created for each task action.
+It is used by the engine itself and may be used by user scripts (#185).
