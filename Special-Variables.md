@@ -1,8 +1,9 @@
 
-The following variable names are reserved by the build engine: `$WhatIf`,
-`$BuildRoot`, `$BuildFile`, `$BuildTask`, `$Task`, and variables `${*...}`.
-Scripts should not create such variables (including script parameters) and
-should not change existing, except `$BuildRoot` in special cases.
+The following variables are reserved by the build engine:
+`$WhatIf`, `$OriginalLocation`, `$BuildRoot`, `$BuildFile`, `$BuildTask`, `$Task`, `$Job`, and `${*...}`.
+
+Scripts should not create or change these variables or use their names for script parameters.
+Only `$BuildRoot` may be changed in special cases.
 
 The special variable `$_` can be defined by the engine and visible. Scripts and
 tasks can use it as their own, that is assign at first and then use. They must
@@ -19,6 +20,12 @@ because they are not invoked when `WhatIf` is true.
 
 * The switch *WhatIf* is present on Invoke-Build invocation;
 * Invoke-Build is invoked with the special task *?* or *??*.
+
+---
+### $OriginalLocation
+
+It is the current location path before the build.
+This location is set current again after the build.
 
 ---
 ### $BuildRoot
@@ -84,9 +91,9 @@ parameter *Task* of *Invoke-Build.ps1*. It can be used for reading only.
 ### $Task
 
 It is the current task being processed. It is available for script blocks
-defined by parameters `If`, `Inputs`, `Outputs`, `Jobs` and by blocks
-`Enter|Exit-BuildTask`, `Enter|Exit-BuildJob`, `Set-BuildHeader`,
-`Set-BuildFooter`.
+defined by the parameters `If`, `Inputs`, `Outputs`, `Jobs` and for
+`Enter-BuildTask`, `Exit-BuildTask`, `Enter-BuildJob`, `Exit-BuildJob`,
+`Set-BuildHeader`, `Set-BuildFooter`.
 
 The following properties are available for reading:
 
@@ -97,9 +104,17 @@ The following properties are available for reading:
     - `Elapsed` - task duration, `[TimeSpan]`
 
 ---
+### $Job
+
+It is the current action job being processed, the script block. It is available
+for script blocks defined by the parameter `Jobs` and for `Enter-BuildJob`,
+`Exit-BuildJob`, `Set-BuildHeader`, `Set-BuildFooter`.
+
+See [#185](https://github.com/nightroman/Invoke-Build/issues/185) for a use case.
+
+---
 ### Variables and functions `*...`
 
-Function and variable names starting with `*` are reserved for the engine. For
-technical reasons they cannot be completely hidden from scripts. Scripts should
-not use functions and variables with such names. It is unlikely that they ever
-do this but this is possible and should be avoided.
+Function and variable names `*...` are used internally. For technical reasons
+some of them cannot be hidden from scripts. Scripts should not use such names,
+existing or new, or make assumptions about such items created by the engine.
