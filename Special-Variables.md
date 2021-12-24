@@ -80,13 +80,13 @@ task ShowRoot {
 ---
 ### $BuildFile
 
-It is the full path of the build script. It can be used for reading only.
+It is the full path of the build script.
 
 ---
 ### $BuildTask
 
-It is the list of initial tasks being invoked. Normally it is the value of the
-parameter *Task* of *Invoke-Build.ps1*. It can be used for reading only.
+It is the list of initial tasks, the `Invoke-Build` parameter `Task`, either
+the original or resolved by the engine.
 
 ---
 ### $Task
