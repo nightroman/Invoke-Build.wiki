@@ -2,6 +2,23 @@
 [#67]: https://github.com/nightroman/Invoke-Build/issues/67
 
 ***
+### Dynamic parameters
+
+Use of variables `$p`, `$c`, `$r`, all removed later.
+
+The variable `$p` (parent) is used in:
+
+    $p = if ($_ = $PSCmdlet.SessionState.PSVariable.Get('*')) {if ($_.Description -eq 'IB') {$_.Value}}
+
+Originally we used `$_`. But -- [190](https://github.com/nightroman/Invoke-Build/issues/190).
+So we changed it to `$p`, hopefully to work around some weird issues.
+Then `$p` is used in processing script parameters.
+
+The variables `$c` (common parameters), `$r` (reserved parameters) are
+initialized first `$c, $r = $null`, so that they can be safely removed later.
+Then they are used in processing script parameters, not always, that is why we initialize them.
+
+***
 ### `*SL` sets the current location
 
     function *SL($P=$BuildRoot)
