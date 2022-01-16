@@ -65,7 +65,7 @@ See [[Convert~psake]] for converting *psake* scripts to *Invoke-Build*.
 
 - Invoke-Build allows definition of new tasks with specific features and new
   parameters. E.g. `check` for check-lists, `repeat` for periodically invoked,
-  `retry` for retrying failed tasks, `ask` for tasks with confirmations, ...
+  `retry` for retrying failed tasks, ...
 
 ---
 ### Task differences
