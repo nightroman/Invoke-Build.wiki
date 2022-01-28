@@ -393,3 +393,25 @@ is why `$Task` is made constant.
 
 Similarly, the read only variable `$Job` is created for each task action.
 It is used by the engine itself and may be used by user scripts (#185).
+
+***
+### `*Echo`
+
+> It may not handle all text anomalies or weird formatting as one may expect.
+> But it works very well with typical cases and reasonable anomalies.
+
+The first line (code after `{`, if any) is preserved, so its indent is irrelevant.
+Cases:
+
+    exec { first line }
+
+    exec { first line
+        ...
+    }
+
+Thus, the common indent is inferred from the next not empty line.
+
+**Q: Why split to lines?**
+
+A: For proper ANSI colors in terminals like GitHub action logs.
+<https://github.com/nightroman/Invoke-Build/issues/192>
