@@ -312,19 +312,26 @@ Replaced `Convert-Path (Resolve-Path -LiteralPath $Path -ErrorAction Stop)`
 with `*Path` + `[System.IO.Directory]::Exists`. The old does not work in paths with `[ ]`.
 
 ***
-### `Write-Build`
+### `Write-Build` writes with colors, if possible
 
-There are two functions with the same name. The first uses `$Host.UI` to set
-colors. If it has problems on the trial call then the second is defined to
-override the first. The second does not use `$Host.UI`.
+v5.9.5 `Write-Build` splits the text into lines and calls the internal `*Write`.
 
-NB: The dummy function does not define `[ConsoleColor]` for `$Color` because it
-is not used. It is possible to pass some garbage but without colors it does not
-matter anyway.
+**Why split into lines**
 
-**Why try..finally**
+1. To make ANSI rendering working in terminals like GitHub actions.
+2. To avoid potentially inconsistent `\r \n \r\n` in the input text.
 
-It is used in order to restore the color on `Ctrl-C`.
+#### `*Write`
+
+There are 3 alternative functions.
+
+(1) With PS 7.2+ and ANSI `*Write` uses escape sequences for rendering.
+
+(2) `*Write` is defined to use `$Host.UI` for setting terminal colors.
+`try..finally` is used to avoid issues on interruptions like `Ctrl-C`.
+
+(3) Then a test of (2) is performed `$null = *Write 0`. If it throws then we
+assume the host is "bad" and define `*Write` as literal output of the input.
 
 **Known "bad" hosts**
 
@@ -399,3 +406,5 @@ how the output looks.
 More prominent headers and footers make sense in CI scenarios like GitHub
 actions. IB colors may not work in such builds and it may be difficult to
 visually separate output of different tasks in the logs.
+
+<!--->

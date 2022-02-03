@@ -114,9 +114,10 @@ line separator `\n` instead of `\r\n`. This is fixed in v3. But for v2 we keep
 
 It joins an error message and its invocation info position message.
 
-**Why here-string**
-
-To avoid using x-plat dependent line separator.
+We used here-string to avoid x-plat dependent line ends.
+Now we just use `\n` because:
+(1) The here-string approach is not reliable.
+(2) These strings end up in `Write-Build` which splits into lines anyway.
 
 ***
 ### `*Check` checks jobs for missing references and cycles
@@ -411,7 +412,9 @@ Cases:
 
 Thus, the common indent is inferred from the next not empty line.
 
-**Q: Why split to lines?**
+***
+### `*Write`
 
-A: For proper ANSI colors in terminals like GitHub action logs.
-<https://github.com/nightroman/Invoke-Build/issues/192>
+This function is documented together with the public `Write-Build`.
+
+<!--->
