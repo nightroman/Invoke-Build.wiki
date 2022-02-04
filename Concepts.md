@@ -74,7 +74,7 @@ functions and cyclic references are discovered somewhere in the middle of the
 running process.
 
 ---
-### Default error action is Stop
+### Default error action Stop
 
 The default PowerShell error action is *Continue*, so that non terminating
 errors do not stop processing. This may be useful in interactive mode when
@@ -92,7 +92,7 @@ safe *Continue*. Thus, normal scripts should take care of this.
 
 Invocation of build scripts comes with simple and yet useful logging, with
 colors in a console, task duration measurement, processing of failures with
-shown error messages and their task stacks. Warnings are collected and shown
+shown error messages and task locations. Warnings are collected and shown
 separately after a build.
 
 Incremental tasks provide effective ways to process files with out of date
