@@ -80,7 +80,7 @@ explicitly on task dispatching.
         * [FarNet/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet/.build.ps1)
         * [FarNetMan/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNetMan/.build.ps1)
         * [FarNet.tasks.ps1 - task library imported by build scripts](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.tasks.ps1)
-            * [FarNet.Settings/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Settings/.build.ps1)
+            * [FarNet.Tools/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Tools/.build.ps1)
             * Other projects with trivial build scripts ...
 
 ---
