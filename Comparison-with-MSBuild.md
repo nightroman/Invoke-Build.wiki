@@ -75,4 +75,4 @@ task Task1 -Before Task2 {...}
 task Task2 -If {...} {...}
 ```
 
-See the task *Condition-and-related-targets* in [Acknowledged.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Tests/Acknowledged.build.ps1).
+See the task *condition_and_targets* in [Acknowledged.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/Tests/Acknowledged.build.ps1).
