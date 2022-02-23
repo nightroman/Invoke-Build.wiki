@@ -86,9 +86,9 @@ explicitly on task dispatching.
 ---
 ### PowerShell/PSReadLine
 
-This module replaces the command line editing experience of PowerShell for versions 3 and up.
-
 [PSReadline.build.ps1](https://github.com/PowerShell/PSReadLine/blob/master/PSReadLine.build.ps1)
+
+A bash inspired readline implementation for PowerShell.
 
 ---
 ### PowerShell/vscode-powershell
@@ -102,21 +102,14 @@ PowerShell extension for Visual Studio Code.
 
 [PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/master/PowerShellEditorServices.build.ps1)
 
-Common functionality across multiple editors.
-
----
-### PowerShell/Phosphor
-
-[Phosphor.build.ps1](https://github.com/PowerShell/Phosphor/blob/master/Phosphor.build.ps1)
-
-PowerShell module designed for generating user interfaces from PowerShell modules.
+A common platform for PowerShell development support in any editor or application.
 
 ---
 ### Microsoft/PSRule
 
-[pipeline.build.ps1](https://github.com/microsoft/PSRule/blob/master/pipeline.build.ps1)
+[pipeline.build.ps1](https://github.com/microsoft/PSRule/blob/main/pipeline.build.ps1)
 
-A cross-platform PowerShell module (Windows, Linux, and MacOS) with commands to validate objects on the pipeline using PowerShell syntax.
+Validate infrastructure as code (IaC) and objects using PowerShell rules.
 
 ---
 ### AtlassianPS/JiraPS
