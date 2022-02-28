@@ -308,14 +308,11 @@ but still invoked later when its condition gets true.
 ---
 ### Safe task references and errors
 
-If a task throws an exception or writes a terminating error then the whole
-build fails unless the task is referenced as safe `?TaskName` by the
-calling task and other tasks having a chance to be invoked.
-The same convention works for task names in command lines.
+If a task emits a terminating error then the build fails unless the task is
+referenced as safe (`?name`) by the calling task and other tasks having a
+chance to be invoked. This also applies to task names in command lines.
 
-The helper `error` (alias of `Get-BuildError`) is used in order to get errors
-of tasks called safe. Note that `error` is useless with unsafe references
-because the whole build stops on failures.
+Use `Get-BuildError` in order to get errors of safe referenced tasks.
 
 In this example *Task2* calls *Task1* safe and then checks for its error:
 
@@ -326,7 +323,7 @@ task Task1 {
 }
 
 task Task2 ?Task1, {
-    if (error Task1) {
+    if (Get-BuildError Task1) {
         # Task1 failed
         ...
     }
