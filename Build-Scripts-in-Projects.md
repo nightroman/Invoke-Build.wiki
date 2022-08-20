@@ -7,7 +7,7 @@ for Windows. But PowerShell 6.0+ is cross-platform and on Unix like systems
 ---
 ### Invoke-Build, Helps (PowerShell scripts)
 
-* [Invoke-Build/.build.ps1](https://github.com/nightroman/Invoke-Build/blob/master/.build.ps1)
+* [Invoke-Build/.build.ps1](https://github.com/nightroman/Invoke-Build/blob/main/.build.ps1)
 * [Helps/.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
 
 These scripts are for pure PowerShell script projects.
@@ -42,7 +42,7 @@ command line is:
 
     PowerShell.exe -NoProfile Invoke-Build PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
-Or even simpler with one of the [ib commands](https://github.com/nightroman/Invoke-Build/tree/master/ib#readme):
+Or even simpler with one of the [ib commands](https://github.com/nightroman/Invoke-Build/tree/main/ib#readme):
 
     ib PostBuild $(ProjectDir)\..\.build.ps1 -Configuration $(ConfigurationName)
 
@@ -80,7 +80,7 @@ explicitly on task dispatching.
         * [FarNet/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet/.build.ps1)
         * [FarNetMan/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNetMan/.build.ps1)
         * [FarNet.tasks.ps1 - task library imported by build scripts](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.tasks.ps1)
-            * [FarNet.Tools/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Tools/.build.ps1)
+            * [FarNet.Works.Config/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Works.Config/.build.ps1)
             * Other projects with trivial build scripts ...
 
 ---

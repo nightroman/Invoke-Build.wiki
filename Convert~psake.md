@@ -1,11 +1,11 @@
-[Convert-psake.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Convert-psake.ps1
+[Convert-psake.ps1]: https://github.com/nightroman/Invoke-Build/blob/main/Convert-psake.ps1
 
 You may convert your *psake* scripts to *Invoke-Build* scripts somewhat automatically by the script [Convert-psake.ps1].
 The scripts is not included to the packages. Get it from the repository or download by this PowerShell command:
 
 ```powershell
 # download Convert-psake.ps1 to the current location
-Invoke-WebRequest https://raw.githubusercontent.com/nightroman/Invoke-Build/master/Convert-psake.ps1 -OutFile Convert-psake.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/nightroman/Invoke-Build/main/Convert-psake.ps1 -OutFile Convert-psake.ps1
 ```
 
 Having downloaded the script, run it on your `my.psake.ps1` in order to convert to `my.build.ps1`:

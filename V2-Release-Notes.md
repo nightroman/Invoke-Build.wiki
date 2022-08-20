@@ -308,12 +308,12 @@ custom tasks, wrappers which add extra features and introduce new DSL commands.
 
 Sample custom tasks:
 
-- [`check`](https://github.com/nightroman/Invoke-Build/blob/master/Tasks/Check) -
+- [`check`](https://github.com/nightroman/Invoke-Build/blob/main/Tasks/Check) -
 Build scripts with `check` tasks represent sort of check-lists. As soon as a
 `check` passes it is never invoked again, even in next builds. Scripts are
 invoked repeatedly until all checks are passed (desired state achieved).
 
-- [`repeat`](https://github.com/nightroman/Invoke-Build/blob/master/Tasks/Repeat) -
+- [`repeat`](https://github.com/nightroman/Invoke-Build/blob/main/Tasks/Repeat) -
 Build scripts with `repeat` tasks represent sort of schedules. They are invoked
 periodically. Each `repeat` task is invoked or skipped according to its defined
 time span and stored last done time.

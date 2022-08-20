@@ -1,5 +1,5 @@
 
-[Invoke-Build.ArgumentCompleters.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Invoke-Build.ArgumentCompleters.ps1
+[Invoke-Build.ArgumentCompleters.ps1]: https://github.com/nightroman/Invoke-Build/blob/main/Invoke-Build.ArgumentCompleters.ps1
 
 PowerShell v3+ provides powerful code completion tools and ability to customize
 and extend them even though official guidelines are seemingly missing. The most

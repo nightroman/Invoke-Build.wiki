@@ -61,7 +61,7 @@ scripts may be designed so that their tasks should be invoked together.
 Below is the list of some projects where all tests are implemented as tasks and
 tested by Invoke-Build exclusively. The links are project directories with tests.
 
-- [Invoke-Build](https://github.com/nightroman/Invoke-Build/tree/master/Tests)
+- [Invoke-Build](https://github.com/nightroman/Invoke-Build/tree/main/Tests)
 - [Mdbc](https://github.com/nightroman/Mdbc/tree/master/Tests)
 - [PowerShelf](https://github.com/nightroman/PowerShelf/tree/master/Demo)
 - [SplitPipeline](https://github.com/nightroman/SplitPipeline/tree/master/Tests)

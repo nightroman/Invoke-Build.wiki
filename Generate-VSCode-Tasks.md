@@ -1,6 +1,6 @@
 
 [New-VSCodeTask.ps1]: https://www.powershellgallery.com/packages/New-VSCodeTask
-[tasks-merge.json]: https://github.com/nightroman/Invoke-Build/blob/master/Tests/New-VSCodeTask/.vscode/tasks-merge.json
+[tasks-merge.json]: https://github.com/nightroman/Invoke-Build/blob/main/Tests/New-VSCodeTask/.vscode/tasks-merge.json
 
 The script [New-VSCodeTask.ps1] generates VSCode tasks from the specified or
 default build script and the specified or global `Invoke-Build` as the task

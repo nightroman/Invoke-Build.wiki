@@ -406,5 +406,3 @@ how the output looks.
 More prominent headers and footers make sense in CI scenarios like GitHub
 actions. IB colors may not work in such builds and it may be difficult to
 visually separate output of different tasks in the logs.
-
-<!--->

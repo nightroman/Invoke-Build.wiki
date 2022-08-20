@@ -1,6 +1,6 @@
 
-[Show-BuildDgml.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Show-BuildDgml.ps1
-[Show-BuildGraph.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Show-BuildGraph.ps1
+[Show-BuildDgml.ps1]: https://github.com/nightroman/Invoke-Build/blob/main/Show-BuildDgml.ps1
+[Show-BuildGraph.ps1]: https://github.com/nightroman/Invoke-Build/blob/main/Show-BuildGraph.ps1
 
 Build task graphs can be generated and visualized by the following scripts
 

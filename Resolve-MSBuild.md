@@ -1,5 +1,5 @@
 
-[Resolve-MSBuild.ps1]: https://github.com/nightroman/Invoke-Build/blob/master/Resolve-MSBuild.ps1
+[Resolve-MSBuild.ps1]: https://github.com/nightroman/Invoke-Build/blob/main/Resolve-MSBuild.ps1
 [VSSetup]: https://github.com/Microsoft/vssetup.powershell
 [Resolve-MSBuild]: https://www.powershellgallery.com/packages/Resolve-MSBuild
 
