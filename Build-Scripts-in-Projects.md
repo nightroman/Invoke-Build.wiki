@@ -66,22 +66,14 @@ This project maintains the complex build system where Invoke-Build and MSBuild
 work together in the hierarchy of projects with Invoke-Build scripts, MSBuild
 scripts (C++ and C# projects), and Visual Studio solutions.
 
-Parent project scripts dispatch common tasks like *Build*, *Install*, *Clean*
+Parent project scripts dispatch common tasks like *build*, *install*, *clean*
 to child scripts, some of them dispatch these tasks further to their children.
-
-One of the scripts in this hierarchy is a build task library which is imported
-by other build scripts. Another point of interest is use of `property`. It gets
-parent script values in child scripts, parents do not have to specify them
-explicitly on task dispatching.
 
 * [.build.ps1 - root build script dispatches tasks to 2 child projects](https://github.com/nightroman/FarNet/blob/master/.build.ps1)
     * [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/PowerShellFar.build.ps1)
     * [FarNet.build.ps1 - dispatches tasks to 11 child projects](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.build.ps1)
         * [FarNet/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet/.build.ps1)
         * [FarNetMan/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNetMan/.build.ps1)
-        * [FarNet.tasks.ps1 - task library imported by build scripts](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.tasks.ps1)
-            * [FarNet.Works.Config/.build.ps1 - trivial with all tasks imported](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.Works.Config/.build.ps1)
-            * Other projects with trivial build scripts ...
 
 ---
 ### PowerShell/PSReadLine
