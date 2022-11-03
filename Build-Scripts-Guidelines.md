@@ -1,23 +1,22 @@
 
-Here are some guidelines based on exploring public Invoke-Build scripts.
+Here are some guidelines based on Invoke-Build scripts here and there.
 They are not rules, scripts may work fine even if they do not follow.
 
 ***
 ### Use Enter-Build or check $WhatIf for initialization
 
-Build scripts often use some initialization code invoked before tasks. If it is
-just about setting a few script scope variables then it is fine to do this in
-the script body, usually before the first task.
+Scripts often use some initialization code invoked before tasks. If it is just
+setting a few script scope variables then it is fine right in the script body.
 
 But for heavier jobs like loading modules or changing things outside consider
-using `Enter-Build`, the special block invoked before tasks. Note that it is
-invoked in the script scope, almost as if its code is there.
+using `Enter-Build`, the special block invoked before tasks. It is invoked in
+the script scope, as if its code is there.
 
-Alternatively, you may check the build variable `$WhatIf -eq $false` in order
-to invoke your initialization code.
+Alternatively, check the build variable `$WhatIf`. If it is false then invoke
+your initialization code.
 
-Why is this needed? Because build scripts are not always invoked for running.
-They may be invoked just for getting task information or code completion.
+Why? Because build scripts are not always invoked for running tasks.
+They may be invoked for getting task information or code completion.
 
 **Example with `Enter-Build`**
 
@@ -34,7 +33,7 @@ task Task1 {
 **Example with `$WhatIf`**
 
 ```powershell
-if (-not $WhatIf) {
+if (!$WhatIf) {
     'Prepare for tasks...'
 }
 
@@ -44,7 +43,7 @@ task Task1 {
 ```
 
 ***
-### Use the default or custom $BuildRoot
+### $BuildRoot and $PSScriptRoot
 
 For getting the build directory, use the predefined variable `$BuildRoot`.
 Avoid similar variables, especially newly created, for the same thing.
@@ -55,6 +54,9 @@ That is why use of `$BuildRoot` is more consistent than use of other variables.
 By default `$BuildRoot` is the build script directory. You may change it in the
 beginning of your script. Then all tasks may rely on the new custom build root
 maintained current by the engine.
+
+On the other hand, if you need the directory of the current script then use the
+PowerShell variable `$PSScriptRoot`.
 
 DO
 
@@ -78,10 +80,10 @@ task MyTask {
 ```
 
 ***
-### Use Set-Location instead of Push-Location and Pop-Location
+### Set-Location instead of Push-Location and Pop-Location
 
-In tasks, use `Set-Location` instead of `Push-Location` and `Pop-Location`. The
-build engine takes care of restoring the location to `$BuildRoot`.
+Consider using `Set-Location` instead of `Push-Location` and `Pop-Location`.
+The engine takes care of restoring the location to `$BuildRoot` for tasks.
 
 Push-and-pop makes sense only if the original location is needed in the same
 task later. But the original location of a task is always `$BuildRoot`, so
@@ -106,8 +108,8 @@ task MyTask {
 }
 ```
 
-Besides, the above code is not safe. If an error happens before `Pop-Location`
-then the location stack remains not clean. The proper code should be:
+Besides, the above code is not safe. If it fails before `Pop-Location`
+then the location stack remains not clean. The safe code should be:
 
 ```powershell
 task MyTask {
@@ -125,10 +127,11 @@ task MyTask {
 ### Consider throw instead of Write-Error
 
 Consider using `throw` instead of `Write-Error` in task code. `throw` results
-in error information pointing to the line with it which is useful for analysis
+in error information pointing to the error line. This is useful for analysis
 and jumping to the source, e.g. from VSCode output with <kbd>Ctrl+Click</kbd>.
-In contrast, `Write-Error` errors point to the calling engine code which is
-useless for troubleshooting.
+
+In contrast, `Write-Error` points to the caller code. In tasks it is some build
+engine line, not useful for error analysis.
 
 DO
 
@@ -168,36 +171,36 @@ For not colored messages from tasks just output text directly or write by
 DO
 
 ```powershell
-    task MyTask {
-        'Message 1'
-        Write-Output 'Message 2'
-        Write-Build Green 'Green message'
-    }
+task MyTask {
+    'Message 1'
+    Write-Output 'Message 2'
+    Write-Build Green 'Green message'
+}
 ```
 
 DO NOT
 
 ```powershell
-    task MyTask {
-        Write-Host 'Message 1'
-        Write-Host 'Message 2'
-        Write-Host 'Green message' -ForegroundColor Green
-    }
+task MyTask {
+    Write-Host 'Message 1'
+    Write-Host 'Message 2'
+    Write-Host 'Green message' -ForegroundColor Green
+}
 ```
 
 CAVEAT
 
-Remember that only tasks and `Enter/Exit-*` blocks may output freely, with or
-without `Write-Build`. Functions with their own returned data cannot. This is
-not about Invoke-Build, this is PowerShell.
+Only tasks and `Enter/Exit-*` blocks may output log-like messages. Functions
+with their own returned data cannot. This is not about Invoke-Build, this is
+PowerShell. Thus, `Write-Host` in functions may be reasonable.
 
 ***
 ### Avoid -Before and -After
 
-Unless there are reasons, avoid using `-Before` and `-After` in order to define
-task relations. The normal way to define task relations is to list them in the
-parameter `-Jobs`, with the parameter name normally omitted. `-Before` and
-`-After` are for special cases when tasks cannot be modified directly.
+Unless there are reasons, avoid using `-Before` and `-After` in order to set
+task relations. The normal way is to list task relations in the parameter
+`-Jobs` (parameter name often omitted). `-Before` and `-After` exist for
+special cases when tasks cannot be modified directly.
 
 DO
 
