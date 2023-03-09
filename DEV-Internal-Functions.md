@@ -18,6 +18,18 @@ The variables `$c` (common parameters), `$r` (reserved parameters) are
 initialized first `$c, $r = $null`, so that they can be safely removed later.
 Then they are used in processing script parameters, not always, that is why we initialize them.
 
+[Get common parameters as Cmdlet.CommonParameters](https://github.com/nightroman/Invoke-Build/issues/210).
+The issue is reported for PS 7.4 daily.
+My current version is PS 7.3.3, it has Cmdlet.CommonParameters, so 7.3.3 may be used:
+
+```
+    if ($PSVersionTable.PSVersion -ge ([version]'7.3.3')) {
+        $c = @([System.Management.Automation.Cmdlet]::CommonParameters)
+    }
+```
+
+Yet for now we continue using hardcoded values with the new `ProgressAction` added.
+
 ***
 ### `*SL` sets the current location
 
