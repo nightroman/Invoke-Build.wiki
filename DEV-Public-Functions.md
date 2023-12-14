@@ -302,6 +302,7 @@ For 2019 no extra change is needed, "Preview" is found as one of the "editions" 
 - [#107 Add ability to use MSBuild from Visual Studio Preview](https://github.com/nightroman/Invoke-Build/pull/107)
 - [#122 Resolve-MSBuild does not return the latest version installed.](https://github.com/nightroman/Invoke-Build/issues/122)
 - [#148 Resolve-MSBuild no longer locates '15.0 x86'](https://github.com/nightroman/Invoke-Build/issues/148)
+- [#216 Do not wrap internal errors in Resolve-MSBuild](https://github.com/nightroman/Invoke-Build/issues/216)
 
 ***
 ### `Use-BuildAlias` (alias `use`)
