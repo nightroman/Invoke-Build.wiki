@@ -3,12 +3,11 @@
 [#258]: https://github.com/PowerShell/PowerShellEditorServices/issues/258
 
 The tips are focused on debugging and troubleshooting in VSCode with the
-PowerShell extension. VSCode is powerful and easily available. Some tips
-are not VSCode specific.
+PowerShell extension. Some tips are not VSCode specific.
 
 ### Build script debugging with launch.json
 
-In the DEBUG panel click *Configure / Fix / Open launch.json* and add two entries
+In the DEBUG panel click *Open 'launch.json'* and add two entries
 
 ```json
 {
@@ -38,20 +37,31 @@ Start debugging by <kbd>F5</kbd>.
 
 ### Build script debugging without launch.json
 
-Debugging of tasks without *launch.json* is possible as well but with some
-minor hiccups that will be eventually resolved. You should manually save
-changes before debugging and keep breakpoints "in sync".
+Debugging of tasks without *launch.json* is possible as well, e.g. to start and
+debug the build from the command line with several tasks or specific parameters.
 
 Open your build script and set the required breakpoints by <kbd>F9</kbd>.
 
 Currently, VSCode editor breakpoints are not always synchronised with the
-PowerShell breakpoints. To work around this, hit <kbd>F5</kbd> as if you are
-about to debug the script directly. This fails with an error like *"The term
-'task' is not recognized..."* but makes breakpoints ready.
+PowerShell breakpoints. To work around this, use this debug launcher
 
-Save changes and then invoke your build scenario in VSCode normally, i.e. type
-a build command in the integrated PowerShell console or invoke the current task
-from the build script in the editor, see [[Invoke Task from VSCode]].
+```json
+{
+    "type": "PowerShell",
+    "request": "launch",
+    "name": "PowerShell Current File",
+    "script": "${file}",
+    "args": [],
+    "cwd": "${workspaceRoot}"
+},
+```
+
+and hit <kbd>F5</kbd> as to debug the script directly. This fails with an error
+like *"The term 'task' is not recognized..."* but makes breakpoints ready.
+
+Save changes and then type Invoke-Build commands in the PowerShell extension
+terminal or invoke the current task from the script in the editor using the
+registered command, see [[Invoke Task from VSCode]].
 
 As a result, you break into the debugger when breakpoints are hit during the
 build and the debugger works as usual in this scenario.
@@ -75,8 +85,8 @@ times in the engine code and you do not want to stop there on each.
 ### Other techniques
 
 Invoke-Build scripts are usual PowerShell code and the standard PowerShell
-debugging tools are available. You can set some interesting breakpoints by
-`Set-PSBreakpoint`.
+debugging tools are available. Set some interesting breakpoints by calling
+`Set-PSBreakpoint` from the PowerShell extension terminal.
 
 To break when a function is called
 
