@@ -7,9 +7,9 @@ tasks are easier to compose and use due to special conventions and features.
 ---
 ### Typical build script scenarios
 
-There are some files in a directory and operations on these files, tasks, often
-related. Such a directory is usually called "project" or "workspace". The tasks
-should be automated and easily invoked individually or as combinations.
+There is a directory with files, a "project", "workspace", "repository", etc.
+And there are operations on its files, "tasks". Tasks should be automated and
+easily invoked individually or as combinations.
 
 This is a typical scenario where a build script with tasks may have advantages
 over a normal script with functions, especially if its location is the project
@@ -18,9 +18,9 @@ directory.
 ---
 ### The current location is known
 
-The current location is always set to the directory of invoked build script.
-This is done before invoking any code: the script itself, tasks, conditions,
-inputs, outputs, blocks, etc.
+The current location is always set to the build script directory. This is done
+before invoking the script itself, tasks, conditions, inputs, outputs, blocks,
+etc.
 
 Due to this convention, tasks dealing with project files simply access them by
 relative paths. Other scripts in the project are easily invoked by relative
@@ -101,13 +101,13 @@ output and skip files with up to date output.
 The build engine provides a few helper commands. Build scripts may use them in
 order to avoid some tedious coding.
 
-* `use` helps to create aliases to often used external tools.
-* `exec` invokes an application and checks for its exit code.
+* `exec` invokes an application and checks for exit code.
 * `assert` tests a condition and fails if it is not true.
 * `equals` verifies that two specified objects are equal.
 * `remove` removes the specified temporary build items.
 * `property` gets a session or environment variable.
 * `requires` checks for the required build assets.
+* `use` creates aliases to often used tools.
 
 ---
 ### Active documentation
@@ -118,5 +118,5 @@ this information in various ways.
 
 - `Invoke-Build ?` shows available tasks with jobs and optional synopses from comments.
 - `Invoke-Build ... -WhatIf` gets more detailed preview of tasks and jobs to be invoked.
-- `Show-BuildDgml` and `Show-BuildGraph` represent task relation graphs visually.
+- `Show-BuildDgml`, `Show-BuildGraph`, `Show-BuildMermaid.ps1` show task graphs.
 - `Show-BuildTree` shows task trees as text.
