@@ -26,7 +26,7 @@ ovals.
 Show-BuildGraph.ps1
 ```
 
-![Invoke-Build](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphThis.png)
+![Invoke-Build](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphThis.svg)
 
 This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/master/.build.ps1))
 shows some more features
@@ -39,4 +39,10 @@ shows some more features
 Show-BuildGraph.ps1 -Number -Code ""
 ```
 
-![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphMdbc.png)
+![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphMdbc.svg)
+
+SVG images for this page were created using Graphviz dot by commands like
+
+```powershell
+Show-BuildGraph.ps1 -Dot -Output MyBuild.svg
+```
