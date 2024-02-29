@@ -45,14 +45,14 @@ presumably does not directly support definition of new targets.
 ### DefaultTargets and InitialTargets
 
 The exact equivalent of MSBuild's `DefaultTargets` is the special Invoke-Build
-task `.` (period). Its referenced tasks are default tasks.
+task `.` (dot), the default task. All its referenced tasks are default tasks.
 
 The partial equivalent of MSBuild's `InitialTargets` is Invoke-Build script
-scope code and the `Enter-Build` block. Use `Enter-Build` if the code does
-anything significant.
+scope code and the `Enter-Build` block. Consider using `Enter-Build` if the
+code does anything significant.
 
 The exact equivalent of MSBuild's `InitialTargets` would be yet another task
-with a special name. The practice shows that this is not really needed.
+with a special name. But the practice shows that this is not really needed.
 
 ### AfterTargets and BeforeTargets with Condition
 
