@@ -5,17 +5,24 @@
 
 Build task graphs can be visualized by the following scripts
 
-- *[Show-BuildGraph.ps1]* generates and shows HTML, PDF or images using [Viz.js](https://github.com/mdaines/viz.js) or [Graphviz](http://graphviz.org)
+- *[Show-BuildGraph.ps1]* generates and shows HTML, SVG, PNG, PDF, ... using [Viz.js](https://github.com/mdaines/viz.js) or [Graphviz](http://graphviz.org)
 - *[Show-BuildMermaid.ps1]* generates and shows HTML using [Mermaid](https://mermaid.js.org)
 - *[Show-BuildDgml.ps1]* generates DGML and opens it in Visual Studio (Visual Studio features: Individual components / Code tools / DGML editor).
 
 See scripts help comments for the details and available customizations.
 
+`Show-BuildGraph` is available at the [PSGallery](https://www.powershellgallery.com/packages/Show-BuildGraph) and may be installed and updated as
+
+```powershell
+Install-Script Show-BuildGraph
+Update-Script Show-BuildGraph
+```
+
 These commands use web resources by default and may be used right away
 
 ```powershell
-Show-BuildGraph.ps1
-Show-BuildMermaid.ps1
+Show-BuildGraph
+Show-BuildMermaid
 ```
 
 Here is the task graph created for the build script of this project. Tasks with
@@ -23,10 +30,10 @@ own code are shown as boxes, tasks that simply trigger other tasks are shown as
 ovals.
 
 ```powershell
-Show-BuildGraph.ps1
+Show-BuildGraph
 ```
 
-![Invoke-Build](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphThis.svg)
+![Invoke-Build](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/IB.svg)
 
 This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/master/.build.ps1))
 shows some more features
@@ -36,13 +43,14 @@ shows some more features
 - Safe references are shown as dotted edges.
 
 ```powershell
-Show-BuildGraph.ps1 -Number -Code ""
+Show-BuildGraph -Number -Code ""
 ```
 
-![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/BuildGraphMdbc.svg)
+![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/Mdbc.svg)
 
-SVG images for this page were created using Graphviz dot by commands like
+SVG images for this page are created using Graphviz dot, e.g. by the command below.
+Tooltips, e.g. task synopses, are not shown here but available for other renderers.
 
 ```powershell
-Show-BuildGraph.ps1 -Dot -Output MyBuild.svg
+Show-BuildGraph -Dot -Output MyBuildScript.svg
 ```
