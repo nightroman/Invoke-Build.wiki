@@ -4,7 +4,7 @@
 ***
 ### Dynamic parameters
 
-Use of variables `$p`, `$c`, `$r`, all removed later.
+Use of variables `$p`, `$c`, `$r`, `$a`, all removed later.
 
 The variable `$p` (parent) is used in:
 
@@ -14,9 +14,9 @@ Originally we used `$_`. But -- [190](https://github.com/nightroman/Invoke-Build
 So we changed it to `$p`, hopefully to work around some weird issues.
 Then `$p` is used in processing script parameters.
 
-The variables `$c` (common parameters), `$r` (reserved parameters) are
-initialized first `$c, $r = $null`, so that they can be safely removed later.
-Then they are used in processing script parameters, not always, that is why we initialize them.
+The variables `$c` (common parameters), `$r` (reserved parameters), `$a` (parameter attribute) are
+initialized first `$c, $r, $a = $null`, so that they can be safely removed later.
+Then they are used in dynamic parameters, not all always, so we initialize them.
 
 [Get common parameters as Cmdlet.CommonParameters](https://github.com/nightroman/Invoke-Build/issues/210).
 The issue is reported for PS 7.4 daily.
@@ -29,6 +29,12 @@ My current version is PS 7.3.3, it has Cmdlet.CommonParameters, so 7.3.3 may be 
 ```
 
 Yet for now we continue using hardcoded values with the new `ProgressAction` added.
+
+**Issues /152 /217, see /Tests/Issues**
+We now shift script positional parameters positions (+2, avoiding conflicts with `Task` and `File`).
+In PS v2 this does not change parameter positions (and the problem does not exists perhaps).
+In later PS parameter positions keep changing +2, looks like PS caches attributes.
+But this works because this shift still preserves parameter relative positions.
 
 ***
 ### `*SL` sets the current location
