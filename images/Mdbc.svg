@@ -12,7 +12,9 @@
 <g id="node1" class="node">
 <title>1</title>
 <g id="a_node1"><a xlink:title="Generate meta files.">
-<polygon fill="none" stroke="black" points="323.5,-123.75 269.5,-123.75 269.5,-87.75 323.5,-87.75 323.5,-123.75"/>
+<polygon fill="none" stroke="black" points="317.5,-123.75 269.5,-123.75 269.5,-87.75 323.5,-87.75 323.5,-117.75 317.5,-123.75"/>
+<polyline fill="none" stroke="black" points="317.5,-123.75 317.5,-117.75"/>
+<polyline fill="none" stroke="black" points="323.5,-117.75 317.5,-117.75"/>
 <text text-anchor="middle" x="296.5" y="-100.33" font-family="Times New Roman,serif" font-size="14.00">meta</text>
 </a>
 </g>
@@ -34,7 +36,10 @@
 <polygon fill="black" stroke="black" points="300,-47.33 296.5,-37.33 293,-47.33 300,-47.33"/>
 </a>
 </g>
+<g id="a_edge1&#45;label"><a xlink:title="meta &#45;&gt; version">
 <text text-anchor="middle" x="299.88" y="-56.45" font-family="Times New Roman,serif" font-size="14.00">1</text>
+</a>
+</g>
 </g>
 <!-- 2 -->
 <g id="node2" class="node">
@@ -62,13 +67,18 @@
 <polygon fill="black" stroke="black" points="310.31,-133.08 303.37,-125.08 303.8,-135.66 310.31,-133.08"/>
 </a>
 </g>
+<g id="a_edge2&#45;label"><a xlink:title="build &#45;&gt; meta">
 <text text-anchor="middle" x="320.88" y="-144.2" font-family="Times New Roman,serif" font-size="14.00">1</text>
+</a>
+</g>
 </g>
 <!-- 5 -->
 <g id="node5" class="node">
 <title>5</title>
 <g id="a_node5"><a xlink:title="Build help by https://github.com/nightroman/Helps">
-<polygon fill="none" stroke="black" points="395.5,-123.75 341.5,-123.75 341.5,-87.75 395.5,-87.75 395.5,-123.75"/>
+<polygon fill="none" stroke="black" points="389.5,-123.75 341.5,-123.75 341.5,-87.75 395.5,-87.75 395.5,-117.75 389.5,-123.75"/>
+<polyline fill="none" stroke="black" points="389.5,-123.75 389.5,-117.75"/>
+<polyline fill="none" stroke="black" points="395.5,-117.75 389.5,-117.75"/>
 <text text-anchor="middle" x="368.5" y="-100.33" font-family="Times New Roman,serif" font-size="14.00">help</text>
 </a>
 </g>
@@ -81,7 +91,10 @@
 <polygon fill="black" stroke="black" points="359.97,-135.64 360.82,-125.08 353.57,-132.8 359.97,-135.64"/>
 </a>
 </g>
+<g id="a_edge3&#45;label"><a xlink:title="build &#45;&gt; help">
 <text text-anchor="middle" x="356.88" y="-144.2" font-family="Times New Roman,serif" font-size="14.00">3</text>
+</a>
+</g>
 </g>
 <!-- 4 -->
 <g id="node4" class="node">
@@ -118,7 +131,10 @@
 <polygon fill="black" stroke="black" points="258.18,-30.02 267.02,-24.18 256.47,-23.23 258.18,-30.02"/>
 </a>
 </g>
+<g id="a_edge5&#45;label"><a xlink:title="package &#45;&gt; version">
 <text text-anchor="middle" x="163.88" y="-100.33" font-family="Times New Roman,serif" font-size="14.00">2</text>
+</a>
+</g>
 </g>
 <!-- 8&#45;&gt;7 -->
 <g id="edge4" class="edge">
@@ -128,7 +144,10 @@
 <polygon fill="black" stroke="black" points="207.13,-135.67 207.24,-125.08 200.54,-133.29 207.13,-135.67"/>
 </a>
 </g>
+<g id="a_edge4&#45;label"><a xlink:title="package &#45;&gt; markdown">
 <text text-anchor="middle" x="204.88" y="-144.2" font-family="Times New Roman,serif" font-size="14.00">1</text>
+</a>
+</g>
 </g>
 <!-- 9 -->
 <g id="node9" class="node">
@@ -147,7 +166,10 @@
 <polygon fill="black" stroke="black" points="226.92,-220.46 233.05,-211.83 222.87,-214.75 226.92,-220.46"/>
 </a>
 </g>
+<g id="a_edge7&#45;label"><a xlink:title="pushPSGallery &#45;&gt; clean">
 <text text-anchor="middle" x="212.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">3</text>
+</a>
+</g>
 </g>
 <!-- 9&#45;&gt;8 -->
 <g id="edge6" class="edge">
@@ -157,7 +179,10 @@
 <polygon fill="black" stroke="black" points="171.86,-223.31 173.41,-212.83 165.66,-220.06 171.86,-223.31"/>
 </a>
 </g>
+<g id="a_edge6&#45;label"><a xlink:title="pushPSGallery &#45;&gt; package">
 <text text-anchor="middle" x="167.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">1</text>
+</a>
+</g>
 </g>
 <!-- 13 -->
 <g id="node13" class="node">
@@ -176,7 +201,10 @@
 <polygon fill="black" stroke="black" points="63.11,-215.35 53.12,-211.83 58.74,-220.81 63.11,-215.35"/>
 </a>
 </g>
+<g id="a_edge8&#45;label"><a xlink:title="pushPSGallery &#45;&gt; desktop">
 <text text-anchor="middle" x="97.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">4</text>
+</a>
+</g>
 </g>
 <!-- 14 -->
 <g id="node14" class="node">
@@ -195,7 +223,10 @@
 <polygon fill="black" stroke="black" points="119.46,-221.04 112.76,-212.83 112.87,-223.42 119.46,-221.04"/>
 </a>
 </g>
+<g id="a_edge9&#45;label"><a xlink:title="pushPSGallery &#45;&gt; core">
 <text text-anchor="middle" x="128.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">5</text>
+</a>
+</g>
 </g>
 <!-- 10 -->
 <g id="node10" class="node">
@@ -214,13 +245,18 @@
 <polygon fill="black" stroke="black" points="336.54,-35.95 326.08,-34.31 333.24,-42.12 336.54,-35.95"/>
 </a>
 </g>
+<g id="a_edge10&#45;label"><a xlink:title="pushRelease &#45;&gt; version">
 <text text-anchor="middle" x="394.88" y="-56.45" font-family="Times New Roman,serif" font-size="14.00">1</text>
+</a>
+</g>
 </g>
 <!-- 11 -->
 <g id="node11" class="node">
 <title>11</title>
 <g id="a_node11"><a xlink:title="Copy external scripts to sources.">
-<polygon fill="none" stroke="black" points="500.12,-36 412.88,-36 412.88,0 500.12,0 500.12,-36"/>
+<polygon fill="none" stroke="black" points="494.12,-36 412.88,-36 412.88,0 500.12,0 500.12,-30 494.12,-36"/>
+<polyline fill="none" stroke="black" points="494.12,-36 494.12,-30"/>
+<polyline fill="none" stroke="black" points="500.12,-30 494.12,-30"/>
 <text text-anchor="middle" x="456.5" y="-12.57" font-family="Times New Roman,serif" font-size="14.00">updateScript</text>
 </a>
 </g>
@@ -233,7 +269,10 @@
 <polygon fill="black" stroke="black" points="460,-47.33 456.5,-37.33 453,-47.33 460,-47.33"/>
 </a>
 </g>
+<g id="a_edge11&#45;label"><a xlink:title="pushRelease &#45;&gt; updateScript">
 <text text-anchor="middle" x="459.88" y="-56.45" font-family="Times New Roman,serif" font-size="14.00">2</text>
+</a>
+</g>
 </g>
 <!-- 12 -->
 <g id="node12" class="node">
@@ -261,7 +300,10 @@
 <polygon fill="black" stroke="black" points="414,-222.83 410.5,-212.83 407,-222.83 414,-222.83"/>
 </a>
 </g>
+<g id="a_edge12&#45;label"><a xlink:title="test &#45;&gt; cleanTest">
 <text text-anchor="middle" x="413.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">2</text>
+</a>
+</g>
 </g>
 <!-- 16 -->
 <g id="node16" class="node">
@@ -280,7 +322,10 @@
 <polygon fill="black" stroke="black" points="262.64,-222.74 258.9,-212.83 255.64,-222.91 262.64,-222.74"/>
 </a>
 </g>
+<g id="a_edge14&#45;label"><a xlink:title=". &#45;&gt; clean">
 <text text-anchor="middle" x="263.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">2</text>
+</a>
+</g>
 </g>
 <!-- 16&#45;&gt;3 -->
 <g id="edge13" class="edge">
@@ -290,7 +335,10 @@
 <polygon fill="black" stroke="black" points="312.8,-222.72 316.41,-212.76 307.37,-218.29 312.8,-222.72"/>
 </a>
 </g>
+<g id="a_edge13&#45;label"><a xlink:title=". &#45;&gt; build">
 <text text-anchor="middle" x="305.88" y="-231.95" font-family="Times New Roman,serif" font-size="14.00">1</text>
+</a>
+</g>
 </g>
 </g>
 </svg>
