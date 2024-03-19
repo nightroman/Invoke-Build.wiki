@@ -104,6 +104,13 @@ A common platform for PowerShell development support in any editor or applicatio
 Validate infrastructure as code (IaC) and objects using PowerShell rules.
 
 ---
+### Badgerati/Pode
+
+[pode.build.ps1](https://github.com/Badgerati/Pode/blob/develop/pode.build.ps1)
+
+PowerShell web framework for creating REST APIs, Web Sites, and TCP/SMTP servers.
+
+---
 ### AtlassianPS/JiraPS
 
 [JiraPS.build.ps1](https://github.com/AtlassianPS/JiraPS/blob/master/JiraPS.build.ps1)

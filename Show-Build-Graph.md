@@ -25,6 +25,15 @@ Show-BuildGraph
 Show-BuildMermaid
 ```
 
+SVG images for this page are created using Graphviz dot, e.g. by the command below.
+Tooltips, e.g. task synopses, are not shown here but available for other renderers.
+
+```powershell
+Show-BuildGraph -Dot -Output MyBuildScript.svg
+```
+
+### Invoke-Build
+
 Here is the task graph created for the build script of this project. Tasks with
 own code are shown as boxes, tasks that simply trigger other tasks are shown as
 ovals.
@@ -34,6 +43,8 @@ Show-BuildGraph
 ```
 
 ![Invoke-Build](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/IB.svg)
+
+### Mdbc
 
 This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/master/.build.ps1))
 shows some more features
@@ -48,9 +59,8 @@ Show-BuildGraph -Number -Code ""
 
 ![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/Mdbc.svg)
 
-SVG images for this page are created using Graphviz dot, e.g. by the command below.
-Tooltips, e.g. task synopses, are not shown here but available for other renderers.
+### Pode
 
-```powershell
-Show-BuildGraph -Dot -Output MyBuildScript.svg
-```
+This example shows some more complex graph of [pode.build.ps1](https://github.com/Badgerati/Pode/blob/develop/pode.build.ps1)
+
+![Pode](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/Pode.svg)

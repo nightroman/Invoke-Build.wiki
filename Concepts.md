@@ -118,5 +118,5 @@ this information in various ways.
 
 - `Invoke-Build ?` shows available tasks with jobs and optional synopses from comments.
 - `Invoke-Build ... -WhatIf` gets more detailed preview of tasks and jobs to be invoked.
-- `Show-BuildDgml`, `Show-BuildGraph`, `Show-BuildMermaid.ps1` show task graphs.
+- `Show-BuildGraph`, `Show-BuildMermaid.ps1`, `Show-BuildDgml` show task graphs.
 - `Show-BuildTree` shows task trees as text.
