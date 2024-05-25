@@ -43,41 +43,22 @@ task Task1 {
 ```
 
 ***
-### $BuildRoot and $PSScriptRoot
+### $BuildRoot, $PSScriptRoot, $OriginalLocation
 
-For getting the build directory, use the predefined variable `$BuildRoot`.
-Avoid similar variables, especially newly created, for the same thing.
-
-The engine sets the current location to `$BuildRoot` before invoking each task.
-That is why use of `$BuildRoot` is more consistent than use of other variables.
+For getting the build directory, use the predefined variable `$BuildRoot`. The
+engine sets the current location to `$BuildRoot` before invoking task jobs and
+other build blocks.
 
 By default `$BuildRoot` is the build script directory. You may change it in the
 beginning of your script. Then all tasks may rely on the new custom build root
 maintained current by the engine.
 
-On the other hand, if you need the directory of the current script then use the
-PowerShell variable `$PSScriptRoot`.
+On the other hand, if you need the directory of the current script regardless
+of `$BuildRoot` then use the PowerShell variable `$PSScriptRoot`.
 
-DO
-
-```powershell
-$BuildRoot = ...
-
-task MyTask {
-    Invoke-Something
-}
-```
-
-DO NOT
-
-```powershell
-$MyBuildDirectory = ...
-
-task MyTask {
-    Set-Location $MyBuildDirectory
-    Invoke-Something
-}
-```
+Use the predefined variable `$OriginalLocation` in order to get the location
+which was current on invoking the build script. Note that this location is
+restored as current after the build.
 
 ***
 ### Set-Location instead of Push-Location and Pop-Location
