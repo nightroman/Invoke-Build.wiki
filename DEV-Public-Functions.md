@@ -176,12 +176,13 @@ Errors
 ***
 ### `Get-BuildFile`
 
-* `$Path`: full directory path
-* Output: full file path or null
+- `$Path`: full directory path
+- `$Here`: tells to skip parents
+- Output: full file path or null
 
-It is used internally and designed for wrappers.
+It is used by the engine and helpers.
 
-Plot:
+Loop:
 
 ```powershell
 # $f = get files like *.build.ps1, array of full paths
@@ -199,8 +200,10 @@ if ($f) {return $($f | Sort-Object)[0]}
 # if the result $f is not empty then return $f
 if (($c = $env:InvokeBuildGetFile) -and ($f = & $c $Path)) {return $f}
 
-# $Path = get the parent directory
-# if it is not empty then repeat all, otherwise the function returns nothing
+# done?
+if ($Here) {return}
+
+# repeat with the parent path, if not empty, otherwise return
 $Path = Split-Path $Path
 ```
 
