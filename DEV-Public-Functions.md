@@ -2,7 +2,7 @@
 ***
 ### The engine state and build results `${*}`
 
-**Build result data**
+**Public build results**
 
     All = [System.Collections.Specialized.OrderedDictionary]([System.StringComparer]::OrdinalIgnoreCase)
 
@@ -76,11 +76,17 @@ But `${*}.CD` is used internally for safety.
 
 Dynamic parameters, i.e. all build script parameters.
 
-    SP = ${}
+	BB = [System.Collections.Generic.List[object]]@()
 
-Build script parameters specified on invoking the build.
-These parameters are sent to the dot-sourced build script.
-They are stored in checkpoint files by `Build-Checkpoint`.
+Inherited build scripts data list starting from base to invoked.
+`.File`: script path or block.
+`.SP`: script parameters specified on invoking
+// these parameters are sent to the dot-sourced build scripts
+// they are stored in checkpoint files by `Build-Checkpoint`.
+
+	B1 = $null
+
+On scripts loading, the current build data to be captured in task objects. It is then used by tasks for restoring build roots and invoking build blocks.
 
     P = ...
 
@@ -116,17 +122,10 @@ True: IB is called with `?` or `??`.
 
 Help synopsis cache used by `Get-BuildSynopsis`.
 
-    EnterBuild = $null
-    ExitBuild = $null
-    EnterTask = $null
-    ExitTask = $null
-    EnterJob = $null
-    ExitJob = $null
     Header = if ($_) {$_.Header} else {{Write-Build 11 "Task $($args[0])"}}
     Footer = if ($_) {$_.Footer} else {{Write-Build 11 "Done $($args[0]) $($Task.Elapsed)"}}
 
-Build blocks.
-Task headers and footers are inherited from parent builds.
+Task headers and footers. On nested builds inherit them from callers.
 
     Data = @{}
 

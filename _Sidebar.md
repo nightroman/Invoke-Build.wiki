@@ -9,6 +9,7 @@
 * [[Build Analysis]]
 * [[Parallel Builds]]
 * [[Persistent Builds]]
+* [[Inherit Build Scripts]]
 * [[Portable Build Scripts]]
 * [[Using for Test Automation]]
 * [[Debugging Tips]]
