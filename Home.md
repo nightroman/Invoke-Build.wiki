@@ -13,6 +13,7 @@ Concepts are similar to psake and MSBuild.
 * [[Build Analysis]]
 * [[Parallel Builds]]
 * [[Persistent Builds]]
+* [[Inherit Build Scripts]]
 * [[Portable Build Scripts]]
 * [[Using for Test Automation]]
 * [[Debugging Tips]]
