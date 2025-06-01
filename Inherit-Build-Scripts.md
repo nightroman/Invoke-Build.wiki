@@ -1,8 +1,12 @@
-**New feature: Build script inheritance**\
-*(Consider it as preview in v5.14.x)*
+**New feature: Build script inheritance**
 
-Build script parameters `Extends` with `ValidateScript` attributes tell to
-dot-source scripts and replace `Extends` with inherited base parameters.
+> Consider as preview in v5.14.x
 
-Documentation and examples of multilevel and multiple inheritance:\
-<https://github.com/nightroman/Invoke-Build/tree/main/Tasks/Extends>
+The build script parameter `Extends` with `ValidateScript` tells to
+dot-source base scripts, replace `Extends` with base parameters, and
+optionally rename base tasks.
+
+Multiple and multilevel inheritance is supported, `ValidateScript` may specify
+any number of scripts and these scripts may use `Extends` recursively.
+
+Documentation and examples: [Tasks/Extends](https://github.com/nightroman/Invoke-Build/tree/main/Tasks/Extends)

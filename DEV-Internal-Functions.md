@@ -5,8 +5,15 @@
 ### `*BB` new base build script data
 
 ```
-- File: path or block
-- Root: build root
+Parameters
+- FS: build file path or script block
+- PX: prefix
+- F: file path, may be null for script block
+
+Result
+- FS: file path or script block
+- PX: prefix
+- BR: build root (parent of $F or current location)
 - DP: dynamic parameters
 - EnterBuild ExitBuild EnterTask ExitTask EnterJob ExitJob: blocks
 ```
@@ -20,14 +27,16 @@ Dynamic parameters for the build script and recursively for its inherited script
 - `${*}.BB`: inherited builds, in the order of `Extends` and recursion
 
 ```
-function *DP($Path)
-$Path script path
+function *DP($FS, $PX)
+$FS build file path
+$PX prefix
 $b base build data, see *BB
 $p script parameters, then parameter
 $c common parameters
 $r reserved parameters
 $a parameter attribute
 $s extended script path from Extends
+$x prefix from Extends
 ```
 
 [Get common parameters as Cmdlet.CommonParameters](https://github.com/nightroman/Invoke-Build/issues/210).
@@ -36,7 +45,7 @@ My current version is PS 7.3.3, it has Cmdlet.CommonParameters, so 7.3.3 may be 
 
 ```
 if ($PSVersionTable.PSVersion -ge ([version]'7.3.3')) {
-	$c = @([System.Management.Automation.Cmdlet]::CommonParameters)
+    $c = @([System.Management.Automation.Cmdlet]::CommonParameters)
 }
 ```
 
@@ -79,13 +88,13 @@ Without arguments it gets the current location.
 function *Die($M, $C=0)
 $M - error message, [object] converted to [string] as "$M"
 $C - error category, [object] converted to [System.Management.Automation.ErrorCategory]
-	The following categories are used:
-		0  NotSpecified
-		5  InvalidArgument
-		6  InvalidData
-		7  InvalidOperation
-		8  InvalidResult
-		13 ObjectNotFound
+    The following categories are used:
+        0  NotSpecified
+        5  InvalidArgument
+        6  InvalidData
+        7  InvalidOperation
+        8  InvalidResult
+        13 ObjectNotFound
 ```
 
 `*Die` is used in public functions designed for calls from scripts.
@@ -177,12 +186,12 @@ Plot
 
 ```
 for each string job $_
-	try to find the task by name $_
-	if it is missing
-		*Die "Missing task", mind messages depending on $T
-	if parent array contains the task
-		*Die "Cyclic reference"
-	call *Check with the task jobs, the task, parents with this task added
+    try to find the task by name $_
+    if it is missing
+        *Die "Missing task", mind messages depending on $T
+    if parent array contains the task
+        *Die "Cyclic reference"
+    call *Check with the task jobs, the task, parents with this task added
 ```
 
 ***
@@ -250,6 +259,9 @@ Valid jobs:
 - `[string] "?TaskName"` - safe task reference
 - `[scriptblock]` - action
 
+**NB**
+If `$J` is known as string, use `$J.TrimStart('?')` instead of `*Job`.
+
 ***
 ### `*Unsafe` tells if a task is unsafe
 
@@ -258,29 +270,29 @@ Valid jobs:
 # $J - jobs to be checked
 function *Unsafe($N, $J) {
 
-	# if jobs contain the name then the task is referenced unsafe, return 1
-	if ($J -contains $N) {return 1}
+    # if jobs contain task true name (no '?') then the task is referenced unsafe, return 1
+    if ($N -in $J) {return 1}
 
-	# walk task trees where roots are the jobs
-	foreach($_ in $J) {
+    # walk task trees where roots are the jobs
+    foreach($_ in $J) {if ($_ -is [string]) {
 
-		# unwrap the job (e.g. ?SomeName), $r is a task name or a block
-		$r, $null = *Job $_
+        # unwrap (e.g. ?SomeName), $_ is task name
+        $_ = $_.TrimStart('?')
 
-		#! It is tempting to get $safe instead of the above $null and continue if it is true.
-		#! Do not! Yes, the build is not going to stop but parents of a failed task with unsafe
-		#! references still should fail. So step into and walk the safe branch anyway.
-		#! (this is covered by tests, fact 17-11-24)
+        #! Tempting to call *Job, get $safe flag, and `continue` if it is true. DO NOT.
+        #! Yes, the build is not going to stop but parents of a failed task with unsafe
+        #! references still should fail. So step into and walk the safe branch anyway.
+        #! (this is covered by tests, fact 17-11-24)
 
-		# $r -ne $N -- skip the input, i.e. already failed task
-		# $t = ${*}.All[$r] -- get the task object by name, skip null ~ $r is block -- ineffective
-		# $t.If -- skip the task with the false condition, it is not going to run
-		# *Unsafe $N $t.Jobs -- test the input name with jobs of the task
+        # $_ -ne $N -- skip the input, i.e. already failed task
+        # $t = ${*}.All[$_] -- get the task object by name, skip null (oddly to flow)
+        # $t.If -- skip the task with the false condition, it is not going to run
+        # *Unsafe $N $t.Jobs -- test the input name with jobs of the task
 
-		if ($r -ne $N -and ($t = ${*}.All[$r]) -and $t.If -and (*Unsafe $N $t.Jobs)) {
-			return 1
-		}
-	}
+        if ($_ -ne $N -and ($t = ${*}.All[$_]) -and $t.If -and (*Unsafe $N $t.Jobs)) {
+            return 1
+        }
+    }
 }
 ```
 
@@ -383,15 +395,15 @@ if nothing then return (2, 'Skipping empty input.')
 NB: *p is array, *i is array or not
 
 if ($Task.Partial) {
-	*SL is not needed, it is done above and no user code is invoked after
-	${*o} = $Task.Outputs either invoked (with *SL after this) or cast to array
-	if *o and *p counts are different -> 'Different input and output'
-	No user code after this, we can use simple variables.
+    *SL is not needed, it is done above and no user code is invoked after
+    ${*o} = $Task.Outputs either invoked (with *SL after this) or cast to array
+    if *o and *p counts are different -> 'Different input and output'
+    No user code after this, we can use simple variables.
 }
 else {
-	*SL is not needed, it is done above and no user code is invoked after
-	invoke output (if a scriptblock), set it back to $Task.Outputs, *SL
-	set $Task.Inputs to *p (full input paths)
+    *SL is not needed, it is done above and no user code is invoked after
+    invoke output (if a scriptblock), set it back to $Task.Outputs, *SL
+    set $Task.Inputs to *p (full input paths)
 }
 ```
 
@@ -405,9 +417,9 @@ Later on replaced with times compared with 1601-01-01, see below.
 
 NB: checks for `Exists` [#69](https://github.com/nightroman/Invoke-Build/issues/69)
 
-	At some point redundant checks for `Exists` on output files were removed.
-	It is documented that time of a missing file is 1601-01-01.
-	v3.3.9 restores checks because Mono is different.
+    At some point redundant checks for `Exists` on output files were removed.
+    It is documented that time of a missing file is 1601-01-01.
+    v3.3.9 restores checks because Mono is different.
 
 ***
 ### `*Task` processes a task
@@ -448,13 +460,13 @@ Use case: a task works for some files but it is possible that they do not exist.
 # *i[0] is a flag which tells how to deal with *IO
 ${private:*i} = , [int]($null -ne $Task.Inputs)
 
-	# initial values:
-	0: not incremental task
-	1: incremental, *IO was not called, call it and print the result info *i[1]
+    # initial values:
+    0: not incremental task
+    1: incremental, *IO was not called, call it and print the result info *i[1]
 
-	# new values after called *IO
-	2: incremental, *IO was called, skip incremental job
-	$null: incremental, *IO was called, do incremental job
+    # new values after called *IO
+    2: incremental, *IO was called, skip incremental job
+    $null: incremental, *IO was called, do incremental job
 ```
 
 **Variables `$Task` and `$Job`**
@@ -480,7 +492,7 @@ Cases:
 exec { first line }
 
 exec { first line
-	...
+    ...
 }
 ```
 
