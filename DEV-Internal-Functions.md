@@ -1,19 +1,17 @@
 
-[#67]: https://github.com/nightroman/Invoke-Build/issues/67
-
 ***
-### `*BB` new base build script data
+### `*BB` creates base build info
 
 ```
-Parameters
-- FS: build file path or script block
-- PX: prefix
-- F: file path, may be null for script block
+function *BB($FS, $PX, $BR)
+$FS: build file or script block
+$PX: prefix of renamed tasks
+$BR: @(extended build roots)
 
 Result
-- FS: file path or script block
-- PX: prefix
-- BR: build root (parent of $F or current location)
+- FS: build file or script block
+- PX: prefix of renamed tasks
+- BR: @(this build root and $BR)
 - DP: dynamic parameters
 - EnterBuild ExitBuild EnterTask ExitTask EnterJob ExitJob: blocks
 ```
@@ -21,15 +19,20 @@ Result
 ***
 ### `*DP` makes dynamic parameters
 
-Dynamic parameters for the build script and recursively for its inherited scripts defined by parameter `Extends`:
-
-- `${*}.DP`: all dynamic parameters including inherited
-- `${*}.BB`: inherited builds, in the order of `Extends` and recursion
-
 ```
 function *DP($FS, $PX)
-$FS build file path
+$FS existing build script full path
 $PX prefix
+```
+
+Dynamic parameters of `$FS` and recursively for its base scripts defined by `Extends`:
+
+- `${*}.DP`: all dynamic parameters including inherited
+- `${*}.BB`: base builds, `Extends` tree walk ordered
+
+```
+
+$BR array of extended build roots, to be passed in *BB and *DP (recursive)
 $b base build data, see *BB
 $p script parameters, then parameter
 $c common parameters
@@ -39,9 +42,11 @@ $s extended script path from Extends
 $x prefix from Extends
 ```
 
-[Get common parameters as Cmdlet.CommonParameters](https://github.com/nightroman/Invoke-Build/issues/210).
-The issue is reported for PS 7.4 daily.
-My current version is PS 7.3.3, it has Cmdlet.CommonParameters, so 7.3.3 may be used:
+Gets `$FS` (full path) parameters by `Get-Command $FS -ErrorAction 1`.
+Ditto with `-Type ExternalScript` but a bit slower, so we omit it.
+
+// [#210](https://github.com/nightroman/Invoke-Build/issues/210) suggests using `Cmdlet.CommonParameters()`, reported for PS 7.4 daily.
+IB now uses PS 7.3.3, it has this, so we can:
 
 ```
 if ($PSVersionTable.PSVersion -ge ([version]'7.3.3')) {

@@ -145,13 +145,16 @@ External hooks injected via the parameter `Result`.
 Unlike other build variables, this one is supposed to be set in special cases.
 A user may assign a custom path and it will be maintained current by the engine.
 
-IB normalizes, tests, and makes `$BuildRoot` constant after loading tasks (#95).
+IB normalizes and tests `$BuildRoot` after loading scripts.
+
+IB used to make `$BuildRoot` constant [#95](https://github.com/nightroman/Invoke-Build/issues/95).
+This is not the case in v5.14 but scripts are not supposed to change this variable.
 
 Q: Why not using a special function `Set-BuildRoot`?
 
 A: Because the current way is simple, flexible, and works in older versions.
-Also, the function may look confusing like something designed for several calls.
-This is not the case. The build root is either not changed or changed just once.
+A function may look confusing like something designed for several calls.
+But the build root is either not changed or changed just once.
 
 ***
 ### `Add-BuildTask` (alias `task`)
