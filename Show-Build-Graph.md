@@ -32,6 +32,7 @@ Tooltips, e.g. task synopses, are not shown here but available for other rendere
 Show-BuildGraph -Dot -Output MyBuildScript.svg
 ```
 
+***
 ### Invoke-Build
 
 Here is the task graph created for the build script of this project. Tasks with
@@ -44,6 +45,7 @@ Show-BuildGraph
 
 ![Invoke-Build](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/IB.svg)
 
+***
 ### Mdbc
 
 This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/master/.build.ps1))
@@ -59,8 +61,25 @@ Show-BuildGraph -Number -Code ""
 
 ![Mdbc](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/Mdbc.svg)
 
+***
 ### Pode
 
 This example shows some more complex graph of [pode.build.ps1](https://github.com/Badgerati/Pode/blob/develop/pode.build.ps1)
 
 ![Pode](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/Pode.svg)
+
+***
+### FarNet
+
+<!--Sync Build-Scripts-in-Projects.md-->
+- [ReleaseFarNet.build.ps1](https://github.com/nightroman/FarNet/blob/main/Zoo/ReleaseFarNet.build.ps1)
+    - `DC::` [Docs.build.ps1](https://github.com/nightroman/FarNet/blob/main/Docs/Docs.build.ps1)
+    - `GH::` [Code.build.ps1](https://github.com/nightroman/FarNet/blob/main/Code.build.ps1)
+        - `PS::` [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/main/PowerShellFar/PowerShellFar.build.ps1)
+        - `FN::` [FarNet.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNet.build.ps1)
+            - `FA::` [FarNetApi.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNet/FarNetApi.build.ps1)
+            - `FM::` [FarNetMan.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNetMan/FarNetMan.build.ps1)
+
+![FarNet](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/FarNet.svg)
+
+***

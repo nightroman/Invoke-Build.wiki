@@ -5,6 +5,30 @@ for Windows. But PowerShell 6.0+ is cross-platform and on Unix like systems
 "dot files" are treated as hidden by default.
 
 ---
+### FarNet build hierarchy (C++, C#)
+
+The build system where `Invoke-Build` and `MSBuild` work together and call each
+other. `MSBuild` usually calls `Invoke-Build` from post build events.
+
+It is the hierarchy of folders, projects, and corresponding build scripts.
+Upper level scripts dispatch common tasks like `build`, `clean` , `install`,
+`uninstall` to lower level scripts, some of them dispatch these tasks further.
+
+Instead of dot-sourcing other scripts or calling them nested, some upper level
+scripts inherit lower scripts using the special parameters `Extends` (v5.14).
+
+<!--Sync Show-Build-Graph.md-->
+- [ReleaseFarNet.build.ps1](https://github.com/nightroman/FarNet/blob/main/Zoo/ReleaseFarNet.build.ps1)
+    - `DC::` [Docs.build.ps1](https://github.com/nightroman/FarNet/blob/main/Docs/Docs.build.ps1)
+    - `GH::` [Code.build.ps1](https://github.com/nightroman/FarNet/blob/main/Code.build.ps1)
+        - `PS::` [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/main/PowerShellFar/PowerShellFar.build.ps1)
+        - `FN::` [FarNet.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNet.build.ps1)
+            - `FA::` [FarNetApi.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNet/FarNetApi.build.ps1)
+            - `FM::` [FarNetMan.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNetMan/FarNetMan.build.ps1)
+
+[See graph...](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/FarNet.svg)
+
+---
 ### Invoke-Build, Helps (PowerShell scripts)
 
 * [Invoke-Build/.build.ps1](https://github.com/nightroman/Invoke-Build/blob/main/.build.ps1)
@@ -58,22 +82,6 @@ in a test build script.
 This project is a collection of PowerShell issues described by markdown files,
 demo scripts, and test scripts. There is nothing to "build" here. The build
 script is for testing, generating the index, and other routine tasks.
-
----
-### FarNet family (C++, C#, PowerShell)
-
-This project maintains the complex build system where Invoke-Build and MSBuild
-work together and call each other, Invoke-Build directly, MSBuild from post
-build events.
-
-Parent project scripts dispatch common tasks like `build`, `install`, `clean`
-to child scripts, some of them dispatch these tasks further to their children.
-
-* [.build.ps1 - root build script dispatches tasks to child scripts](https://github.com/nightroman/FarNet/blob/master/.build.ps1)
-    * [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/master/PowerShellFar/PowerShellFar.build.ps1)
-    * [FarNet.build.ps1 - dispatches tasks to child scripts](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet.build.ps1)
-        * [FarNet/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNet/.build.ps1)
-        * [FarNetMan/.build.ps1](https://github.com/nightroman/FarNet/blob/master/FarNet/FarNetMan/.build.ps1)
 
 ---
 ### PowerShell/PSReadLine
