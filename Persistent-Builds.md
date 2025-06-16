@@ -41,46 +41,67 @@ Build-Checkpoint temp.clixml -Resume
 ```
 
 ---
+### Invoking all tasks with checkpoints
+
+> Ad hoc convention for low ceremony persistent step sequences.
+
+Omitted or script `Checkpoint` tells to run ***all tasks*** with checkpoints:
+
+```powershell
+Build-Checkpoint
+Build-Checkpoint Steps.build.ps1
+```
+
+The checkpoint path is the script path with added suffix `.clixml`.
+The persistent build starts if the checkpoint does not exist, otherwise it
+resumes from the existing checkpoint.
+
+This notation is easy to remember and use interactively, unlike its formal full equivalent:
+
+```powershell
+Build-Checkpoint -Checkpoint "Steps.build.ps1.clixml" -Build @{Task = "*"; File = "Steps.build.ps1"} -Auto
+```
+
+---
 ### Preparing build scripts
 
-Scripts which do not set data shared between tasks, like script variables,
-global variables, etc. are ready for persistent builds unless they deal with
-something changing between stopping and resuming.
+Scripts which do not have state data shared by tasks, like script scope
+variables, are often ready for persistent builds right away.
 
-Scripts which deal only with script scope variables set by tasks and used by
-other tasks can make these variables persistent simply by declaring them as
-script parameters, even if they are not actually used as parameters. Script
-parameters are saved and restored automatically.
+Scripts which use script scope variables can make these variables persistent
+simply by declaring them as script parameters, even if they are not actually
+used as parameters. Script parameters are saved and restored automatically.
 
-If the above is not enough then a script should define export/import blocks
-for maintaining persistence of build states between tasks.
+> Use `[Parameter(DontShow=$true)]` to exclude parameters from completions.
 
-The export block is called before each task. It outputs data exported to a
-checkpoint file. The import block is called once on resuming. Its single
-argument is the data imported from a checkpoint file. It is called in the
-script scope, so that for restoring script variables it does not have to
-use the prefix `script`.
+If this is not enough then scripts may define export / import blocks for
+maintaining build state persistence.
+
+The export block is called before each task. It outputs data to be serialized.
+
+The import block is called once on resuming. Its argument is deserialized data.
+It is called in the script scope, so that for restoring script variables the
+prefix `Script` is optional.
 
 For example, a script uses two variables `$Version` and `$Archive` which are
 calculated by the task *SetVariables*:
 
 ```powershell
 # It is a good idea to declare them always, for Set-StrictMode or to hide
-# existing in parent scopes and avoid export/import of irrelevant data
+# existing in parent scopes and avoid serializing irrelevant data
 
 $Version = $null
 $Archive = $null
 
 task SetVariables {
-    $script:Version = ...
-    $script:Archive = ...
+    $Script:Version = ...
+    $Script:Archive = ...
 }
 ```
 
 Other tasks reference this task and use these variables assuming they are set.
 If a persistent build is interrupted after *SetVariables* then on resuming the
-variables will not be set for those tasks. Export and import blocks solve this
-problem:
+variables will not be set for those tasks. Export / import blocks solve this:
 
 ```powershell
 Set-BuildData Checkpoint.Export {
@@ -99,11 +120,13 @@ to make `$Version` and `$Archive` persistent by declaring them as parameters:
 
 ```powershell
 param(
-    # true used parameters
+    # actually used parameters
     $Platform,
     ...
-    # just for persistence
+    # variables for persistence
+    [Parameter(DontShow=$true)]
     $Version,
+    [Parameter(DontShow=$true)]
     $Archive
 )
 ```

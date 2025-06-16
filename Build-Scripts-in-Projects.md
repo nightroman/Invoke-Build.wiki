@@ -10,23 +10,7 @@ for Windows. But PowerShell 6.0+ is cross-platform and on Unix like systems
 The build system where `Invoke-Build` and `MSBuild` work together and call each
 other. `MSBuild` usually calls `Invoke-Build` from post build events.
 
-It is the hierarchy of folders, projects, and corresponding build scripts.
-Upper level scripts dispatch common tasks like `build`, `clean` , `install`,
-`uninstall` to lower level scripts, some of them dispatch these tasks further.
-
-Instead of dot-sourcing other scripts or calling them nested, some upper level
-scripts inherit lower scripts using the special parameters `Extends` (v5.14).
-
-<!--Sync Show-Build-Graph.md-->
-- [ReleaseFarNet.build.ps1](https://github.com/nightroman/FarNet/blob/main/Zoo/ReleaseFarNet.build.ps1)
-    - `DC::` [Docs.build.ps1](https://github.com/nightroman/FarNet/blob/main/Docs/Docs.build.ps1)
-    - `GH::` [Code.build.ps1](https://github.com/nightroman/FarNet/blob/main/Code.build.ps1)
-        - `PS::` [PowerShellFar.build.ps1](https://github.com/nightroman/FarNet/blob/main/PowerShellFar/PowerShellFar.build.ps1)
-        - `FN::` [FarNet.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNet.build.ps1)
-            - `FA::` [FarNetApi.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNet/FarNetApi.build.ps1)
-            - `FM::` [FarNetMan.build.ps1](https://github.com/nightroman/FarNet/blob/main/FarNet/FarNetMan/FarNetMan.build.ps1)
-
-[See graph...](https://raw.githubusercontent.com/wiki/nightroman/Invoke-Build/images/FarNet.svg)
+See [[Building FarNet Showcase]].
 
 ---
 ### Invoke-Build, Helps (PowerShell scripts)

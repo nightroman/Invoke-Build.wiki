@@ -360,12 +360,16 @@ Invoke-Build ?
 ### `*Root` collects root tasks
 
 ```
-function *Root($A)
-$A - task dictionary
+function *Root
+uses:
+- ${*}: build state
+- $BuildFile: build script
 ```
 
 It is used on `Invoke-Build *` in order to filter out tasks with parents and
 return the root task names, to be invoked later. It also calls `*Check`.
+
+v5.14.12 The dot-task and tasks from other scripts are not included.
 
 ***
 ### `*IO` processes task inputs and outputs
@@ -502,6 +506,22 @@ exec { first line
 ```
 
 Thus, the common indent is inferred from the next not empty line.
+
+***
+### `*What`
+
+It is called on `$WhatIf` before exiting.
+It simply calls `Show-TaskHelp`.
+
+The reason of having this shim instead of just calling `Show-TaskHelp` is
+the ability to override with the alias of a user function called from IB.
+The function may get some private IB data.
+
+`Show-BuildTree.ps1` used to duplicate some IB code and logic and could be
+broken on IB changes. Now it uses `Invoke-Build -WhatIf` with custom `*What`
+returning processed and validated tasks data.
+
+Added in v5.14.12.
 
 ***
 ### `*Write`

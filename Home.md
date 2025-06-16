@@ -32,6 +32,7 @@ Concepts are similar to psake and MSBuild.
 
 **Appendix**
 
+* [[Building FarNet Showcase]]
 * [[Build Scripts Guidelines]]
 * [[Comparison with MSBuild]]
 * [[Comparison with psake]]
