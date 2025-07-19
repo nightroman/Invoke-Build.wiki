@@ -176,33 +176,44 @@ with their own returned data cannot. This is not about Invoke-Build, this is
 PowerShell. Thus, `Write-Host` in functions may be reasonable.
 
 ***
-### Avoid -Before and -After
+### Avoid tasks with parameter "Before"
 
-Unless there are reasons, avoid using `-Before` and `-After` in order to set
-task relations. The normal way is to list task relations in the parameter
-`-Jobs` (parameter name often omitted). `-Before` and `-After` exist for
-special cases when tasks cannot be modified directly.
+Unless there are reasons like inability to modify some tasks, avoid using the
+parameter `Before` in order to set task relations. The normal and clear way
+to define task relations is using the parameter `Jobs`, with the name often
+omitted:
 
-DO
+**Prefer**
 
 ```powershell
-task MyTask1 {
-    ...
-}
-
-task MyTask2 Task1, {
+task Build Restore, {
     ...
 }
 ```
 
-DO NOT
+**Avoid**
 
 ```powershell
-task MyTask1 -Before MyTask2 {
+task Restore -Before Build {
     ...
 }
+```
 
-task MyTask2 {
+As for the similar parameter `After`, if you find the below notation somewhat
+odd or not clear, especially when `Build` script block has many lines:
+
+```powershell
+task Build {
+
+    ...
+
+}, Test
+```
+
+then instead use `Test` defined with `-After`:
+
+```powershell
+task Test -After Build {
     ...
 }
 ```

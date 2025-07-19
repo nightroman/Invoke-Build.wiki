@@ -58,7 +58,7 @@ Show-BuildGraph
 ***
 ### Mdbc
 
-This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/master/.build.ps1))
+This example ([Mdbc's build script](https://github.com/nightroman/Mdbc/blob/main/.build.ps1))
 shows some more features
 
 - Task call numbers can be shown.

@@ -121,7 +121,7 @@ Long and especially multi-line messages result in ugly formatting.
 
 NB:
 In the main try-block, use `*Fin` because `*Die` does not trigger the main `catch`, see
-[PowerShellTraps/ThrowTerminatingError](https://github.com/nightroman/PowerShellTraps/tree/master/Basic/ThrowTerminatingError/Catch-is-not-called).
+[PowerShellTraps/ThrowTerminatingError](https://github.com/nightroman/PowerShellTraps/tree/main/Basic/ThrowTerminatingError/Catch-is-not-called).
 
 ***
 ### `*Run` runs a command with some extras
@@ -528,4 +528,4 @@ Added in v5.14.12.
 
 This function is documented together with the public `Write-Build`.
 
-<!---->
+***

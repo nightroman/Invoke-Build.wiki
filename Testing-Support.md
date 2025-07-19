@@ -1,7 +1,7 @@
 
-Invoke-Build happens to be useful for test automation, especially in PowerShell
-oriented projects. It is easy and natural to organize PowerShell tests as tasks
-in build scripts. The following supportive features are offered right away:
+Invoke-Build is useful for testing, especially in PowerShell projects.
+It is easy to maintain PowerShell tests as build tasks. The following
+supportive features are offered right away:
 
 * `assert` and `equals` are must have features.
 * Tests start, end, output, and duration logging.
@@ -11,10 +11,9 @@ in build scripts. The following supportive features are offered right away:
 * Tests are invoked once even if referenced by multiple parents.
 * Build results can be obtained for detailed analysis and reports.
 
-At the same time Invoke-Build is not specifically designed to be a test system.
-But for lightweight testing of relatively small projects it does the job very
-well with minimum extra effort. Small or not, Invoke-Build has more than 300
-test tasks.
+Invoke-Build is not specifically designed to be a test system. But for testing
+relatively small projects it does the job very well with minimum ceremonies.
+Invoke-Build itself has 600+ test tasks.
 
 ---
 ### Batch tasks * and **
@@ -52,17 +51,14 @@ a script is invoked with `*`. Note that dependencies are taken into account,
 `*` invokes task trees starting from roots. Without dependencies tasks are
 invoked in their natural order in scripts.
 
-Unlike `**`, the batch task `*` is found useful not just for tests. Some
-scripts may be designed so that their tasks should be invoked together.
-
 ---
 ### Examples in projects
 
-Below is the list of some projects where all tests are implemented as tasks and
-tested by Invoke-Build exclusively. The links are project directories with tests.
+The list of some projects where tests are build tasks tested by Invoke-Build.
+The links are project directories with tests.
 
 - [Invoke-Build](https://github.com/nightroman/Invoke-Build/tree/main/Tests)
-- [Mdbc](https://github.com/nightroman/Mdbc/tree/master/Tests)
-- [PowerShelf](https://github.com/nightroman/PowerShelf/tree/master/Demo)
-- [SplitPipeline](https://github.com/nightroman/SplitPipeline/tree/master/Tests)
+- [Mdbc](https://github.com/nightroman/Mdbc/tree/main/Tests)
+- [PowerShelf](https://github.com/nightroman/PowerShelf/tree/main/Demo)
+- [SplitPipeline](https://github.com/nightroman/SplitPipeline/tree/main/Tests)
 - [PowerShellTraps](https://github.com/nightroman/PowerShellTraps)

@@ -16,7 +16,7 @@ See [[Building FarNet Showcase]].
 ### Invoke-Build, Helps (PowerShell scripts)
 
 * [Invoke-Build/.build.ps1](https://github.com/nightroman/Invoke-Build/blob/main/.build.ps1)
-* [Helps/.build.ps1](https://github.com/nightroman/Helps/blob/master/.build.ps1)
+* [Helps/.build.ps1](https://github.com/nightroman/Helps/blob/main/.build.ps1)
 
 These scripts are for pure PowerShell script projects.
 The following tasks are automated:
@@ -30,8 +30,8 @@ The following tasks are automated:
 ---
 ### SplitPipeline, Mdbc (C#, PowerShell modules)
 
-* [SplitPipeline/.build.ps1](https://github.com/nightroman/SplitPipeline/blob/master/.build.ps1)
-* [Mdbc/.build.ps1](https://github.com/nightroman/Mdbc/blob/master/.build.ps1)
+* [SplitPipeline/.build.ps1](https://github.com/nightroman/SplitPipeline/blob/main/.build.ps1)
+* [Mdbc/.build.ps1](https://github.com/nightroman/Mdbc/blob/main/.build.ps1)
 
 These scripts are examples of mixed build tools: Invoke-Build and MSBuild work
 together and call each other. See how the configuration parameter is passed in
@@ -61,7 +61,7 @@ in a test build script.
 ---
 ### PowerShellTraps
 
-[PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/master/1.build.ps1)
+[PowerShellTraps/.build.ps1](https://github.com/nightroman/PowerShellTraps/blob/main/1.build.ps1)
 
 This project is a collection of PowerShell issues described by markdown files,
 demo scripts, and test scripts. There is nothing to "build" here. The build
@@ -77,14 +77,14 @@ A bash inspired readline implementation for PowerShell.
 ---
 ### PowerShell/vscode-powershell
 
-[vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/master/vscode-powershell.build.ps1)
+[vscode-powershell.build.ps1](https://github.com/PowerShell/vscode-powershell/blob/main/vscode-powershell.build.ps1)
 
 PowerShell extension for Visual Studio Code.
 
 ---
 ### PowerShell/PowerShellEditorServices
 
-[PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/master/PowerShellEditorServices.build.ps1)
+[PowerShellEditorServices.build.ps1](https://github.com/PowerShell/PowerShellEditorServices/blob/main/PowerShellEditorServices.build.ps1)
 
 A common platform for PowerShell development support in any editor or application.
 
@@ -116,7 +116,6 @@ Some red-gate projects use Invoke-Build scripts:
 
 - [build-script-template/build.ps1](https://github.com/red-gate/build-script-template/blob/master/.build/build.ps1)
 - [XmlDoc2CmdletDoc/build.ps1](https://github.com/red-gate/XmlDoc2CmdletDoc/blob/master/.build/build.ps1)
-- [RedGate.ThirdParty.NodeJs/build.ps1](https://github.com/red-gate/RedGate.ThirdParty.NodeJs/blob/master/.build/build.ps1)
 
 ---
 ### Format PowerShell Code Module
