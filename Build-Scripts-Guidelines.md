@@ -145,9 +145,8 @@ errors should point to the calling task.
 Avoid `Write-Host` unless you deliberately target some messages for console
 only and do not need them in the redirected output, e.g. in build log files.
 
-Use `Write-Build` for colored console output which is not lost on redirection.
-For not colored messages from tasks just output text directly or write by
-`Write-Output`.
+Use `print` (`Write-Build`) for color messages not lost on redirection.
+For plain messages from tasks output text directly or by `Write-Output`.
 
 DO
 
@@ -155,11 +154,12 @@ DO
 task MyTask {
     'Message 1'
     Write-Output 'Message 2'
+    print 10 'Green message'
     Write-Build Green 'Green message'
 }
 ```
 
-DO NOT
+Avoid in tasks
 
 ```powershell
 task MyTask {
